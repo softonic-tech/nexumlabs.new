@@ -7,6 +7,7 @@ import Stripe from 'stripe'
 import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
 import { getSupabase } from '../lib/supabase.js'
+import { syncPaidOrderToNestSafe } from '../services/nest-order-sync.js'
 
 let client = null
 
@@ -68,12 +69,21 @@ export async function createPaymentIntent({ order }) {
   })
 }
 
+/** Normalize body for Stripe signature check (Buffer required; Vercel may pass string). */
+export function toWebhookRawBody(body) {
+  if (Buffer.isBuffer(body)) return body
+  if (typeof body === 'string') return Buffer.from(body, 'utf8')
+  if (body == null) return Buffer.alloc(0)
+  // Last resort — signature will fail if Vercel already parsed JSON; prefer raw.
+  return Buffer.from(JSON.stringify(body), 'utf8')
+}
+
 export function verifyWebhook(rawBody, signature) {
   if (!env.STRIPE_WEBHOOK_SECRET) {
     throw new Error('STRIPE_WEBHOOK_SECRET is not configured')
   }
   return getStripe().webhooks.constructEvent(
-    rawBody,
+    toWebhookRawBody(rawBody),
     signature,
     env.STRIPE_WEBHOOK_SECRET,
   )
@@ -114,6 +124,10 @@ async function markOrderPaid({ orderId, paymentIntentId }) {
 
     if (updateError) throw updateError
   }
+
+  // Link into Nest tables for the Nest dashboard (never breaks Stripe path).
+  // Must await on Vercel serverless — fire-and-forget is killed after the response.
+  await syncPaidOrderToNestSafe({ orderId, paymentIntentId })
 
   return order
 }

@@ -27,6 +27,7 @@ export function buildStripePaymentIntentPayload({
   userId = null,
   affiliateCode = null,
   currency = 'eur',
+  servicePoint = null,
 }) {
   const nameParts = String(form.name || '')
     .trim()
@@ -37,6 +38,7 @@ export function buildStripePaymentIntentPayload({
   const line1 = String(form.line1 || form.address || '').trim()
   const line2 = String(form.line2 || '').trim()
   const shippingAddress = [line1, line2].filter(Boolean).join(', ')
+  const country = String(form.country || form.state || '').trim() || 'ES'
 
   return {
     customer_email: String(form.email || '').trim().toLowerCase(),
@@ -44,10 +46,17 @@ export function buildStripePaymentIntentPayload({
     customer_last_name: last,
     customer_phone: String(form.phone || '').trim(),
     shipping_address: shippingAddress,
+    shipping_line1: line1,
+    shipping_line2: line2,
     shipping_suburb: String(form.suburb || form.city || '').trim() || '—',
-    shipping_state: String(form.country || form.state || '').trim() || '—',
+    shipping_state: country,
+    shipping_country: country,
     shipping_postcode: String(form.postcode || '').trim(),
     shipping_method: totals.shipMethod?.id || totals.shipMethod?.name || 'standard',
+    shipping_method_label: totals.shipMethod?.name || totals.shipMethod?.id || 'Shipping',
+    service_point_id: servicePoint?.id ? String(servicePoint.id) : null,
+    service_point_name: servicePoint?.name || null,
+    service_point_address: servicePoint?.formattedAddress || null,
     shipping_cost: Number(totals.shippingFee || 0),
     subtotal: Number(totals.subtotal || 0),
     discount_amount: Number(totals.discount || 0),
