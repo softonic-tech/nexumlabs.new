@@ -30,6 +30,19 @@ export function createApp() {
       stripe: stripeEnabled(),
       sendcloud: sendcloudEnabled(),
       service: 'nexumlabs-backend',
+      envValid: env._envValid !== false,
+      ...(env._envErrors ? { envErrors: env._envErrors } : {}),
+    })
+  })
+
+  app.get('/', (_req, res) => {
+    res.json({
+      ok: true,
+      service: 'nexumlabs-backend',
+      health: '/health',
+      paymentIntent: 'POST /api/payments/stripe/payment-intent',
+      webhook: 'POST /payments/stripe/webhook',
+      servicePoints: 'POST /api/shipping/service-points',
     })
   })
 
