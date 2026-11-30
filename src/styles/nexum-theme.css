@@ -1,0 +1,695 @@
+/* Nexum Labs theme — overrides Tiger/Vortex dark-gold rules in future.css */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --paper: #0d0f15;
+  --paper-2: #21242e;
+  --muted: #565b67;
+  --line: rgba(13, 15, 21, 0.11);
+  --gold: #2b2fd9;
+  --accent-bright: #5256ff;
+  --accent-ink: #2326c0;
+  --accent-soft: rgba(43, 47, 217, 0.09);
+  --surface: #f3f4f8;
+  --dark: #0a0b12;
+  --display: 'Schibsted Grotesk', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body,
+.site {
+  background: var(--bg) !important;
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--paper);
+}
+
+.skip {
+  background: var(--gold) !important;
+  color: #fff !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline-color: var(--gold);
+}
+
+.button {
+  background: var(--gold) !important;
+  color: #fff !important;
+  clip-path: none !important;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--accent-bright) !important;
+}
+
+.eyebrow {
+  color: var(--accent-ink) !important;
+}
+
+h1 em,
+h2 em {
+  color: var(--accent-ink) !important;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+}
+
+.text-link {
+  color: var(--accent-ink) !important;
+  border-color: rgba(43, 47, 217, 0.35) !important;
+}
+
+/* —— Shop / catalogue (primary route) —— */
+body.page-shop {
+  --vx-gold: #2b2fd9 !important;
+  --vx-gold-hi: #5256ff !important;
+  --vx-text: #0d0f15 !important;
+  --vx-secondary: #565b67 !important;
+  --vx-muted: #878d9a !important;
+  --vx-display: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  --vx-sans: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  background: var(--bg) !important;
+  color: var(--paper) !important;
+}
+
+body.page-shop:has(.scroll-story--home) {
+  background: #ffffff !important;
+}
+
+body.page-shop:has(.scroll-story--home) .site {
+  background: #ffffff !important;
+}
+
+body.page-shop .vx-header:not(.vx-header--premium):not(.is-over-hero),
+body.page-content .vx-header:not(.vx-header--premium) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid var(--line) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+body.page-shop .vx-header .wordmark,
+body.page-shop .vx-header .brand-labs,
+body.page-content .vx-header .wordmark {
+  color: var(--paper) !important;
+}
+
+body.page-shop .vx-header .brand-labs i,
+body.page-content .vx-header .brand-labs i {
+  background: var(--gold) !important;
+}
+
+body.page-shop .vx-header .brand-tagline {
+  color: var(--muted) !important;
+}
+
+body.page-shop .vx-header .nav-link,
+body.page-content .vx-header .nav-link {
+  color: var(--muted) !important;
+}
+
+body.page-shop .vx-header .nav-link.is-active,
+body.page-shop .vx-header .nav-link:hover,
+body.page-content .vx-header .nav-link.is-active,
+body.page-content .vx-header .nav-link:hover {
+  color: var(--accent-ink) !important;
+}
+
+body.page-shop .vx-header .icon-button,
+body.page-content .vx-header .icon-button {
+  border-color: var(--line) !important;
+  color: var(--paper) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.page-shop .vx-header .icon-button:hover,
+body.page-content .vx-header .icon-button:hover {
+  border-color: #2b2fd966 !important;
+  color: var(--gold) !important;
+  background: var(--accent-soft) !important;
+}
+
+body.page-shop .vx-header--premium .premium-dd-panel,
+body.page-content .vx-header--premium .premium-dd-panel,
+body.page-shop .shop-dropdown {
+  background: #fff !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 16px 40px rgba(13, 15, 21, 0.12) !important;
+  color: var(--paper) !important;
+}
+
+body.page-shop .vx-header--premium .premium-dd-panel .premium-dd-item,
+body.page-content .vx-header--premium .premium-dd-panel .premium-dd-item,
+body.page-shop .shop-dropdown a {
+  color: var(--paper) !important;
+}
+
+body.page-shop .vx-header--premium .premium-dd-panel .premium-dd-item:hover,
+body.page-content .vx-header--premium .premium-dd-panel .premium-dd-item:hover,
+body.page-shop .shop-dropdown a:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+}
+
+/* Storefront hero — light Nexum home strip */
+body.page-shop .storefront-intro {
+  background: linear-gradient(180deg, #f4f8fe 0%, #ffffff 72%) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+body.page-shop .storefront-intro-bg {
+  background:
+    radial-gradient(ellipse 48% 70% at 12% 40%, rgba(43, 47, 217, 0.12), transparent 68%),
+    radial-gradient(ellipse 36% 50% at 78% 42%, rgba(10, 120, 238, 0.1), transparent 65%) !important;
+}
+
+body.page-shop .storefront-eyebrow {
+  color: var(--accent-ink) !important;
+}
+
+body.page-shop .storefront-title {
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+body.page-shop .storefront-title em {
+  background: linear-gradient(115deg, #5256ff, #2b2fd9) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+body.page-shop .storefront-lead,
+body.page-shop .storefront-trust li {
+  color: var(--muted) !important;
+}
+
+body.page-shop .storefront-trust-ico {
+  color: var(--gold) !important;
+  border-color: rgba(43, 47, 217, 0.25) !important;
+  background: var(--accent-soft) !important;
+}
+
+body.page-shop .storefront-stage-glow {
+  background: radial-gradient(circle, rgba(43, 47, 217, 0.2), transparent 70%) !important;
+}
+
+body.page-shop .storefront-vial {
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 20px 40px rgba(43, 47, 217, 0.15)) !important;
+}
+
+body.page-shop .storefront-claims {
+  display: none !important;
+}
+
+body.page-shop .storefront-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+  gap: 32px !important;
+}
+
+body.page-shop .storefront-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+body.page-shop .storefront-card {
+  background: #fff !important;
+  border: 1px solid var(--line) !important;
+  color: var(--paper) !important;
+}
+
+body.page-shop .storefront-card.is-promo {
+  border-color: rgba(43, 47, 217, 0.35) !important;
+  background: linear-gradient(135deg, #fff, var(--accent-soft)) !important;
+}
+
+body.page-shop .storefront-card-body em {
+  color: var(--muted) !important;
+}
+
+body.page-shop .storefront-ticker {
+  background: var(--gold) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+body.page-shop .storefront-ticker b,
+body.page-shop .storefront-ticker span {
+  color: #fff !important;
+}
+
+body.page-shop .storefront-search-field {
+  background: #fff !important;
+  border: 1px solid var(--line) !important;
+}
+
+body.page-shop .storefront-assure li {
+  color: var(--muted) !important;
+}
+
+body.page-shop .shop-eyebrow {
+  color: var(--accent-ink) !important;
+}
+
+body.page-shop .shop-title {
+  color: var(--paper) !important;
+}
+
+/* Product card + catalogue: see home-hero.css (loads after future.css) */
+
+/* Pre-footer compliance band — flat dark, no gradients */
+body.page-shop .compliance.section-wrap {
+  max-width: none !important;
+  width: 100% !important;
+  padding-inline: 6% !important;
+  padding-block: 48px 32px !important;
+  margin: 0 !important;
+  background: #050508 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.page-shop .compliance-panel {
+  margin: 0 auto;
+  max-width: 1560px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.page-shop .compliance-panel-glow {
+  display: none !important;
+}
+
+body.page-shop .compliance-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+body.page-shop .compliance-glyph {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: transparent !important;
+  color: #fff !important;
+}
+
+body.page-shop .compliance-lead h2 {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+  color: #fff !important;
+}
+
+body.page-shop .compliance-lead h2 em {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-style: italic !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+body.page-shop .compliance-lead > p {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+body.page-shop .compliance-link {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+body.page-shop .compliance-link:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+body.page-shop .compliance-link.is-primary {
+  background: #3d43eb !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+body.page-shop .compliance-link.is-primary:hover {
+  background: #4f54f0 !important;
+  filter: none !important;
+  color: #fff !important;
+}
+
+body.page-shop .compliance-points li {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: transparent !important;
+}
+
+body.page-shop .compliance-points li:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  transform: none !important;
+}
+
+body.page-shop .compliance-point-ico {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: transparent !important;
+  color: #fff !important;
+}
+
+body.page-shop .compliance-points strong {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  color: #fff !important;
+}
+
+body.page-shop .compliance-points em {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+/* Content pages */
+body.page-content {
+  background: var(--bg) !important;
+  color: var(--paper) !important;
+}
+
+body.page-content .content-eyebrow {
+  color: var(--accent-ink) !important;
+}
+
+body.page-content .content-title {
+  color: var(--paper) !important;
+}
+
+body.page-content .lead {
+  color: var(--muted) !important;
+}
+
+/* Landing / marketing */
+body.page-home {
+  --vx-gold: #2b2fd9 !important;
+  --vx-gold-2: #5256ff !important;
+  --vx-card: #ffffff !important;
+  --vx-card-border: var(--line) !important;
+  --vx-muted: var(--muted) !important;
+}
+
+body.page-home .home-body {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(43, 47, 217, 0.08), transparent 60%),
+    var(--surface) !important;
+}
+
+body.page-home .accent {
+  background: linear-gradient(120deg, var(--accent-bright), var(--gold)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+body.page-home .film-stage,
+body.page-home .scene-tiger {
+  background: var(--dark) !important;
+}
+
+body.page-home .scene-vial {
+  display: none !important;
+}
+
+body.page-home .scroll-story {
+  height: auto !important;
+}
+
+body.page-home .film-stage {
+  position: relative !important;
+  min-height: min(92vh, 820px) !important;
+}
+
+body.page-home .scene-tiger {
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  min-height: min(92vh, 820px) !important;
+}
+
+body.page-home .tiger-visual {
+  animation: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+body.page-home .hero-copy h1 {
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  color: #fff !important;
+}
+
+body.page-home .hero-copy .hero-description {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.page-home .image-shade {
+  background:
+    linear-gradient(90deg, rgba(10, 11, 18, 0.82) 0%, rgba(10, 11, 18, 0.45) 42%, transparent 72%),
+    linear-gradient(0deg, rgba(10, 11, 18, 0.9) 0%, transparent 32%, transparent 68%, rgba(10, 11, 18, 0.55)) !important;
+}
+
+body.page-shop .shop-catalog {
+  background: #fff !important;
+}
+
+body.page-shop .storefront-search-field input,
+body.page-shop .storefront-search-field button {
+  color: var(--paper) !important;
+}
+
+body.page-shop .storefront-assure li {
+  color: var(--muted) !important;
+}
+
+body.page-content.page-checkout,
+body.page-content.page-auth,
+body.page-content.page-account {
+  background: var(--bg) !important;
+  color: var(--paper) !important;
+}
+
+::selection {
+  background: var(--accent-soft) !important;
+  color: var(--paper) !important;
+}
+
+body.page-home .signature {
+  display: none !important;
+}
+
+body.page-home .hud {
+  color: rgba(82, 86, 255, 0.35) !important;
+}
+
+body.page-home .trust-strip {
+  background: var(--gold) !important;
+}
+
+body.page-home .trust-track {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+body.page-home .category-item,
+body.page-home .capability-row li {
+  background: #fff !important;
+  border-color: var(--line) !important;
+  color: var(--paper) !important;
+}
+
+body.page-home .cap-icon {
+  color: var(--gold) !important;
+}
+
+/* Cart + checkout */
+.cart-drawer {
+  background: #fff !important;
+  color: var(--paper) !important;
+  border-left: 1px solid var(--line) !important;
+}
+
+.cart-drawer .cart-eyebrow,
+.cart-drawer h2 {
+  color: var(--paper) !important;
+}
+
+.cart-checkout {
+  background: var(--gold) !important;
+  color: #fff !important;
+}
+
+/* Footer — full-width black Nexum band */
+body.page-shop .footer-vx--nexum,
+body.page-content .footer-vx--nexum,
+body.page-home .footer-vx--nexum {
+  max-width: none !important;
+  width: 100% !important;
+  margin-top: 0;
+  padding-block: 56px 32px !important;
+  padding-inline: 6% !important;
+  background: #050508 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-grid,
+body.page-content .footer-vx--nexum .footer-grid,
+body.page-home .footer-vx--nexum .footer-grid {
+  max-width: 1560px;
+  margin-inline: auto;
+}
+
+body.page-shop .footer-vx--nexum .footer-grid h4,
+body.page-content .footer-vx--nexum .footer-grid h4,
+body.page-home .footer-vx--nexum .footer-grid h4 {
+  margin: 0 0 14px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-brand-block p,
+body.page-content .footer-vx--nexum .footer-brand-block p,
+body.page-home .footer-vx--nexum .footer-brand-block p {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+body.page-shop .footer-vx--nexum .footer-grid a:not(.brand),
+body.page-content .footer-vx--nexum .footer-grid a:not(.brand),
+body.page-home .footer-vx--nexum .footer-grid a:not(.brand) {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  transition: color 0.18s ease;
+}
+
+body.page-shop .footer-vx--nexum .footer-grid a:not(.brand):hover,
+body.page-content .footer-vx--nexum .footer-grid a:not(.brand):hover,
+body.page-home .footer-vx--nexum .footer-grid a:not(.brand):hover {
+  color: #fff !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-bottom,
+body.page-content .footer-vx--nexum .footer-bottom,
+body.page-home .footer-vx--nexum .footer-bottom {
+  max-width: 1560px;
+  margin-inline: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-top: 20px !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-bottom a,
+body.page-content .footer-vx--nexum .footer-bottom a,
+body.page-home .footer-vx--nexum .footer-bottom a {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-bottom a:hover,
+body.page-content .footer-vx--nexum .footer-bottom a:hover,
+body.page-home .footer-vx--nexum .footer-bottom a:hover {
+  color: #fff !important;
+}
+
+/* Footer logo — dark PNG → clean white lockup on black (header unchanged) */
+body.page-shop .footer-vx--nexum .footer-brand .brand-emblem,
+body.page-content .footer-vx--nexum .footer-brand .brand-emblem,
+body.page-home .footer-vx--nexum .footer-brand .brand-emblem {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(220px, 56vw) !important;
+}
+
+body.page-shop .footer-vx--nexum .footer-brand .brand-emblem img,
+body.page-content .footer-vx--nexum .footer-brand .brand-emblem img,
+body.page-home .footer-vx--nexum .footer-brand .brand-emblem img {
+  width: auto !important;
+  height: 44px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+body.page-shop .footer-vx--nexum .footer-brand:hover .brand-emblem img,
+body.page-content .footer-vx--nexum .footer-brand:hover .brand-emblem img,
+body.page-home .footer-vx--nexum .footer-brand:hover .brand-emblem img {
+  opacity: 1;
+}
+
+/* Nexum logo lockup — image only, hide duplicate wordmark type */
+.brand--nexum .brand-type {
+  display: none !important;
+}
+
+.brand--nexum .brand-emblem {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(220px, 42vw);
+}
+
+.brand--nexum .brand-emblem img {
+  width: auto !important;
+  height: 40px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: left center;
+}
+
+@media (min-width: 900px) {
+  .brand--nexum .brand-emblem img {
+    height: 44px !important;
+  }
+}
+
+.nav-drawer {
+  background: #fff !important;
+  color: var(--paper) !important;
+  border-left: 1px solid var(--line) !important;
+}
+
+.vx-header--premium .header-lang-menu {
+  background: #fff !important;
+  border: 1px solid var(--line) !important;
+}
+
+.vx-header--premium .header-lang-menu button {
+  color: var(--paper) !important;
+}

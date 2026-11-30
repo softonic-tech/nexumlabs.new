@@ -1,0 +1,363 @@
+/* Checkout + order confirmation — Nexum light canvas */
+body.page-content.page-checkout,
+body.page-content.page-checkout .site {
+  background: #ffffff !important;
+  color: #0d0f15 !important;
+}
+
+body.page-content.page-checkout .checkout-page,
+body.page-content.page-checkout .confirm-page {
+  max-width: 1180px;
+  padding-top: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 28px);
+}
+
+body.page-content.page-checkout .content-eyebrow {
+  margin: 0 0 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .content-title {
+  margin: 0 0 10px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.85rem, 4vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .checkout-lead,
+body.page-content.page-checkout .confirm-page .lead {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.58;
+  color: #565b67;
+}
+
+body.page-content.page-checkout .checkout-block,
+body.page-content.page-checkout .confirm-block {
+  padding: clamp(20px, 3vw, 24px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+body.page-content.page-checkout .checkout-block h2,
+body.page-content.page-checkout .confirm-block h2 {
+  margin: 0 0 16px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .checkout-block h2 i,
+body.page-content.page-checkout .field > span i {
+  font-style: normal;
+  font-weight: 500;
+  color: #878d9a;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+body.page-content.page-checkout .field > span {
+  color: #565b67;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+body.page-content.page-checkout .field input,
+body.page-content.page-checkout .field select,
+body.page-content.page-checkout .field textarea {
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: #0d0f15;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .field input:focus,
+body.page-content.page-checkout .field select:focus,
+body.page-content.page-checkout .field textarea:focus {
+  border-color: rgba(43, 47, 217, 0.45);
+  box-shadow: 0 0 0 3px rgba(43, 47, 217, 0.12);
+}
+
+body.page-content.page-checkout .checkout-hint {
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .checkout-summary,
+body.page-content.page-checkout .confirm-summary {
+  position: sticky;
+  top: calc(var(--vx-header-height, 80px) + 16px);
+  padding: clamp(20px, 3vw, 22px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #f8f9fc;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+body.page-content.page-checkout .checkout-summary h2,
+body.page-content.page-checkout .confirm-summary h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .summary-cat {
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .summary-info strong {
+  color: #0d0f15;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .summary-info span,
+body.page-content.page-checkout .summary-points {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .summary-price {
+  color: #2326c0;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .summary-back {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .summary-back:hover {
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .checkout-hud-step button {
+  color: #878d9a;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .checkout-hud-step.is-current button,
+body.page-content.page-checkout .checkout-hud-step.is-done button {
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .checkout-hud-line {
+  background: rgba(13, 15, 21, 0.08);
+}
+
+body.page-content.page-checkout .checkout-hud-step.is-done .checkout-hud-line,
+body.page-content.page-checkout .checkout-hud-step.is-current .checkout-hud-line {
+  background: linear-gradient(90deg, rgba(43, 47, 217, 0.2), #2b2fd9);
+}
+
+body.page-content.page-checkout .checkout-hud-code {
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .checkout-hud-step.is-current .checkout-hud-code,
+body.page-content.page-checkout .checkout-hud-step.is-done .checkout-hud-code {
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .pay-option {
+  border-color: rgba(43, 47, 217, 0.2);
+  background: #f8f9fc;
+}
+
+body.page-content.page-checkout .pay-option strong {
+  color: #0d0f15;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .pay-option p {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .pay-radio {
+  border-color: #2b2fd9;
+  background: #fff;
+}
+
+body.page-content.page-checkout .ship-review {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .ship-review strong {
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .checkout-legal,
+body.page-content.page-checkout .checkout-ack {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .checkout-ack input {
+  accent-color: #2b2fd9;
+}
+
+body.page-content.page-checkout .ship-method {
+  border-color: rgba(13, 15, 21, 0.1);
+  background: #fff;
+}
+
+body.page-content.page-checkout .ship-method.is-on {
+  border-color: rgba(43, 47, 217, 0.35);
+  background: rgba(43, 47, 217, 0.04);
+}
+
+body.page-content.page-checkout .ship-method strong {
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .ship-method em {
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .checkout-error {
+  border-color: rgba(185, 28, 28, 0.25);
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+body.page-content.page-checkout .field-error {
+  color: #b91c1c;
+}
+
+body.page-content.page-checkout .checkout-submit {
+  background: #2b2fd9;
+  color: #fff;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+}
+
+body.page-content.page-checkout .checkout-submit:hover:not(:disabled) {
+  filter: brightness(1.05);
+  background: #2326c0;
+}
+
+body.page-content.page-checkout .checkout-back {
+  border-color: rgba(13, 15, 21, 0.14);
+  color: #565b67;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .checkout-back:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .tlz-select-trigger {
+  border-color: rgba(13, 15, 21, 0.12);
+  background: #fff;
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .tlz-select.is-open .tlz-select-trigger,
+body.page-content.page-checkout .tlz-select-trigger:focus {
+  border-color: rgba(43, 47, 217, 0.45);
+  box-shadow: 0 0 0 3px rgba(43, 47, 217, 0.12);
+}
+
+body.page-content.page-checkout .tlz-select-value strong {
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .tlz-select-menu {
+  border-color: rgba(13, 15, 21, 0.1);
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(13, 15, 21, 0.12);
+}
+
+body.page-content.page-checkout .tlz-select-option:hover,
+body.page-content.page-checkout .tlz-select-option.is-active {
+  background: #f8f9fc;
+}
+
+body.page-content.page-checkout .confirm-check {
+  background: #2b2fd9;
+  color: #fff;
+}
+
+body.page-content.page-checkout .confirm-id {
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .pay-card {
+  border-color: rgba(13, 15, 21, 0.08);
+  background: rgba(13, 15, 21, 0.08);
+}
+
+body.page-content.page-checkout .pay-row {
+  background: #fff;
+}
+
+body.page-content.page-checkout .pay-label {
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .pay-value {
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .pay-row button {
+  border-color: rgba(13, 15, 21, 0.14);
+  color: #565b67;
+}
+
+body.page-content.page-checkout .pay-row button:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .confirm-steps {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .confirm-steps::marker,
+body.page-content.page-checkout .confirm-block strong {
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .confirm-ship {
+  border-top-color: rgba(13, 15, 21, 0.08);
+}
+
+body.page-content.page-checkout .confirm-ship p {
+  color: #565b67;
+}
+
+body.page-content.page-checkout .summary-thumb {
+  background: #f3f4f8;
+}
+
+body.page-content.page-checkout .cart-promo input {
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  background: #fff;
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .cart-promo button {
+  border-color: rgba(13, 15, 21, 0.14);
+  color: #2326c0;
+}
+
+body.page-content.page-checkout .cart-promo-applied {
+  border-color: rgba(13, 15, 21, 0.08);
+  background: #fff;
+  color: #565b67;
+}

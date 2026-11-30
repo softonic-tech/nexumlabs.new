@@ -1,0 +1,5 @@
+# Tigerlabz Supabase — edge functions only (SQL lives in admin/supabase/)
+project_id = "wlfjjmsnbulyangpzixj"
+
+[functions.send-email]
+verify_jwt = false

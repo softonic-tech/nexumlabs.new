@@ -1,0 +1,2152 @@
+{
+  "meta": {
+    "title": "Buy Research Peptides in Europe | Nexum Labs",
+    "description": "EU research peptide supplier. Third-party HPLC & LC-MS testing, batch-level COAs, tracked shipping."
+  },
+  "marquee": {
+    "items": [
+      "3+ years in operation",
+      "Published lot results",
+      "Independent COAs by Janoshik Analytical",
+      "Reports by batch number",
+      "Discreet packaging",
+      "Tracked shipping",
+      "Secure payment",
+      "Free shipping on orders over €250."
+    ]
+  },
+  "common": {
+    "brand": "NEXUMLABS",
+    "brandTagline": "Precision, purity and uncompromising standards.",
+    "languages": {
+      "es": "Español",
+      "en": "English",
+      "fr": "Français",
+      "nl": "Nederlands"
+    },
+    "switchLanguage": "Switch language",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "cart": "Cart",
+    "search": {
+      "label": "Search products",
+      "placeholder": "Search products…",
+      "submit": "Search"
+    },
+    "account": {
+      "signIn": "Sign in",
+      "signOut": "Sign out",
+      "greeting": "Hi, {name}",
+      "dashboard": "Go to dashboard"
+    },
+    "addToCart": "Add to cart",
+    "checkout": "Proceed to checkout",
+    "nav": {
+      "menu": "Menu",
+      "shop": "Shop",
+      "products": "Products",
+      "bundles": "Bundles",
+      "certificates": "Certificates",
+      "faq": "FAQ",
+      "blog": "Blog",
+      "contact": "Contact",
+      "primaryNav": "Primary navigation",
+      "home": "Home",
+      "buildStack": "Build a Stack",
+      "about": "About us",
+      "labStandards": "Lab standards",
+      "coa": "Certificates",
+      "shipping": "Shipping & delivery",
+      "allProducts": "All products",
+      "signIn": "Sign in",
+      "myAccount": "My account",
+      "signInRegister": "Sign in / Register",
+      "viewCart": "View cart"
+    },
+    "shopCategories": {
+      "all": "All products",
+      "cognitive": "Cognitive",
+      "glp": "GLP research",
+      "supplies": "Laboratory supplies",
+      "longevity": "Longevity",
+      "recovery": "Recovery",
+      "stacks": "Bundles",
+      "skincare": "Skin care"
+    }
+  },
+  "footer": {
+    "blurb": "Nexum Labs supplies compounds exclusively for laboratory research. The public register identifies the samples for which a report is available.",
+    "shopHeading": "Shop",
+    "supportHeading": "Help & community",
+    "infoHeading": "Legal",
+    "products": "Products",
+    "buildStack": "Build your stack",
+    "newArrivals": "New arrivals",
+    "bestSellers": "Best sellers",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "shipping": "Shipping & delivery",
+    "returns": "Returns",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "disclaimer": "For laboratory research use only.",
+    "rights": "© 2026 NexumLabs. All rights reserved.",
+    "madeIn": "Made in the EU",
+    "ships": "Shipping across Europe"
+  },
+  "home": {
+    "trustLabel": "Why researchers choose Nexum Labs",
+    "trust": [
+      {
+        "title": "Laboratory reports",
+        "body": "See the measured values"
+      },
+      {
+        "title": "Fast shipping",
+        "body": "Same-day dispatch"
+      },
+      {
+        "title": "Batch traceability",
+        "body": "Compare the lot number with the report"
+      },
+      {
+        "title": "Discreet Shipping & Order Tracking",
+        "body": "We ship throughout Europe."
+      }
+    ],
+    "bannerTitle": "Premium peptides across Europe",
+    "bannerLede": "Precision, purity and uncompromising standards.",
+    "bannerStrong": "Quality you can trust.",
+    "bannerImageAlt": "Nexum Labs MOTS-C and GHK-Cu vials on a glass stand",
+    "ctaCatalog": "View catalog",
+    "ctaCertificates": "View certificates",
+    "faqViewAll": "View all questions",
+    "certificatesTitle": "Certificates of the analysed batches",
+    "certificatesLede": "Read each published report alongside its sample name, lot number and laboratory method.",
+    "certificatesRailLabel": "Published certificates",
+    "certificatesExplainer": [
+      {
+        "title": "Identity",
+        "body": "Mass spectrometry confirms the molecule on the label."
+      },
+      {
+        "title": "Purity",
+        "body": "Chromatography records the peaks the method detected."
+      },
+      {
+        "title": "Concentration",
+        "body": "Check whether the report states amount per vial or per unit volume."
+      }
+    ]
+  },
+  "landing": {
+    "skipCategories": "Skip to categories",
+    "filmAria": "Nexum Labs introduction",
+    "heroEyebrow": "PRECISION RESEARCH",
+    "heroTitle": "Premium peptides across Europe",
+    "heroTitleEm": "Quality you can trust.",
+    "heroDescription": "Precision, purity and uncompromising standards.",
+    "heroCta": "View catalog",
+    "signature": "THE NEXUM\nSIGNATURE",
+    "chapterEyebrow": "02 / THE COLLECTION",
+    "chapterTitle": "Small scale.",
+    "chapterTitleEm": "Infinite\ncuriosity.",
+    "chapterLead": "Featured products",
+    "chapterCta": "View all products",
+    "conceptCaption": "For laboratory research use only.",
+    "scrollCue": "Scroll to explore",
+    "trustStrip": [
+      "3+ years in operation",
+      "Published lot results",
+      "Independent COAs by Janoshik Analytical",
+      "Reports by batch number",
+      "Discreet packaging",
+      "Tracked shipping",
+      "Secure payment",
+      "Free shipping on orders over €250."
+    ],
+    "capabilities": {
+      "eu": "Made in the EU",
+      "dispatch": "Fast shipping",
+      "secure": "100% secure payment",
+      "batch": "Batch traceability",
+      "support": "Fast support",
+      "packaging": "Discreet packaging"
+    },
+    "categoriesEyebrow": "Categories",
+    "categoriesTitle": "Shop by category",
+    "categoriesLead": "Read each published report alongside its sample name, lot number and laboratory method.",
+    "shopAll": "View all products",
+    "explore": "Explore",
+    "viewLibrary": "View certificates",
+    "categories": [
+      {
+        "key": "cognitive",
+        "title": "Cognitive",
+        "body": "Nootropic and neuroprotective research peptides."
+      },
+      {
+        "key": "glp",
+        "title": "GLP research",
+        "body": "GLP-1, GIP and glucagon-axis research compounds."
+      },
+      {
+        "key": "supplies",
+        "title": "Laboratory supplies",
+        "body": "Sterile bacteriostatic water and ancillary research consumables."
+      },
+      {
+        "key": "longevity",
+        "title": "Longevity",
+        "body": "Cellular energy, NAD pathway, and mitochondrial research."
+      },
+      {
+        "key": "recovery",
+        "title": "Recovery",
+        "body": "Secretagogue and tissue-repair research peptides."
+      },
+      {
+        "key": "stacks",
+        "title": "Bundles",
+        "body": "Curated multi-peptide stacks for advanced protocols."
+      },
+      {
+        "key": "skincare",
+        "title": "Skin care",
+        "body": "Copper peptides and related research compounds."
+      },
+      {
+        "key": "coa",
+        "title": "Certificates",
+        "body": "Read each published report alongside its sample name, lot number and laboratory method."
+      }
+    ],
+    "researchNotice": "For laboratory research use only.",
+    "researchTitle": "For the lab.",
+    "researchTitleAccent": "Not for human use.",
+    "researchBody": "Products listed on this site are sold for research purposes only and are not intended for human consumption, medical use, diagnostic applications, or any other in-vivo use. By purchasing, you confirm you are a qualified researcher."
+  },
+  "bundles": {
+    "lead": "Curated multi-peptide packs — one kit, several compounds. Individual peptides stay on the main catalogue.",
+    "catalogMeta": "{count} curated packs · batch documentation where published"
+  },
+  "shop": {
+    "skipCatalogue": "Skip to catalogue",
+    "eyebrow": "Research today",
+    "title": "Premium research",
+    "titleEm": "peptides",
+    "lead": "Precision, purity and uncompromising standards.",
+    "trustLab": "Laboratory reports",
+    "trustHplc": "HPLC tested",
+    "trustResearch": "For laboratory research use only.",
+    "claims": [
+      "Quality",
+      "Purity",
+      "Precision"
+    ],
+    "brandSub": "NEXUMLABS",
+    "brandEm": "Precision, purity and uncompromising standards.",
+    "fullCatalogue": "Full catalogue",
+    "researchCatalogue": "Research catalogue",
+    "lowStock": "Low stock",
+    "volumeBar2Units": "2 units ·",
+    "volumeBar2Save": "Save 5%",
+    "volumeBar3Units": "3 units ·",
+    "volumeBar3Save": "Save 10%",
+    "allProducts": "All products",
+    "pageHeading": "Research peptides",
+    "pageIntro": "Browse the catalogue by compound and compare the available formats, prices and batch documents.",
+    "breadcrumbHome": "Home",
+    "catalogMeta": "{count} research compounds · batch documents on every listing",
+    "sortLabel": "Sort",
+    "sortAria": "Sort products",
+    "categoryFilterAria": "Filter by category",
+    "allCategories": "All",
+    "volumeOfferLabel": "Quantity discounts",
+    "volumeOffer2": "Buy 2 — 5% off",
+    "volumeOffer3": "Buy 3+ — 10% off",
+    "volumeAdd2": "Add 2 · 5% off",
+    "volumeAdd3": "Add 3 · 10% off",
+    "volumeHint": "Buy 2 of the same product → 5% off that line. Buy 3 or more → 10% off.",
+    "volumeSavings": "Volume savings",
+    "volumeLines": "discounted lines",
+    "catalogueNote": "Products listed on this site are sold for research purposes only and are not intended for human consumption, medical use, diagnostic applications, or any other in-vivo use. By purchasing, you confirm you are a qualified researcher.",
+    "complianceTitle": "For the lab.",
+    "complianceEm": "Not for human use.",
+    "sortFeatured": "Featured",
+    "sortBestsellers": "Bestsellers",
+    "sortPriceAsc": "Price ↑",
+    "sortPriceDesc": "Price ↓",
+    "sortName": "Name A–Z",
+    "verifiedDocs": "Verified docs",
+    "researchGrade": "Research grade",
+    "add": "Add to cart",
+    "added": "Added",
+    "loading": "Loading catalogue…",
+    "specForm": "Form",
+    "specPurity": "Purity",
+    "specStorageLyophilised": "Lyophilised storage",
+    "specStorageReconstituted": "After reconstitution",
+    "specReconstitution": "Reconstitution",
+    "specResearchFocus": "Research focus",
+    "specHeading": "Product information",
+    "productAbout": "About this compound",
+    "pdpSizeLabel": "Vial size",
+    "pdpPriceLabel": "Price",
+    "pdpDocumentation": "Documentation",
+    "recommendedTitle": "Recommended products",
+    "recommendedLede": "Often researched alongside {compound}.",
+    "recommendedFrom": "From {price}",
+    "specCategory": "Category",
+    "noResults": "No compounds match that search.",
+    "reset": "Reset filters",
+    "complianceResearch": "Research use only",
+    "complianceResearchEm": "Laboratory and in-vitro applications",
+    "complianceNoHuman": "Not for human consumption",
+    "complianceNoHumanEm": "No veterinary or clinical use",
+    "complianceDocs": "Documented purity",
+    "complianceDocsEm": "Read each published report alongside its sample name, lot number and laboratory method.",
+    "complianceShip": "Fast shipping",
+    "complianceShipEm": "Same-day dispatch",
+    "whatsappSupport": "WhatsApp support",
+    "emailSupport": "Email support",
+    "coaLibrary": "Certificates",
+    "freeShippingMarquee": "Free shipping on orders over €250.",
+    "promoCardStrong": "15% off your first order",
+    "promoCardHint": "Use code NEXUM15 at checkout",
+    "searchPlaceholder": "Search products…",
+    "searchSubmit": "Search",
+    "assureCoaTitle": "Batch COAs",
+    "assureCoaEm": "Read each published report alongside its sample name, lot number and laboratory ",
+    "assurePayTitle": "Secure checkout",
+    "assurePayEm": "Whop hosted payment"
+  },
+  "blog": {
+    "homeEyebrow": "Blog",
+    "indexTitle": "Blog",
+    "indexLede": "Research guides, lab news and everything you need to know about peptides.",
+    "empty": "No articles have been published yet."
+  },
+  "faq": {
+    "eyebrow": "Help centre",
+    "title": "Frequently asked questions",
+    "description": "Answers about Nexum Labs research peptides: EU manufacturing, per-batch purity testing, certificates of analysis, shipping times and delivery across the EU.",
+    "searchPlaceholder": "Search questions",
+    "empty": "No questions match your search.",
+    "topicMeta": "{count} answered topics",
+    "items": [
+      {
+        "question": "Are you actually EU-domestic?",
+        "answer": "Yes. Synthesis, testing, storage, and shipping all take place within the European Union."
+      },
+      {
+        "question": "How is purity verified?",
+        "answer": "Compare the lot code on the label with the public register. The report identifies the sample, laboratory and measurements for that lot."
+      },
+      {
+        "question": "What documentation comes with my order?",
+        "answer": "Compare the lot code on the label with the public register. The report identifies the sample, laboratory and measurements for that lot."
+      },
+      {
+        "question": "How fast do orders ship?",
+        "answer": "Orders placed before 2 pm CET are dispatched within 24-48 hours."
+      },
+      {
+        "question": "What compounds do you carry?",
+        "answer": "Browse the current catalogue for individual compounds, blends and packs."
+      },
+      {
+        "question": "Are these products for human use?",
+        "answer": "No. All products are for laboratory research use only — not for human or veterinary use."
+      },
+      {
+        "question": "Is Nexum Labs legit?",
+        "answer": "Check the Nexum Labs company details, the laboratory named on the published reports and how to verify a lot number."
+      },
+      {
+        "question": "What is the average purity of your peptides?",
+        "answer": "Find the matching sample and lot code to read its measured purity in the register."
+      },
+      {
+        "question": "Are your peptides third-party tested?",
+        "answer": "The register gives the sample, lot and laboratory for each published report. Where a verification link is available, the original result can be checked with the laboratory."
+      },
+      {
+        "question": "Who is Janoshik Analytical?",
+        "answer": "Janoshik Analytical is an independent laboratory specialised in HPLC and LC-MS analysis of research peptides. They have become the reference lab for the European research peptide market; their reports are publicly verifiable on their own site."
+      },
+      {
+        "question": "Do you ship across the European Union?",
+        "answer": "Yes. Orders ship from within the EU to all 27 member states with tracked delivery, usually within 24–48 hours of a paid order placed before 2 pm CET."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Support",
+    "heading": "Contact us",
+    "intro": "Questions about a compound, an order, or a COA? We answer fast.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent. We'll get back to you shortly.",
+    "error": "Could not send your message. Please try again."
+  },
+  "about": {
+    "meta": {
+      "title": "About Nexum Labs — research peptides shipped from the EU",
+      "description": "Nexum Labs supplies research compounds from its EU logistics centre. Its public register lists the laboratory reports available for identified batches."
+    },
+    "eyebrow": "About us",
+    "heading": "About Nexum Labs",
+    "intro": "Nexum Labs supplies research compounds from its EU logistics centre. Its public register lists the laboratory reports available for identified batches.",
+    "missionHeading": "What we do",
+    "mission": "Nexum Labs supplies compounds for laboratory research. The public register identifies the samples for which a report is available.",
+    "whereHeading": "Where we are",
+    "where": "The company behind the store is NEXUM BIOHACK LTD, a company located in Germany. Orders ship from our logistics centre in the European Union to Belgium, France, Germany, Italy, Luxembourg, the Netherlands, Portugal and Spain, each with an individual tracking number.",
+    "notHeading": "What we are not",
+    "not": "We are not a reseller of third-party batches. Every certificate on the certificates page corresponds to a batch we have had tested ourselves. We do not wholesale to other storefronts: nexumlabs.eu is the only online store selling Nexum Labs peptides.",
+    "ctaBefore": "More: our ",
+    "ctaTrust": "trust pillars",
+    "ctaMiddle": ", our ",
+    "ctaCoa": "certificates",
+    "ctaAfter": " and ",
+    "ctaContact": "contact",
+    "ctaEnd": ".",
+    "crumb": "About"
+  },
+  "cart": {
+    "heading": "Cart",
+    "empty": "Your cart is empty.",
+    "browse": "Browse catalog",
+    "total": "Total",
+    "checkout": "Proceed to checkout",
+    "remove": "Remove",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "secureNote": "You'll pay by card on Stripe. We never see your card number.",
+    "close": "Close",
+    "loading": "Updating your cart…",
+    "viewFullCart": "View full cart",
+    "pack": {
+      "label": "Pack",
+      "remove": "Remove pack"
+    },
+    "discount": {
+      "label": "Discount code",
+      "placeholder": "Enter your code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "Code {code} applied",
+      "invalidCode": "That discount code is not valid.",
+      "notActive": "That code is not active yet.",
+      "expired": "That code has expired.",
+      "currencyMismatch": "That code cannot be used in this currency.",
+      "belowMinimum": "Your order does not reach the minimum amount for that code.",
+      "usageLimitReached": "That code has reached its usage limit.",
+      "generic": "We could not apply that code. Please try again.",
+      "noSubtotalReduction": "Applied. It does not reduce the subtotal.",
+      "volumeDiscountActive": "A volume discount cannot be combined with a coupon.",
+      "twoCodeHint": "Enter up to two codes. Only the larger discount is applied.",
+      "addAnother": "Add another code",
+      "emailOfferNotEligible": "This first-purchase code requires the email address that requested it and no previous purchase."
+    },
+    "problems": {
+      "heading": "Check your cart before continuing",
+      "blocked": "Fix the problems listed above to complete your purchase.",
+      "outOfStock": "{name}: sold out. Remove it from your cart to continue.",
+      "insufficientStock": "{name}: only {count} units are available.",
+      "productUnavailable": "{name}: no longer on sale.",
+      "priceChanged": "{name}: the price changed since you added it.",
+      "quantityExceedsMax": "{name}: you have exceeded the maximum quantity per order.",
+      "countryRestricted": "{name}: we cannot ship it to the destination country.",
+      "unknownItem": "An item in your cart"
+    },
+    "freeShipping": {
+      "remaining": "You are {amount} away from free shipping",
+      "qualified": "Free shipping"
+    }
+  },
+  "checkout": {
+    "processing": {
+      "reference": "Order",
+      "waiting": {
+        "title": "Confirming your payment",
+        "body": "Your payment is being verified with our provider. This usually takes a few seconds. We will update this page automatically as soon as it is confirmed.",
+        "doNotClose": "Please do not close or reload this window."
+      },
+      "paid": {
+        "title": "Payment confirmed",
+        "body": "We have received your payment and your order is being prepared. You will get an email with the confirmation and tracking details."
+      },
+      "mismatch": {
+        "title": "Your payment needs a manual review",
+        "body": "The amount reported by the payment gateway does not match your order total, so we have held it rather than accepting it. Nothing will ship until a person has reviewed it. If you were charged, email us with your order number and we will resolve it, refunding you in full if that is the right outcome."
+      },
+      "failed": {
+        "title": "Payment was not completed",
+        "body": "We could not confirm payment for this order. You have not been charged. You can try again from your cart, or contact us if you think this is a mistake."
+      },
+      "timedOut": {
+        "title": "Still processing your payment",
+        "body": "Confirmation is taking longer than usual. Your order is safe: as soon as the payment is confirmed we will email you. Please do not pay again — contact us if you have any doubts."
+      },
+      "notFound": {
+        "title": "We could not find that order",
+        "body": "No order matches that reference. Check the link you followed, or contact us and we will track it down for you."
+      },
+      "missing": {
+        "title": "Order reference missing",
+        "body": "This link does not carry an order number, so we cannot look up its status.",
+        "action": "Go to my cart"
+      },
+      "continueShopping": "Continue shopping",
+      "contactSupport": "Contact support",
+      "servicePoint": {
+        "heading": "Pickup point"
+      }
+    },
+    "form": {
+      "title": "Checkout",
+      "heading": "Checkout",
+      "contactHeading": "Contact",
+      "email": "Email",
+      "addressHeading": "Shipping address",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "company": "Company",
+      "line1": "Address",
+      "houseNumber": "House number",
+      "line2": "Apartment, suite, etc.",
+      "city": "City",
+      "region": "Province / state",
+      "postalCode": "Postal code",
+      "country": "Country",
+      "countryPlaceholder": "Select a country",
+      "phone": "Phone",
+      "optional": "optional",
+      "vatNumber": "VAT number",
+      "shippingHeading": "Shipping method",
+      "shippingPrompt": "Enter your country and postal code to see shipping options.",
+      "shippingLoading": "Calculating shipping…",
+      "shippingUnserved": "We do not ship to this country yet.",
+      "shippingNone": "No shipping method covers this order. Contact us and we will sort it out.",
+      "shippingFree": "Free",
+      "shippingUnnamed": "Shipping method",
+      "termsLabel": "I have read and accept the terms and conditions.",
+      "termsLink": "Read the terms",
+      "submit": "Continue to payment",
+      "submitting": "Redirecting to payment…",
+      "emptyHeading": "Your cart is empty",
+      "emptyBody": "Add a product before checking out.",
+      "backToCart": "Back to cart",
+      "summaryHeading": "Order summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingPending": "Choose a method",
+      "discount": "Discount",
+      "total": "Total",
+      "taxNote": "VAT included in the total.",
+      "errors": {
+        "generic": "Could not start payment. Please try again.",
+        "validation": "Check the form: one of the fields is not valid.",
+        "outOfStock": "An item sold out while you were filling this in. Go back to your cart to review it.",
+        "priceChanged": "Prices have been updated. Go back to your cart to confirm the total.",
+        "rateLimited": "Too many attempts in a row. Wait a few seconds and try again.",
+        "payment": "The payment gateway rejected the request. You have not been charged.",
+        "conflict": "Your cart has changed. Go back to your cart to review it.",
+        "terms": "You must accept the terms and conditions to continue.",
+        "shippingMethod": "Select a shipping method.",
+        "servicePointRequired": "Choose a pickup point to continue.",
+        "servicePointNotAllowed": "This shipping method delivers to your address. Choose the shipping method again.",
+        "servicePointUnavailable": "The pickup point you chose is no longer available. Choose another and try again.",
+        "emailOfferNotEligible": "This first-purchase code requires the email address that requested it and no previous purchase.",
+        "offerUnavailable": "This offer code is no longer available. Please review your codes in the cart."
+      },
+      "servicePoint": {
+        "heading": "Pickup point",
+        "helper": "Choose your pickup point to confirm the order",
+        "placeholder": "Select a pickup point",
+        "needPostcode": "Enter your country and postal code to see pickup points.",
+        "loading": "Finding pickup points…",
+        "noneNearby": "This carrier has no pickup points near that postal code. Try another postal code or choose another shipping method.",
+        "addressNotFound": "We could not find that address: check the postal code.",
+        "unavailable": "We cannot load pickup points right now. Please try again.",
+        "retry": "Try again",
+        "distance": "{km} km",
+        "submitHint": "Choose a pickup point to continue.",
+        "shopType": {
+          "servicepoint": "Pickup point",
+          "locker": "Locker",
+          "post_office": "Post office",
+          "other": "Pickup point"
+        },
+        "days": {
+          "monday": "Mon",
+          "tuesday": "Tue",
+          "wednesday": "Wed",
+          "thursday": "Thu",
+          "friday": "Fri",
+          "saturday": "Sat",
+          "sunday": "Sun"
+        }
+      },
+      "transitRange": "{min}–{max} days",
+      "transitSingle": "{days, plural, one {# day} other {# days}}"
+    },
+    "flow": {
+      "eyebrow": "Secure checkout",
+      "title": "Checkout",
+      "lead": "Your details and shipping, then pay by card. Shipping is already selected — change it only if you want to.",
+      "steps": {
+        "cart": "Cart",
+        "details": "Details",
+        "payment": "Payment"
+      },
+      "cartHeading": "Your cart",
+      "deliveryHeading": "Delivery method",
+      "paymentHeading": "Bank transfer",
+      "paymentBody": "Place your order, then transfer the total using your order reference. We pack once payment clears — usually within one business day.",
+      "paymentMethod": "Bank transfer",
+      "reviewHeading": "Shipping to",
+      "legalHeading": "18+ · Research use only",
+      "legalBody": "These materials are supplied strictly for laboratory research. They are not medicines, not for human or veterinary use, and no dosing or therapeutic claims are made.",
+      "ackLabel": "I confirm I am 18 or older and that this order is for laboratory research use only, not human consumption.",
+      "summaryCompact": "Total",
+      "continueDetails": "Continue to details",
+      "continuePayment": "Continue to payment",
+      "placeOrder": "Pay {total}",
+      "submitting": "Opening secure payment…",
+      "stripeNote": "The next page is Stripe. Enter your card there — we never store it.",
+      "cancelled": "Payment was cancelled. Your details are still here.",
+      "stripeMissing": "Card payment is not set up on this server yet.",
+      "back": "Back",
+      "keepBrowsing": "Continue shopping",
+      "deliveryNotes": "Delivery notes",
+      "deliveryNotesPlaceholder": "Building access, door code, or leave with reception",
+      "fullName": "Full name",
+      "freeShippingUnlocked": "Free express shipping unlocked.",
+      "freeShippingRemaining": "Add {amount} more for free shipping.",
+      "freeShippingOnOrder": "Free shipping unlocked on this order.",
+      "loyaltyPoints": "You will earn {points} loyalty points.",
+      "orderFailed": "Could not place the order. Please try again.",
+      "ackRequired": "Confirm you are 18+ and that this order is for laboratory research use only.",
+      "validation": {
+        "name": "Enter the recipient name.",
+        "email": "Enter a valid email.",
+        "phone": "Enter a contact number.",
+        "line1": "Enter a street address.",
+        "suburb": "Enter a city.",
+        "country": "Select a country.",
+        "postcode": "Enter a postal code."
+      }
+    },
+    "confirm": {
+      "eyebrow": "Order received",
+      "title": "Thank you",
+      "titleWithName": "Thank you, {name}.",
+      "referenceLead": "Your order reference is {orderId}. ",
+      "emailSent": " We emailed payment details to {email}.",
+      "emailFailed": " Save this page — we could not send the confirmation email. Details are below.",
+      "emailFailedDetail": " Save this page — we could not send the confirmation email ({detail}). Details are below.",
+      "savePage": " Save this page for your payment details.",
+      "payHeading": "Pay by bank transfer",
+      "payIntro": "We have not confirmed the card payment yet. If you closed Stripe before paying, return to checkout and try again. Do not pay twice for the same order.",
+      "nextHeading": "What happens next",
+      "step1": "We confirm the transfer, usually within one business day.",
+      "step2": "Your order moves to Processing and is packed in discreet packaging.",
+      "loadingPayment": "Loading payment details…",
+      "copy": "Copy",
+      "copied": "Copied",
+      "labels": {
+        "payId": "PayID / reference email",
+        "accountName": "Account name",
+        "bsb": "BSB",
+        "accountNumber": "Account number",
+        "reference": "Reference",
+        "amount": "Amount"
+      },
+      "shippingTo": "Shipping to",
+      "backCatalogue": "Back to catalogue"
+    }
+  },
+  "coa": {
+    "eyebrow": "Quality control and analysis",
+    "title": "Batch certificates of analysis",
+    "pageTitle": "Certificates of Analysis",
+    "heroLede": "Find your batch report and verify it directly with the testing laboratory.",
+    "searchPlaceholder": "Search by product or batch number",
+    "viewPdf": "View PDF",
+    "verifyWithLab": "Verify with lab",
+    "lede": "Tested batches come with an independent certificate of analysis that you can consult directly.",
+    "empty": "No certificates have been published yet.",
+    "factsLabel": "Testing summary",
+    "factLabs": "Independent laboratory: {labs}",
+    "factVerifiable": "Publicly verifiable on the laboratory's website",
+    "productLabel": "Product",
+    "fields": {
+      "sample": "Sample",
+      "lot": "Batch",
+      "purity": "Measured purity",
+      "laboratory": "Laboratory",
+      "verificationKey": "Verification key"
+    },
+    "enlarge": "Enlarge document",
+    "download": "Download document",
+    "copyKey": "Copy",
+    "verify": "Check on {site}",
+    "viewAll": "See all certificates",
+    "byCompound": "By compound:",
+    "howWeTest": "How a batch is tested: HPLC and LC-MS explained",
+    "table": {
+      "heading": "Published lots at a glance",
+      "compound": "Compound",
+      "lot": "Lot",
+      "purity": "Measured purity",
+      "laboratory": "Laboratory",
+      "key": "Verification key"
+    },
+    "unreported": {
+      "heading": "References without a published report",
+      "intro": "These references have no certificate of analysis published on this page yet. They are listed so the register shows what it does not cover as plainly as what it does."
+    },
+    "molecule": {
+      "metaTitle": "{product} COA — lab analyses per lot",
+      "metaDescription": "{count, plural, one {# published certificate} other {# published certificates}} of analysis for {product}, lot by lot, each one verifiable on the laboratory’s own site.",
+      "heading": "{product} — certificates of analysis",
+      "lede": "{count, plural, one {# published lot} other {# published lots}}, each with its report and a link to check it on the laboratory’s own site.",
+      "buyLink": "Buy {product}",
+      "lotLink": "Lot {lot} page"
+    },
+    "lot": {
+      "metaTitle": "{product} lot {lot} — certificate of analysis",
+      "metaTitleWithPurity": "{product} lot {lot} — {purity} purity, COA",
+      "metaDescription": "Certificate of analysis for {product}, lot {lot}. Check the report at the source, on the laboratory’s own site.",
+      "metaDescriptionWithLab": "Certificate of analysis for {product}, lot {lot}, tested by {lab}. Check the report at the source, on the laboratory’s own site.",
+      "heading": "{product} — lot {lot}",
+      "lede": "Measured purity of lot {lot}: {purity}. The report below can be checked on the laboratory’s own site.",
+      "ledeNoPurity": "The certificate of analysis for lot {lot} of {product}, verifiable on the laboratory’s own site.",
+      "allLots": "All lots of {product}"
+    }
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lede": "Access your account to see your orders.",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "busy": "Signing in…",
+    "twoFactorLede": "Enter the code from your authenticator app.",
+    "totpLabel": "Verification code",
+    "errors": {
+      "credentials": "Incorrect email or password.",
+      "code": "That code is not valid. Request a new one.",
+      "captcha": "We could not verify that you are a person. Reload the page and try again.",
+      "forbidden": "This account cannot sign in from the store.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "generic": "We could not sign you in. Please try again."
+    },
+    "continue": "Continue",
+    "emailLede": "Enter your email address to continue.",
+    "usingEmail": "Signing in as {email}.",
+    "changeEmail": "Change",
+    "emailCode": "Email me a code instead",
+    "codeLede": "If that address has an account, we have sent it a six-digit code. It expires in a few minutes.",
+    "codeLabel": "Sign-in code",
+    "resendCode": "Send another code",
+    "usePassword": "Use my password",
+    "sendingCode": "Sending…",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create account"
+  },
+  "signUp": {
+    "title": "Create your account",
+    "lede": "Save your addresses and follow your order history.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "At least 12 characters. A long phrase beats scattered symbols.",
+    "marketing": "Email me product news and offers.",
+    "submit": "Create account",
+    "busy": "Creating account…",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "successTitle": "Check your inbox",
+    "successBody": "If that address can be registered, we have sent a link to confirm your account.",
+    "errors": {
+      "validation": "Check the details in the form and try again.",
+      "captcha": "We could not verify that you are human. Reload the page and try again.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "generic": "We could not complete your registration. Please try again."
+    }
+  },
+  "legal": {
+    "terms": {
+      "description": "Terms covering orders, payments and use of the Nexum Labs store.",
+      "title": "Terms and Conditions of Sale and Use",
+      "contentsHeading": "Contents",
+      "contents": [
+        {
+          "label": "1. Preamble",
+          "href": "#terms-section-1"
+        },
+        {
+          "label": "2. Definitions",
+          "href": "#terms-section-2"
+        },
+        {
+          "label": "3. Eligibility",
+          "href": "#terms-section-3"
+        },
+        {
+          "label": "4. Use of Products",
+          "href": "#terms-section-4"
+        },
+        {
+          "label": "5. Order Acceptance",
+          "href": "#terms-section-5"
+        },
+        {
+          "label": "6. Prices and Taxes",
+          "href": "#terms-section-6"
+        },
+        {
+          "label": "7. Payment",
+          "href": "#terms-section-7"
+        },
+        {
+          "label": "8. Shipping and Transfer of Risk",
+          "href": "#terms-section-8"
+        },
+        {
+          "label": "9. Returns",
+          "href": "#terms-section-9"
+        },
+        {
+          "label": "10. Limitation of Liability",
+          "href": "#terms-section-10"
+        },
+        {
+          "label": "11. Disclaimer of Warranties",
+          "href": "#terms-section-11"
+        },
+        {
+          "label": "12. Indemnification",
+          "href": "#terms-section-12"
+        },
+        {
+          "label": "13. Regulatory Compliance",
+          "href": "#terms-section-13"
+        },
+        {
+          "label": "14. Force Majeure",
+          "href": "#terms-section-14"
+        },
+        {
+          "label": "15. Governing Law",
+          "href": "#terms-section-15"
+        },
+        {
+          "label": "16. Dispute Resolution",
+          "href": "#terms-section-16"
+        },
+        {
+          "label": "17. Class Actions",
+          "href": "#terms-section-17"
+        },
+        {
+          "label": "18. Severability",
+          "href": "#terms-section-18"
+        },
+        {
+          "label": "19. Amendments to the Terms",
+          "href": "#terms-section-19"
+        },
+        {
+          "label": "20. Contact",
+          "href": "#terms-section-20"
+        }
+      ],
+      "sections": [
+        {
+          "id": "terms-section-1",
+          "heading": "1. PREAMBLE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These Terms and Conditions of Sale and Use (the “Terms”) govern access to the website operated by Nexum Labs (the “Site”) and any order placed through it."
+            },
+            {
+              "type": "paragraph",
+              "text": "By accessing the Site and/or placing an order, the Buyer acknowledges having read, understood, and accepted these Terms without reservation."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-2",
+          "heading": "2. DEFINITIONS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "“Nexum Labs,” “we,” “us,” “our”: NEXUM BIOHACK LTD, a company located in Germany."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Buyer”: any adult individual or legal entity making a purchase through the Site."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Products”: all items sold on the Site, divided into four categories:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Research Products: peptides, compounds, and materials intended exclusively for experimental laboratory use, regardless of presentation: lyophilized vial, research nasal spray, or pen format.",
+                "Topical Cosmetic Products: formulations intended for external application to the skin in accordance with their description.",
+                "Supplies: technical laboratory consumables.",
+                "Stacks: assortments combining several items, subject to the rules applicable to the most restrictive category among their components."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "“Research Use”: use exclusively for experimental or analytical purposes in a controlled environment."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Cosmetic Use”: external application intended for skin care or appearance, with no medical or therapeutic purpose."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-3",
+          "heading": "3. ELIGIBILITY",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "3.1 Research Products"
+            },
+            {
+              "type": "paragraph",
+              "text": "Products identified as Research Products are sold exclusively to qualified professionals, laboratories, academic institutions, and research entities."
+            },
+            {
+              "type": "paragraph",
+              "text": "The Buyer confirms that they have the skills required to handle research substances."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs reserves the right to request supporting documents and to refuse any order if in doubt."
+            },
+            {
+              "type": "paragraph",
+              "text": "3.2 Topical Cosmetic Products"
+            },
+            {
+              "type": "paragraph",
+              "text": "These Products may be purchased by any adult. They are intended for external use only, in accordance with their description and the instructions on their labeling."
+            },
+            {
+              "type": "paragraph",
+              "text": "3.3 Supplies"
+            },
+            {
+              "type": "paragraph",
+              "text": "Technical consumables may be purchased by any adult. Their availability does not constitute any recommendation for use in connection with Research Products."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-4",
+          "heading": "4. USE OF PRODUCTS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "4.1 Research Products"
+            },
+            {
+              "type": "paragraph",
+              "text": "Research Products are strictly intended for experimental laboratory purposes."
+            },
+            {
+              "type": "paragraph",
+              "text": "Use warning"
+            },
+            {
+              "type": "paragraph",
+              "text": "Not for human or veterinary consumption."
+            },
+            {
+              "type": "paragraph",
+              "text": "Not suitable for human or veterinary consumption."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs provides no instructions regarding administration or dosage. The Products are not intended to diagnose, treat, cure, or prevent any disease."
+            },
+            {
+              "type": "paragraph",
+              "text": "4.2 Topical Cosmetic Products"
+            },
+            {
+              "type": "paragraph",
+              "text": "These Products are intended for external application only. They are not intended to diagnose, treat, cure, or prevent any disease. Nexum Labs makes no medical or therapeutic claims regarding them. The Buyer is responsible for following the instructions on the labeling."
+            },
+            {
+              "type": "paragraph",
+              "text": "Regulatory statement · United States"
+            },
+            {
+              "type": "paragraph",
+              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-5",
+          "heading": "5. ORDER ACCEPTANCE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Every order constitutes an offer to purchase. Nexum Labs reserves the right to accept or refuse it at its sole discretion. An order is considered accepted only after confirmation or shipment."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-6",
+          "heading": "6. PRICES AND TAXES",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Prices may be changed at any time without notice; the price applicable to an order is the price displayed when the order is submitted."
+            },
+            {
+              "type": "paragraph",
+              "text": "Customs duties, import taxes, and local fees are the sole responsibility of the Buyer."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-7",
+          "heading": "7. PAYMENT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Payment methods currently available are displayed during checkout and may include payment by card, bank transfer, or cryptocurrency."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs reserves the right to refuse any suspicious transaction. In the event of an unjustified payment dispute, Nexum Labs may take appropriate steps to recover the amounts owed."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-8",
+          "heading": "8. SHIPPING AND TRANSFER OF RISK",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Products are shipped to destinations currently served by Nexum Labs. The list of available destinations is displayed during checkout and may change."
+            },
+            {
+              "type": "paragraph",
+              "text": "The risk of loss, damage, delay, or seizure is transferred to the Buyer in accordance with the mandatory rules applicable to the transaction concerned."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs shall not be liable, to the extent permitted by applicable law, for:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "customs delays;",
+                "import refusals;",
+                "administrative seizures;",
+                "losses attributable to the carrier."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The Buyer is responsible for verifying the legal compliance of the Products in their jurisdiction."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-9",
+          "heading": "9. RETURNS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Returns may be accepted only when the Product is unopened, its original packaging is intact, and the request is made within the applicable period stated in the Returns and Refunds Policy, which forms an integral part of these Terms."
+            },
+            {
+              "type": "paragraph",
+              "text": "Return shipping costs may be borne by the Buyer, subject to applicable mandatory provisions. No refund will be granted for a Product that has been opened, altered, or handled, except where mandatory law provides otherwise."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-10",
+          "heading": "10. LIMITATION OF LIABILITY",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "To the fullest extent permitted by applicable law, Nexum Labs’ total liability is limited to the amount paid for the Product concerned."
+            },
+            {
+              "type": "paragraph",
+              "text": "Statement in English"
+            },
+            {
+              "type": "paragraph",
+              "text": "IN NO EVENT SHALL NEXUM LABS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs shall not be liable, to the extent permitted by applicable law, for financial losses, loss of business, indirect damages, consequences of misuse, or use that does not comply with the accepted terms."
+            },
+            {
+              "type": "paragraph",
+              "text": "Liability concerning Topical Cosmetic Products is also limited to the amount paid for the Product concerned, except where mandatory provisions provide otherwise."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-11",
+          "heading": "11. DISCLAIMER OF WARRANTIES",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Products are provided “as is” and “as available,” to the extent permitted by applicable law."
+            },
+            {
+              "type": "paragraph",
+              "text": "Statement in English"
+            },
+            {
+              "type": "paragraph",
+              "text": "NEXUM LABS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs does not warrant the regulatory compliance of the Products in each specific jurisdiction of the Buyer."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-12",
+          "heading": "12. INDEMNIFICATION",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "To the extent permitted by applicable law, the Buyer agrees to indemnify and hold Nexum Labs harmless from any claim resulting from misuse, non-compliant use, violation of applicable laws, or unauthorized resale."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-13",
+          "heading": "13. REGULATORY COMPLIANCE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Buyer is responsible for verifying the legality of the Products in their jurisdiction, obtaining any required authorization, and complying with applicable laws and regulations."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-14",
+          "heading": "14. FORCE MAJEURE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs shall not be liable in the event of circumstances reasonably beyond its control, including, in particular:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "natural disaster;",
+                "conflict;",
+                "administrative decision;",
+                "logistics disruption;",
+                "regulatory change;",
+                "major disruption involving a service provider."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "terms-section-15",
+          "heading": "15. GOVERNING LAW",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "These Terms are governed by the laws of the State of New Mexico, United States, subject to any mandatory provisions that may apply to the Buyer in their jurisdiction."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-16",
+          "heading": "16. DISPUTE RESOLUTION AND ARBITRATION",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Any dispute may be submitted to binding arbitration in the State of New Mexico where that procedure is legally valid and enforceable against the Buyer concerned."
+            },
+            {
+              "type": "paragraph",
+              "text": "Statement in English"
+            },
+            {
+              "type": "paragraph",
+              "text": "The parties may agree to resolve an eligible dispute through binding arbitration, subject to applicable mandatory law."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-17",
+          "heading": "17. CLASS ACTIONS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Any waiver of a class action applies only to the extent that it is authorized and enforceable under applicable law."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-18",
+          "heading": "18. SEVERABILITY",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "If any clause is found to be invalid, illegal, or unenforceable, the remaining provisions shall remain in effect to the fullest extent possible."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-19",
+          "heading": "19. AMENDMENTS TO THE TERMS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs reserves the right to amend these Terms. Amendments take effect upon publication for future orders, subject to applicable legal provisions."
+            },
+            {
+              "type": "paragraph",
+              "text": "Each version is identified by a number and date, which are retained with the Buyer’s proof of acceptance."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-20",
+          "heading": "20. CONTACT",
+          "content": []
+        }
+      ]
+    },
+    "privacy": {
+      "description": "How Nexum Labs collects and uses personal data and how to exercise your privacy rights.",
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "heading": "1. Data controller",
+          "text": "NEXUM BIOHACK LTD, a company located in Germany, determines the purposes and means of the processing described in this Policy."
+        },
+        {
+          "heading": "2. Data we collect",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Depending on how you use the Site, we may collect the following information:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "first and last name;",
+                "company name, if applicable;",
+                "billing and delivery addresses;",
+                "email address and phone number;",
+                "order information;",
+                "records showing acceptance of contractual documents;",
+                "shipping-tracking information;",
+                "data needed to prevent fraud;",
+                "limited payment information provided by the payment provider;",
+                "IP address where collection is necessary and legally justified."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Data sources",
+          "text": "Data comes directly from you through order and contact forms, or from our service providers: the payment provider supplies payment status and the carrier supplies shipping-tracking information."
+        },
+        {
+          "heading": "4. Purposes",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "We may use data for the following purposes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "process and ship orders;",
+                "manage customer support;",
+                "record acceptance of the terms of sale and notices;",
+                "manage buyers’ declared eligibility;",
+                "prevent fraud and suspicious transactions;",
+                "meet legal, tax and accounting obligations;",
+                "manage logistics;",
+                "handle disputes or return requests;",
+                "secure the Site."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "We do not collect data for advertising profiles."
+            }
+          ]
+        },
+        {
+          "heading": "5. Legal bases",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Depending on the processing, we rely on:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "performance of a contract: processing and shipping orders, order-related customer support and returns;",
+                "compliance with a legal obligation: accounting and tax duties and retaining records of acceptance;",
+                "our legitimate interests: fraud prevention, Site security and proof of acceptance of terms;",
+                "your consent for optional marketing communications, separate from acceptance of the terms of sale and withdrawable at any time."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "6. Recipients",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Only where necessary, data may be shared with:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "authorised NEXUM BIOHACK LTD personnel;",
+                "payment providers and banks;",
+                "cryptocurrency payment providers;",
+                "carriers and logistics services;",
+                "the Site host and technical providers needed to operate the Site;",
+                "security and fraud-prevention providers;",
+                "competent authorities where required by law."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Personal data is not sold or rented to third parties."
+            }
+          ]
+        },
+        {
+          "heading": "7. Service providers",
+          "text": "We select providers that offer sufficient data-protection safeguards. They act on our instructions and under data-processing agreements where required."
+        },
+        {
+          "heading": "8. Payments",
+          "text": "The payment provider selected for a transaction processes payment data under its own terms. Depending on the service, it acts as a controller or processor. NEXUM BIOHACK LTD does not store complete bank-card details on its servers."
+        },
+        {
+          "heading": "9. Retention",
+          "text": "Data is kept for as long as necessary to process orders, meet legal, tax and accounting obligations, prevent fraud, handle disputes and prove acceptance of terms. After applicable retention periods, data is deleted or anonymised when no obligation requires it to be kept."
+        },
+        {
+          "heading": "10. Security",
+          "text": "We use reasonable technical and organisational measures to protect data against unauthorised access, disclosure, alteration, loss and destruction."
+        },
+        {
+          "heading": "11. Cookies and local storage",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Site does not use audience-measurement cookies, advertising pixels or marketing trackers. It uses a self-hosted Umami instance to measure audience anonymously and improve content, user journeys and technical performance."
+            },
+            {
+              "type": "paragraph",
+              "text": "This measurement may process:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "the page path and referring site;",
+                "campaign UTM parameters;",
+                "estimated country;",
+                "device type, operating system and browser;",
+                "LCP, INP, CLS, FCP and TTFB performance metrics."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Email and postal addresses, order references, customer IDs, form contents and raw IP addresses are never recorded in Umami. URL parameters other than the five permitted UTM parameters, and all URL fragments, are removed before data is sent."
+            },
+            {
+              "type": "paragraph",
+              "text": "Umami does not use session replay, heatmaps or individual identification. Data is hosted on our infrastructure, kept for no more than 25 months and then deleted. Browser Do Not Track is respected; you may also object to this measurement by enabling it in your browser settings."
+            },
+            {
+              "type": "paragraph",
+              "text": "Browser local storage is used only for strictly functional purposes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "remembering age confirmation;",
+                "storing cart contents;",
+                "remembering an applied promotional code;",
+                "remembering dismissal of the announcement banner."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "These values remain in the browser and can be cleared in its settings. Age confirmation is not consent to audience measurement. A consent mechanism will be provided if non-essential cookies are introduced."
+            }
+          ]
+        },
+        {
+          "heading": "12. International transfers",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "NEXUM BIOHACK LTD is a company located in Germany. Some data may be processed or accessed from countries where our providers operate, including for hosting, payment processing and logistics."
+            },
+            {
+              "type": "paragraph",
+              "text": "Where data subject to the General Data Protection Regulation is transferred outside the European Economic Area, the transfer must use a Chapter V mechanism, such as:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "an adequacy decision;",
+                "standard contractual clauses;",
+                "an applicable derogation."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "You may request information about applicable safeguards using the contact details in section 15."
+            }
+          ]
+        },
+        {
+          "heading": "13. Individual rights",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Subject to applicable law, you may have the following rights:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "the right to access your data;",
+                "the right to correct your data;",
+                "the right to erase your data;",
+                "the right to restrict processing;",
+                "the right to object to processing;",
+                "the right to request portability where applicable;",
+                "the right to withdraw consent at any time where processing is based on consent."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "We may reasonably verify your identity before acting on a request."
+            }
+          ]
+        },
+        {
+          "heading": "14. Complaints to a supervisory authority",
+          "text": "You may lodge a complaint with the competent supervisory authority, including the authority in your EU Member State of residence if you are located in the European Union."
+        },
+        {
+          "heading": "15. Contact",
+          "text": "For privacy questions or requests, use the Site contact form."
+        },
+        {
+          "heading": "16. Changes",
+          "text": "NEXUM BIOHACK LTD may update this Policy. The latest update date is shown at the top of the page. Changes take effect when published, subject to applicable law."
+        }
+      ],
+      "updatedAt": "Last updated: October 4, 2026",
+      "contentsHeading": "Contents"
+    },
+    "shipping": {
+      "description": "Nexum Labs shipping destinations, delivery charges, estimated transit times and parcel tracking.",
+      "title": "Shipping & delivery",
+      "sections": [
+        {
+          "id": "shipping-destinations",
+          "heading": "Destinations",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "We ship across Europe 🌍",
+              "tone": "accent"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Countries served:** Belgium, France, Germany, Italy, Luxembourg, the Netherlands, Portugal and Spain."
+            }
+          ]
+        },
+        {
+          "id": "shipping-rates",
+          "heading": "Rates and delivery times",
+          "content": [
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "Delivery method"
+                },
+                {
+                  "label": "Price",
+                  "kind": "figure"
+                },
+                {
+                  "label": "Estimated time"
+                }
+              ],
+              "rows": [
+                [
+                  "Pickup point · Mondial Relay/InPost",
+                  "€8.95",
+                  "3 to 5 days after dispatch"
+                ],
+                [
+                  "UPS pickup point",
+                  "€19.99",
+                  "2 to 4 days after dispatch"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**At checkout you can choose the pickup point closest to your home and collect your order whenever it suits you, with no need to wait in for a delivery.**"
+            },
+            {
+              "type": "paragraph",
+              "text": "More convenience, more flexibility, and a collection that fits your schedule."
+            },
+            {
+              "type": "paragraph",
+              "text": "🕒 Collect your order from the pickup point whenever suits you best.",
+              "tone": "accent"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Shipping is free on orders **over €250**.",
+                "Orders ship from our logistics centre in the European Union."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shipping-tracking",
+          "heading": "📦 Tracking your order",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Every order comes with its own **individual tracking number**, which we send you once it has shipped."
+            },
+            {
+              "type": "paragraph",
+              "text": "With this number you can check the status and location of your parcel at any time, and follow it all the way to the pickup point you chose."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Your order, always located — from dispatch to collection.**"
+            }
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "Use conditions applicable to each product category offered on the Site.",
+      "contentsHeading": "Contents",
+      "contents": [
+        {
+          "label": "1. General warning",
+          "href": "#general"
+        },
+        {
+          "label": "2. Research Products",
+          "href": "#recherche"
+        },
+        {
+          "label": "3. Topical cosmetic products",
+          "href": "#cosmetiques"
+        },
+        {
+          "label": "4. Laboratory supplies",
+          "href": "#fournitures"
+        },
+        {
+          "label": "5. No medical advice",
+          "href": "#conseil"
+        },
+        {
+          "label": "6. Buyer responsibility",
+          "href": "#responsabilite"
+        },
+        {
+          "label": "7. Related documents",
+          "href": "#documents"
+        }
+      ],
+      "sections": [
+        {
+          "id": "general",
+          "heading": "1. General warning",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Information published on this Site is provided for documentary and technical purposes. It is not medical advice, personalised scientific advice or a recommendation for use."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs makes no therapeutic, medical or results claims concerning the products presented."
+            },
+            {
+              "type": "callout",
+              "variant": "note",
+              "title": "Regulatory notice · United States",
+              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+            },
+            {
+              "type": "paragraph",
+              "text": "The statements on this Site have not been evaluated by the Food and Drug Administration."
+            }
+          ]
+        },
+        {
+          "id": "recherche",
+          "heading": "2. Research Products",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "This category includes all compounds intended for experimentation, regardless of presentation: vials of lyophilised peptides, **research nasal sprays**, pen formats and assortments containing these references."
+            },
+            {
+              "type": "paragraph",
+              "text": "These products are **strictly intended for experimental laboratory use**."
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "title": "Use warning",
+              "text": "*Not for human or veterinary consumption.*"
+            },
+            {
+              "type": "paragraph",
+              "text": "They are not intended to diagnose, treat, cure or prevent any disease."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs acts as a supplier of research materials and is neither a compounding pharmacy nor an establishment under sections 503A or 503B of the *Federal Food, Drug, and Cosmetic Act*."
+            },
+            {
+              "type": "paragraph",
+              "text": "These products are intended for qualified professionals operating in a controlled environment."
+            },
+            {
+              "type": "paragraph",
+              "text": "The Buyer acknowledges the experimental nature of these products, assumes full responsibility for handling them and agrees to comply with all laws and regulations applicable in their jurisdiction. Any use outside a strictly experimental setting is the sole responsibility of the user."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Nexum Labs does not provide administration instructions or dosage guidance.**"
+            }
+          ]
+        },
+        {
+          "id": "cosmetiques",
+          "heading": "3. Topical cosmetic products",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "This category includes formulations explicitly identified as topical cosmetics in the catalogue. They are intended for **external application only**, in accordance with their description and the instructions on their labelling."
+            },
+            {
+              "type": "paragraph",
+              "text": "They are not medicines and are not intended to diagnose, treat, cure or prevent any disease. Nexum Labs makes no medical or therapeutic claims concerning them."
+            },
+            {
+              "type": "paragraph",
+              "text": "The user is responsible for following the instructions on the label and using the product appropriately."
+            }
+          ]
+        },
+        {
+          "id": "fournitures",
+          "heading": "4. Laboratory supplies",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Technical consumables offered on the Site are intended for laboratory use. Their availability does not constitute a recommendation or instructions for using Research Products."
+            }
+          ]
+        },
+        {
+          "id": "conseil",
+          "heading": "5. No medical advice",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "No content on this Site (including a description, technical documentation, concentration calculator or support response) constitutes medical advice, a diagnosis or a prescription."
+            },
+            {
+              "type": "paragraph",
+              "text": "Only a qualified healthcare professional can answer health-related questions."
+            }
+          ]
+        },
+        {
+          "id": "responsabilite",
+          "heading": "6. Buyer responsibility",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "The Buyer is solely responsible for:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "verifying that the products are legal in their jurisdiction;",
+                "importing, possessing and using them in compliance with applicable laws;",
+                "their storage, handling and disposal;",
+                "complying with resale restrictions."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "To the extent permitted by applicable law, Nexum Labs disclaims all liability for non-compliant, improper or unlawful use, and reserves the right to refuse any order where the intended use appears incompatible with its terms of use."
+            }
+          ]
+        },
+        {
+          "id": "documents",
+          "heading": "7. Related documents",
+          "text": "",
+          "links": [
+            {
+              "label": "Terms and Conditions of Sale",
+              "href": "/terms"
+            },
+            {
+              "label": "Returns and Refunds Policy",
+              "href": "/returns"
+            },
+            {
+              "label": "Privacy Policy",
+              "href": "/privacy"
+            },
+            {
+              "label": "Available batch analyses",
+              "href": "/coa"
+            }
+          ]
+        }
+      ]
+    },
+    "notice": {
+      "description": "Publisher of the Nexum Labs store, contact information and intellectual property notices.",
+      "title": "Legal Notice",
+      "sections": [
+        {
+          "heading": "Website operator",
+          "text": "This Site is operated by NEXUM BIOHACK LTD, a company located in Germany. For enquiries, use the contact form on this Site."
+        },
+        {
+          "heading": "Intellectual property",
+          "text": "Site content, including text, visuals, logos and page design, is protected by applicable intellectual-property laws. Reproduction, publication or adaptation, in whole or in part, without prior authorisation is prohibited."
+        },
+        {
+          "heading": "Product information and documents",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Research Products on this Site are for experimental laboratory use only. They are not intended for human or veterinary consumption, or to diagnose, treat, cure or prevent a disease."
+            },
+            {
+              "type": "paragraph",
+              "text": "Related documents:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Terms and Conditions;",
+                "Privacy Policy;",
+                "Disclaimer;",
+                "Returns and Refunds Policy."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Contact and support",
+          "text": "Laboratory support is available Monday to Friday, 9:00–18:00 CET. Dedicated terms are available on request for laboratories and resellers. Please contact Nexum Labs using the contact form on this Site."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Returns and Refunds Policy",
+      "description": "Eligibility conditions, procedure, and refund processing.",
+      "contentsHeading": "Contents",
+      "contents": [
+        {
+          "label": "1. General principle",
+          "href": "#returns-section-1"
+        },
+        {
+          "label": "2. Products covered",
+          "href": "#returns-section-2"
+        },
+        {
+          "label": "3. Eligibility conditions",
+          "href": "#returns-section-3"
+        },
+        {
+          "label": "4. Time limit",
+          "href": "#returns-section-4"
+        },
+        {
+          "label": "5. Procedure",
+          "href": "#returns-section-5"
+        },
+        {
+          "label": "6. Return authorisation",
+          "href": "#returns-section-6"
+        },
+        {
+          "label": "7. Costs and risks",
+          "href": "#returns-section-7"
+        },
+        {
+          "label": "8. Inspection",
+          "href": "#returns-section-8"
+        },
+        {
+          "label": "9. Refund",
+          "href": "#returns-section-9"
+        },
+        {
+          "label": "10. Non-returnable products",
+          "href": "#returns-section-10"
+        },
+        {
+          "label": "11. Damaged, incorrect, or incomplete product",
+          "href": "#returns-section-11"
+        },
+        {
+          "label": "12. Right of withdrawal",
+          "href": "#returns-section-12"
+        },
+        {
+          "label": "13. Contact",
+          "href": "#returns-section-13"
+        }
+      ],
+      "sections": [
+        {
+          "id": "returns-section-1",
+          "heading": "1. GENERAL PRINCIPLE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Research Products sold by Nexum Labs are intended for experimental laboratory use. Because certain items are sensitive and their integrity must be preserved, returns are subject to specific rules."
+            },
+            {
+              "type": "paragraph",
+              "text": "Applicable rules may differ depending on the Product category, the status of the Buyer, whether the transaction is professional or consumer in nature, and applicable mandatory provisions."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-2",
+          "heading": "2. PRODUCTS COVERED",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "This Policy applies to the catalogue’s four categories: Research Products, Topical Cosmetic Products, Supplies, and Stacks. Stacks are subject to the rules of the most restrictive category among their components."
+            },
+            {
+              "type": "paragraph",
+              "text": "Injection pens: no returns"
+            },
+            {
+              "type": "paragraph",
+              "text": "Injection pens cannot be returned or exchanged. Their contents deteriorate when stored at room temperature, and Nexum Labs has no way to verify the cold chain once the parcel has been delivered. A returned pen therefore cannot be reintroduced into a safe supply chain: accepting it would mean putting it back on sale without any guarantee of its integrity."
+            },
+            {
+              "type": "paragraph",
+              "text": "This exclusion falls under the exception for goods liable to deteriorate rapidly. It does not affect statutory guarantees: a pen delivered damaged, incorrect, or non-conforming will still be handled under Section 11."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-3",
+          "heading": "3. ELIGIBILITY CONDITIONS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Subject to applicable law, a return may be accepted when:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "the Product is unopened;",
+                "the original seal is intact;",
+                "the packaging is complete and undamaged;",
+                "the Product has not been handled;",
+                "the Product has been stored under appropriate conditions;",
+                "the request is made within the applicable time limit."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Any Product that has been opened, handled, altered, or stored in uncontrolled conditions may be refused for return, subject to applicable mandatory rights."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-4",
+          "heading": "4. TIME LIMIT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Any return request must be made within the applicable time limit, stated in the order confirmation and running from receipt of the Products."
+            },
+            {
+              "type": "paragraph",
+              "text": "Where a mandatory right of withdrawal applies to the Buyer, the relevant time limit takes precedence (see Section 12)."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-5",
+          "heading": "5. PROCEDURE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "All return requests must be made using the contact method indicated on the Site, specifying the order number and the reason for the request."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-6",
+          "heading": "6. RETURN AUTHORISATION",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Return authorisation is issued before anything is sent back. No Product may be shipped without prior approval: an unauthorised return may not be processed."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-7",
+          "heading": "7. COSTS AND RISKS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Return costs may be borne by the Buyer, unless applicable law or the nature of the issue requires another solution, including when a Product is non-conforming or damaged, or an error is attributable to Nexum Labs."
+            },
+            {
+              "type": "paragraph",
+              "text": "The returned Product remains the sender’s responsibility until it is actually received, to the extent permitted by applicable law. Tracked and insured shipping is recommended."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-8",
+          "heading": "8. INSPECTION",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "After receipt, the returned Product is inspected to verify compliance with the eligibility conditions set out in Section 3."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-9",
+          "heading": "9. REFUND",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "If the return is accepted:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "the refund is made to the original payment method where technically possible;",
+                "another method may be offered where the original payment method does not allow a direct refund;",
+                "banking or technical processing times may vary."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Original shipping charges are not refundable, except where required by law or where an error is attributable to Nexum Labs."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs may refuse a refund if the return conditions are not met, subject to applicable mandatory rights."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-10",
+          "heading": "10. NON-RETURNABLE PRODUCTS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Where permitted by law, the following may in particular be excluded from return:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Products that have been opened or handled;",
+                "Products with a broken seal;",
+                "Products that have been stored improperly;",
+                "Customised Products and special orders;",
+                "Products that can no longer be reintroduced into a safe commercial supply chain;",
+                "Injection pens, in any condition, for the storage-related reasons set out in Section 2."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returns-section-11",
+          "heading": "11. DAMAGED, INCORRECT, OR INCOMPLETE PRODUCT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "If a Product is received damaged, incorrect, or incomplete, the Buyer is asked to contact Nexum Labs as soon as possible. Notification within 48 hours is recommended to help process the case."
+            },
+            {
+              "type": "paragraph",
+              "text": "The Buyer should provide:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "the order number;",
+                "a description of the issue;",
+                "photographs of the Product;",
+                "photographs of the packaging;",
+                "any other useful information."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Purpose of this time limit"
+            },
+            {
+              "type": "paragraph",
+              "text": "The 48-hour period is an operational recommendation intended to speed up processing. It does not remove any mandatory rights the Buyer may have, including under statutory guarantees applicable in their jurisdiction."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-12",
+          "heading": "12. RIGHT OF WITHDRAWAL",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Research Products are intended for professional Buyers acting in the course of their business. For these Buyers, consumer withdrawal rights are not intended to apply."
+            },
+            {
+              "type": "paragraph",
+              "text": "Where a Buyer acts as a consumer and the sale is legally available to them, they may benefit from a right of withdrawal under the conditions and time limits provided by the regulations applicable in their jurisdiction."
+            },
+            {
+              "type": "paragraph",
+              "text": "However, this right may not be exercised, in accordance with exceptions generally provided by those regulations, for:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "sealed Products that cannot be returned for health protection or hygiene reasons and that were unsealed after delivery;",
+                "Products made to specific specifications;",
+                "Products liable to deteriorate rapidly, including injection pens."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returns-section-13",
+          "heading": "13. CONTACT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "No return may be shipped before return authorisation has been obtained."
+            }
+          ]
+        }
+      ]
+    },
+    "contentsLabel": "Contents"
+  },
+  "trust": {
+    "meta": {
+      "title": "Why trust Nexum Labs — testing, lab, EU shipping",
+      "description": "Check the Nexum Labs company details, the laboratory named on the published reports and how to verify a lot number."
+    },
+    "eyebrow": "Trust & transparency",
+    "heading": "Why trust Nexum Labs",
+    "intro": "Trust in a research peptide supplier reduces to five things. We publish all five, with a way for anyone to check each one at source.",
+    "pillarsHeading": "The five pillars",
+    "pillars": [
+      {
+        "strong": "3+ years in operation.",
+        "rest": "Continuous activity since 2023, by NEXUM BIOHACK LTD, the company named in the legal notice."
+      },
+      {
+        "strong": "Published lot results",
+        "rest": "Find the matching sample and lot code to read its measured purity in the register."
+      },
+      {
+        "strong": "Janoshik Analytical COAs.",
+        "rest": "Independent EU lab, HPLC + LC-MS, verification link on every certificate."
+      },
+      {
+        "strong": "EU-domestic shipping.",
+        "rest": "From within the Union to all 27 member states, with tracking."
+      },
+      {
+        "strong": "GDPR compliance.",
+        "rest": "No data sold, full disclosure in the privacy policy, cookie consent with Google Consent Mode v2."
+      }
+    ],
+    "companyHeading": "The company",
+    "company": "Nexum Labs is operated by NEXUM BIOHACK LTD, a company located in Germany. Orders ship from its logistics centre in the European Union, so delivery within the EU is tracked end to end. The legal notice names the company; enquiries go through the contact form.",
+    "shipHeading": "Shipping",
+    "ship": "We ship from within the European Union to all 27 member states, with tracked delivery. Orders paid before 2 pm CET are dispatched within 24–48 hours.",
+    "ctaBefore": "See the proof: ",
+    "ctaCoa": "certificates",
+    "ctaMiddle": ", read the ",
+    "ctaFaq": "FAQ",
+    "ctaAfter": ", or ",
+    "ctaContact": "contact us",
+    "ctaEnd": " directly.",
+    "crumb": "Trust"
+  },
+  "floatingShop": "Products",
+  "whatsapp": {
+    "order": "Hi Nexum Labs, I have a question about my order.",
+    "shipment": "Hi Nexum Labs, I have a question about my shipment.",
+    "coa": "Hi Nexum Labs, I would like the COA for"
+  }
+}

@@ -1,0 +1,5 @@
+.coa-hero {
+  background-color: #f7f9fc;
+  background-image: radial-gradient(ellipse at center, transparent, #f7f9fc 90%), linear-gradient(to right, #2448e810 1px, transparent 1px), linear-gradient(to bottom, #2448e810 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}

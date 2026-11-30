@@ -1,0 +1,129 @@
+/* Compact page head — FAQ, Contact, similar subpages */
+.subpage-head {
+  padding-top: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 24px);
+  padding-bottom: clamp(20px, 3vw, 28px);
+  border-bottom: 1px solid rgba(13, 15, 21, 0.06);
+  background: #ffffff;
+}
+
+.subpage-head--section {
+  padding-top: clamp(40px, 5vw, 56px);
+}
+
+.home-band__actions {
+  margin: 18px 0 0;
+}
+
+.home-band__more {
+  margin: clamp(20px, 3vw, 28px) 0 0;
+  text-align: center;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-band__more a {
+  color: #2b2fd9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-band__more a:hover {
+  color: #2326c0;
+}
+
+.home-coa-band,
+.home-faq-band {
+  background: #ffffff;
+  border-top: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+.home-faq-band .subpage-body {
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+.home-faq-band .faq-register .faq-list--register,
+.home-faq-band .faq-register .faq-page-empty {
+  width: 100%;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-faq-band .faq-register .faq-page-empty {
+  text-align: center;
+}
+
+.home-coa-band .subpage-body.coa-register {
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+.subpage-head__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #878d9a;
+}
+
+.subpage-head__crumb a {
+  color: #565b67;
+  text-decoration: none;
+}
+
+.subpage-head__crumb a:hover {
+  color: #2b2fd9;
+}
+
+.subpage-head__crumb [aria-current='page'] {
+  color: #0d0f15;
+  font-weight: 600;
+}
+
+.subpage-head__crumb-sep {
+  color: #c5c9d2;
+}
+
+.subpage-head__eyebrow {
+  margin: 0 0 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2326c0;
+}
+
+.subpage-head__title {
+  margin: 0 0 12px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0d0f15;
+}
+
+.subpage-head__lead {
+  margin: 0;
+  max-width: 42rem;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.58;
+  color: #565b67;
+}
+
+.subpage-head__meta {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #565b67;
+}
+
+.subpage-body {
+  padding: clamp(28px, 4vw, 40px) 0 96px;
+  background: #ffffff;
+}

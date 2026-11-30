@@ -1,0 +1,131 @@
+body.page-contact .contact-page,
+body.page-contact .subpage-body,
+body.page-contact .site {
+  background: #ffffff;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .contact-layout {
+    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+  }
+}
+
+.contact-meta {
+  padding: clamp(20px, 3vw, 26px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #f8f9fc;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+.contact-meta h2 {
+  margin: 0 0 10px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+.contact-meta h2:not(:first-child) {
+  margin-top: 22px;
+}
+
+.contact-meta p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #565b67;
+}
+
+.contact-meta a:not(.whatsapp-cta):not(.button) {
+  color: #2b2fd9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-meta a:not(.whatsapp-cta):not(.button):hover {
+  color: #2326c0;
+}
+
+.contact-meta .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+
+.contact-meta .micro-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(13, 15, 21, 0.08);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #878d9a;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 26px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d0f15;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 12px;
+  background: #ffffff;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #0d0f15;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #878d9a;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(43, 47, 217, 0.4);
+  box-shadow: 0 0 0 3px rgba(43, 47, 217, 0.12);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact-form .button {
+  justify-self: start;
+  margin-top: 4px;
+}

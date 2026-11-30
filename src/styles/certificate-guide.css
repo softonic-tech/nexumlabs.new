@@ -1,0 +1,405 @@
+/* COA page — clean white canvas + full-width hero band */
+body.page-coa .coa-page,
+body.page-coa .coa-register,
+body.page-coa .site,
+body.page-shop .home-coa-band {
+  background: #ffffff;
+}
+
+/* COA hero layout: see catalog-intro-hero.css (shared with shop / bundles) */
+
+.coa-hero .page-intro-hero__fact {
+  display: none;
+}
+
+.coa-hero .page-intro-hero__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #565b67;
+}
+
+.coa-hero .page-intro-hero__meta::before {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: url('/assets/coa/icons/external-link.svg') center / contain no-repeat;
+  opacity: 0.75;
+}
+
+/* COA search — below hero (same horizontal rhythm as hero) */
+.coa-toolbar-band {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(13, 15, 21, 0.08);
+  padding-bottom: 22px;
+  margin-top: -4px;
+}
+
+.coa-toolbar-band .coa-hero-search {
+  padding: 16px 18px;
+  border: 1px solid rgba(13, 15, 21, 0.09);
+  border-radius: 14px;
+  background: #f8f9fc;
+}
+
+.coa-toolbar-band__filter {
+  margin-bottom: 12px;
+}
+
+.coa-toolbar-band__filter-note {
+  margin: 0;
+  font-size: 14px;
+  color: #565b67;
+}
+
+.coa-toolbar-band__filter-note a {
+  color: #2b2fd9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hero search */
+.coa-hero-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.coa-hero-search__field {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.coa-hero-search__icon {
+  display: flex;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+.coa-hero-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 13px 0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  color: #0d0f15;
+  background: transparent;
+  outline: none;
+}
+
+.coa-hero-search__input::placeholder {
+  color: #878d9a;
+}
+
+.coa-hero-search__submit {
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Register list */
+body.page-coa .coa-register,
+body.page-shop .home-coa-band .coa-register {
+  padding: clamp(32px, 5vw, 48px) 0 96px;
+  background: #ffffff;
+}
+
+@media (min-width: 900px) {
+  body.page-coa .coa-register,
+  body.page-shop .home-coa-band .coa-register {
+    padding-top: 24px;
+  }
+}
+
+body.page-coa .coa-list--register,
+body.page-shop .home-coa-band .coa-list--register {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Register card — mockup row */
+.coa-register-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 3vw, 28px);
+  align-items: center;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+.coa-register-card__thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+  background: rgba(36, 72, 232, 0.08);
+  text-decoration: none;
+  color: #2448e8;
+  transition: background 0.2s ease;
+}
+
+a.coa-register-card__thumb:hover {
+  background: rgba(36, 72, 232, 0.12);
+}
+
+.coa-register-card__thumb-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.coa-register-card__thumb-icon img {
+  width: 28px;
+  height: 28px;
+}
+
+.coa-register-card__thumb-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coa-register-card__main {
+  min-width: 0;
+}
+
+.coa-register-card__title {
+  margin: 0 0 16px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #0d0f15;
+}
+
+.coa-register-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 0 0 18px;
+  border-bottom: 1px solid rgba(13, 15, 21, 0.07);
+}
+
+.coa-register-card__metric {
+  margin: 0;
+  padding-right: 16px;
+  border-right: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+.coa-register-card__metric:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.coa-register-card__metric dt {
+  margin: 0 0 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+.coa-register-card__metric dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0d0f15;
+}
+
+.coa-register-card__code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.coa-register-card__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.coa-register-card__copy:hover {
+  background: rgba(36, 72, 232, 0.1);
+}
+
+.coa-register-card__copy .coa-card__icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.coa-register-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 16px;
+}
+
+.coa-register-card__view {
+  padding: 10px 22px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.coa-register-card__verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b2fd9;
+  text-decoration: none;
+}
+
+.coa-register-card__verify:hover {
+  color: #2326c0;
+}
+
+.coa-register-card__purity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 112px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(36, 72, 232, 0.1);
+  text-align: center;
+}
+
+.coa-register-card__purity--empty {
+  visibility: hidden;
+  min-height: 1px;
+  padding: 0;
+  background: transparent;
+}
+
+.coa-register-card__purity-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #0d0f15;
+}
+
+.coa-register-card__purity-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #565b67;
+}
+
+@media (max-width: 900px) {
+  .coa-register-card {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'thumb main'
+      'purity purity';
+  }
+
+  .coa-register-card__thumb {
+    grid-area: thumb;
+  }
+
+  .coa-register-card__main {
+    grid-area: main;
+  }
+
+  .coa-register-card__purity {
+    grid-area: purity;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .coa-register-card__purity--empty {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .coa-register-card {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'thumb' 'main' 'purity';
+  }
+
+  .coa-register-card__thumb {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 14px;
+  }
+
+  .coa-register-card__metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .coa-register-card__metric {
+    border-right: 0;
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(13, 15, 21, 0.06);
+  }
+
+  .coa-register-card__metric:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+body.page-coa .coa-page-empty,
+body.page-coa .coa-home__loading,
+body.page-shop .home-coa-band .coa-page-empty,
+body.page-shop .home-coa-band .coa-home__loading {
+  text-align: center;
+  color: #565b67;
+}

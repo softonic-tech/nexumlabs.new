@@ -1,0 +1,2077 @@
+{
+  "meta": {
+    "title": "Onderzoekspeptiden kopen in Europa | Nexum Labs",
+    "description": "Leverancier van onderzoekspeptiden in de EU. Onafhankelijke HPLC- en LC-MS-tests, COA's per batch, verzending met track & trace."
+  },
+  "marquee": {
+    "items": [
+      "3+ jaar actief",
+      "Gepubliceerde partijresultaten",
+      "Onafhankelijke COA’s door Janoshik Analytical",
+      "Rapporten per partijnummer",
+      "Discrete verpakking",
+      "Verzending met track & trace",
+      "Veilig betalen",
+      "Gratis verzending bij bestellingen boven €250."
+    ]
+  },
+  "common": {
+    "brand": "NEXUMLABS",
+    "brandTagline": "Precisie, zuiverheid en compromisloze normen.",
+    "languages": {
+      "es": "Spaans",
+      "en": "Engels",
+      "fr": "Frans",
+      "nl": "Nederlands"
+    },
+    "switchLanguage": "Taal wijzigen",
+    "menu": "Menu",
+    "closeMenu": "Menu sluiten",
+    "cart": "Winkelwagen",
+    "search": {
+      "label": "Producten zoeken",
+      "placeholder": "Zoek producten…",
+      "submit": "Zoeken"
+    },
+    "account": {
+      "signIn": "Inloggen",
+      "signOut": "Uitloggen",
+      "greeting": "Hoi {name}",
+      "dashboard": "Naar dashboard"
+    },
+    "addToCart": "In winkelwagen",
+    "checkout": "Verder naar afrekenen",
+    "nav": {
+      "menu": "Menu",
+      "shop": "Winkel",
+      "products": "Producten",
+      "bundles": "Bundels",
+      "certificates": "Certificaten",
+      "faq": "FAQ",
+      "blog": "Blog",
+      "contact": "Contact",
+      "primaryNav": "Hoofdnavigatie",
+      "home": "Home",
+      "buildStack": "Stapel samenstellen",
+      "about": "Over ons",
+      "labStandards": "Labstandaarden",
+      "coa": "Certificaten",
+      "shipping": "Verzending en levering",
+      "allProducts": "Alle producten",
+      "signIn": "Inloggen",
+      "myAccount": "Mijn account",
+      "signInRegister": "Inloggen / Registreren",
+      "viewCart": "Winkelwagen bekijken"
+    },
+    "shopCategories": {
+      "all": "Alle producten",
+      "cognitive": "Cognitief",
+      "glp": "GLP-onderzoek",
+      "supplies": "Labbenodigdheden",
+      "longevity": "Longevity",
+      "recovery": "Herstel",
+      "stacks": "Bundels",
+      "skincare": "Huidverzorging"
+    }
+  },
+  "footer": {
+    "blurb": "Nexum Labs levert stoffen uitsluitend voor laboratoriumonderzoek. Het openbare register vermeldt voor welke monsters een rapport beschikbaar is.",
+    "shopHeading": "Shop",
+    "supportHeading": "Hulp & community",
+    "infoHeading": "Juridisch",
+    "products": "Producten",
+    "buildStack": "Stel je stack samen",
+    "newArrivals": "Nieuw",
+    "bestSellers": "Bestsellers",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "shipping": "Verzending en levering",
+    "returns": "Retourneren",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "disclaimer": "Uitsluitend voor laboratoriumonderzoek.",
+    "rights": "© 2026 NexumLabs. Alle rechten voorbehouden.",
+    "madeIn": "Gemaakt in de EU",
+    "ships": "Verzending door heel Europa"
+  },
+  "home": {
+    "trustLabel": "Waarom onderzoekers voor Nexum Labs kiezen",
+    "trust": [
+      {
+        "title": "Laboratoriumrapporten",
+        "body": "Bekijk de gemeten waarden"
+      },
+      {
+        "title": "Snelle verzending",
+        "body": "Verzonden op dezelfde dag"
+      },
+      {
+        "title": "Traceerbaarheid per partij",
+        "body": "Vergelijk het partijnummer met het rapport"
+      },
+      {
+        "title": "Discrete verzending & track & trace",
+        "body": "We verzenden door heel Europa."
+      }
+    ],
+    "bannerTitle": "Premium peptiden in heel Europa",
+    "bannerLede": "Precisie, zuiverheid en compromisloze normen.",
+    "bannerStrong": "Kwaliteit waarop je kunt vertrouwen.",
+    "bannerImageAlt": "Nexum Labs-flacons MOTS-C en GHK-Cu op een glazen voet",
+    "ctaCatalog": "Bekijk catalogus",
+    "ctaCertificates": "Bekijk certificaten",
+    "faqViewAll": "Alle vragen bekijken",
+    "certificatesTitle": "Certificaten van geanalyseerde batches",
+    "certificatesLede": "Lees elk gepubliceerd rapport bij sample, lot en laboratoriummethode.",
+    "certificatesRailLabel": "Gepubliceerde certificaten",
+    "certificatesExplainer": [
+      {
+        "title": "Identiteit",
+        "body": "Massaspectrometrie bevestigt de molecuul op het etiket."
+      },
+      {
+        "title": "Zuiverheid",
+        "body": "Chromatografie registreert de pieken die de methode aantoont."
+      },
+      {
+        "title": "Concentratie",
+        "body": "Controleer of het rapport een hoeveelheid per vial of per volume vermeldt."
+      }
+    ]
+  },
+  "landing": {
+    "skipCategories": "Naar categorieën",
+    "filmAria": "Introductie Nexum Labs",
+    "heroEyebrow": "PRECISIEONDERZOEK",
+    "heroTitle": "Premium peptiden in heel Europa",
+    "heroTitleEm": "Kwaliteit waarop je kunt vertrouwen.",
+    "heroDescription": "Precisie, zuiverheid en compromisloze normen.",
+    "heroCta": "Bekijk catalogus",
+    "signature": "HET NEXUM\nHANDTEKENING",
+    "chapterEyebrow": "02 / DE COLLECTIE",
+    "chapterTitle": "Kleine schaal.",
+    "chapterTitleEm": "Oneindige\nnieuwsgierigheid.",
+    "chapterLead": "Uitgelichte producten",
+    "chapterCta": "Bekijk alle producten",
+    "conceptCaption": "Uitsluitend voor laboratoriumonderzoek.",
+    "scrollCue": "Scroll om te verkennen",
+    "trustStrip": [
+      "3+ jaar actief",
+      "Gepubliceerde partijresultaten",
+      "Onafhankelijke COA’s door Janoshik Analytical",
+      "Rapporten per partijnummer",
+      "Discrete verpakking",
+      "Verzending met track & trace",
+      "Veilig betalen",
+      "Gratis verzending bij bestellingen boven €250."
+    ],
+    "capabilities": {
+      "eu": "Gemaakt in de EU",
+      "dispatch": "Snelle verzending",
+      "secure": "100% veilig betalen",
+      "batch": "Traceerbaarheid per partij",
+      "support": "Snelle hulp",
+      "packaging": "Discrete verpakking"
+    },
+    "categoriesEyebrow": "Categorieën",
+    "categoriesTitle": "Shop per categorie",
+    "categoriesLead": "Lees elk gepubliceerd rapport samen met de monsternaam, het partijnummer en de laboratoriummethode.",
+    "shopAll": "Bekijk alle producten",
+    "explore": "Ontdekken",
+    "viewLibrary": "Bekijk certificaten",
+    "categories": [
+      {
+        "key": "cognitive",
+        "title": "Cognitief",
+        "body": "Nootropische en neuroprotectieve onderzoekspeptiden."
+      },
+      {
+        "key": "glp",
+        "title": "GLP-onderzoek",
+        "body": "Onderzoeksverbindingen voor GLP-1-, GIP- en glucagon-as."
+      },
+      {
+        "key": "supplies",
+        "title": "Labbenodigdheden",
+        "body": "Steriel bacteriostatisch water en labverbruik."
+      },
+      {
+        "key": "longevity",
+        "title": "Longevity",
+        "body": "Celenergie, NAD-pad en mitochondriaal onderzoek."
+      },
+      {
+        "key": "recovery",
+        "title": "Herstel",
+        "body": "Secretagoge en weefselherstel-peptiden."
+      },
+      {
+        "key": "stacks",
+        "title": "Bundels",
+        "body": "Samengestelde multi-peptide stacks."
+      },
+      {
+        "key": "skincare",
+        "title": "Huidverzorging",
+        "body": "Koperpeptiden en verwante verbindingen."
+      },
+      {
+        "key": "coa",
+        "title": "Certificaten",
+        "body": "Lees elk gepubliceerd rapport samen met de monsternaam, het partijnummer en de laboratoriummethode."
+      }
+    ],
+    "researchNotice": "Uitsluitend voor laboratoriumonderzoek.",
+    "researchTitle": "Voor het lab.",
+    "researchTitleAccent": "Niet voor menselijk gebruik.",
+    "researchBody": "Producten op deze site worden uitsluitend voor onderzoeksdoeleinden verkocht en zijn niet bedoeld voor menselijke consumptie, medisch gebruik, diagnostische toepassingen of enig ander in-vivogebruik. Met je aankoop bevestig je dat je een gekwalificeerde onderzoeker bent."
+  },
+  "bundles": {
+    "lead": "Samengestelde multi-peptide packs — één kit, meerdere verbindingen. Losse peptiden staan in de hoofdcatalogus.",
+    "catalogMeta": "{count} samengestelde packs · batchdocumentatie waar gepubliceerd"
+  },
+  "shop": {
+    "skipCatalogue": "Naar catalogus",
+    "eyebrow": "Onderzoek vandaag",
+    "title": "Premium onderzoek",
+    "titleEm": "peptiden",
+    "lead": "Precisie, zuiverheid en compromisloze normen.",
+    "trustLab": "Laboratoriumrapporten",
+    "trustHplc": "HPLC-getest",
+    "trustResearch": "Uitsluitend voor laboratoriumonderzoek.",
+    "claims": [
+      "Kwaliteit",
+      "Zuiverheid",
+      "Precisie"
+    ],
+    "brandSub": "NEXUMLABS",
+    "brandEm": "Precisie, zuiverheid en compromisloze normen.",
+    "fullCatalogue": "Volledige catalogus",
+    "researchCatalogue": "Onderzoekscatalogus",
+    "lowStock": "Lage voorraad",
+    "volumeBar2Units": "2 units ·",
+    "volumeBar2Save": "5% korting",
+    "volumeBar3Units": "3 units ·",
+    "volumeBar3Save": "10% korting",
+    "allProducts": "Alle producten",
+    "pageHeading": "Onderzoekspeptiden",
+    "pageIntro": "Blader door de catalogus op verbinding en vergelijk beschikbare formaten, prijzen en batchdocumenten.",
+    "breadcrumbHome": "Home",
+    "catalogMeta": "{count} onderzoeksverbindingen · batchdocument bij elke listing",
+    "sortLabel": "Sorteren",
+    "sortAria": "Producten sorteren",
+    "categoryFilterAria": "Filter op categorie",
+    "allCategories": "Alle",
+    "volumeOfferLabel": "Hoeveelheidskorting",
+    "volumeOffer2": "2 stuks — 5% korting",
+    "volumeOffer3": "3+ stuks — 10% korting",
+    "volumeAdd2": "2 toevoegen · 5% korting",
+    "volumeAdd3": "3 toevoegen · 10% korting",
+    "volumeHint": "2 van hetzelfde product → 5% op die regel. 3 of meer → 10%.",
+    "volumeSavings": "Volumebesparing",
+    "volumeLines": "kortingsregels",
+    "catalogueNote": "Producten op deze site worden uitsluitend voor onderzoeksdoeleinden verkocht en zijn niet bedoeld voor menselijke consumptie, medisch gebruik, diagnostische toepassingen of enig ander in-vivogebruik. Met je aankoop bevestig je dat je een gekwalificeerde onderzoeker bent.",
+    "complianceTitle": "Voor het lab.",
+    "complianceEm": "Niet voor menselijk gebruik.",
+    "sortFeatured": "Uitgelicht",
+    "sortBestsellers": "Bestsellers",
+    "sortPriceAsc": "Prijs ↑",
+    "sortPriceDesc": "Prijs ↓",
+    "sortName": "Naam A–Z",
+    "verifiedDocs": "Geverifieerde docs",
+    "researchGrade": "Onderzoeksgraad",
+    "add": "In winkelwagen",
+    "added": "Toegevoegd",
+    "loading": "Catalogus laden…",
+    "specForm": "Vorm",
+    "specPurity": "Zuiverheid",
+    "specStorageLyophilised": "Bewaring lyofilisaat",
+    "specStorageReconstituted": "Na reconstitutie",
+    "specReconstitution": "Reconstitutie",
+    "specResearchFocus": "Onderzoeksfocus",
+    "specHeading": "Productinformatie",
+    "productAbout": "Over dit bestanddeel",
+    "pdpSizeLabel": "Viaalformaat",
+    "pdpPriceLabel": "Prijs",
+    "pdpDocumentation": "Documentatie",
+    "recommendedTitle": "Aanbevolen producten",
+    "recommendedLede": "Vaak onderzocht naast {compound}.",
+    "recommendedFrom": "Vanaf {price}",
+    "specCategory": "Categorie",
+    "noResults": "Geen verbindingen gevonden.",
+    "reset": "Filters wissen",
+    "complianceResearch": "Alleen onderzoeksgebruik",
+    "complianceResearchEm": "Laboratorium- en in-vitrotoepassingen",
+    "complianceNoHuman": "Niet voor menselijke consumptie",
+    "complianceNoHumanEm": "Geen veterinair of klinisch gebruik",
+    "complianceDocs": "Gedocumenteerde zuiverheid",
+    "complianceDocsEm": "Lees elk gepubliceerd rapport samen met de monsternaam, het partijnummer en de laboratoriummethode.",
+    "complianceShip": "Snelle verzending",
+    "complianceShipEm": "Verzonden op dezelfde dag",
+    "whatsappSupport": "WhatsApp-ondersteuning",
+    "emailSupport": "E-mailondersteuning",
+    "coaLibrary": "Certificaten",
+    "freeShippingMarquee": "Gratis verzending bij bestellingen boven €250.",
+    "promoCardStrong": "15% korting op je eerste bestelling",
+    "promoCardHint": "Code NEXUM15 bij afrekenen",
+    "searchPlaceholder": "Zoek producten…",
+    "searchSubmit": "Zoeken",
+    "assureCoaTitle": "COA per batch",
+    "assureCoaEm": "Lees elk gepubliceerd rapport samen met de monsternaam, het partijnummer en de l",
+    "assurePayTitle": "Veilig afrekenen",
+    "assurePayEm": "Whop-checkout"
+  },
+  "blog": {
+    "homeEyebrow": "Blog",
+    "indexTitle": "Blog",
+    "indexLede": "Onderzoeksgidsen, labnieuws en alles wat je moet weten over peptiden.",
+    "empty": "Er zijn nog geen artikelen gepubliceerd."
+  },
+  "faq": {
+    "eyebrow": "Helpcentrum",
+    "title": "Veelgestelde vragen",
+    "description": "Antwoorden over de onderzoekspeptiden van Nexum Labs: productie in de EU, zuiverheidscontrole per batch, analysecertificaten, verzendtijden en levering binnen de EU.",
+    "searchPlaceholder": "Zoek in vragen",
+    "empty": "Geen vragen komen overeen met je zoekopdracht.",
+    "topicMeta": "{count} beantwoorde onderwerpen",
+    "items": [
+      {
+        "question": "Zitten jullie echt in de EU?",
+        "answer": "Ja. Synthese, tests, opslag en verzending vinden allemaal plaats binnen de Europese Unie."
+      },
+      {
+        "question": "Hoe wordt de zuiverheid geverifieerd?",
+        "answer": "Vergelijk het partijnummer op het etiket met het openbare register. Het rapport vermeldt het monster, het laboratorium en de metingen voor die partij."
+      },
+      {
+        "question": "Welke documentatie krijg ik bij mijn bestelling?",
+        "answer": "Vergelijk het partijnummer op het etiket met het openbare register. Het rapport vermeldt het monster, het laboratorium en de metingen voor die partij."
+      },
+      {
+        "question": "Hoe snel worden bestellingen verzonden?",
+        "answer": "Bestellingen die vóór 14:00 uur CET zijn geplaatst, worden binnen 24-48 uur verzonden."
+      },
+      {
+        "question": "Welke verbindingen hebben jullie?",
+        "answer": "De catalogus toont de beschikbare afzonderlijke stoffen, mengsels en pakketten."
+      },
+      {
+        "question": "Zijn deze producten bedoeld voor menselijk gebruik?",
+        "answer": "Nee. Alle producten zijn uitsluitend bestemd voor laboratoriumonderzoek — niet voor menselijk of veterinair gebruik."
+      },
+      {
+        "question": "Is Nexum Labs betrouwbaar?",
+        "answer": "Bekijk de bedrijfsgegevens van Nexum Labs, het laboratorium op de gepubliceerde rapporten en hoe je een partijnummer controleert."
+      },
+      {
+        "question": "Wat is de gemiddelde zuiverheid van jullie peptiden?",
+        "answer": "Zoek het monster en het partijnummer in het register voor de gemeten zuiverheid."
+      },
+      {
+        "question": "Worden jullie peptiden door derden getest?",
+        "answer": "Het register vermeldt het monster, de partij en het laboratorium per gepubliceerd rapport. Met de verificatielink kun je het oorspronkelijke resultaat bij het laboratorium controleren als die link beschikbaar is."
+      },
+      {
+        "question": "Wie is Janoshik Analytical?",
+        "answer": "Janoshik Analytical is een onafhankelijk laboratorium dat gespecialiseerd is in HPLC- en LC-MS-analyse van onderzoekspeptiden. Het is het referentielaboratorium voor de Europese markt geworden; zijn rapporten zijn openbaar verifieerbaar op zijn eigen website."
+      },
+      {
+        "question": "Verzenden jullie naar de hele Europese Unie?",
+        "answer": "Ja. Bestellingen worden vanuit de EU verzonden naar alle 27 lidstaten met tracking, meestal binnen 24–48 uur na betaling voor bestellingen geplaatst vóór 14:00 CET."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Support",
+    "heading": "Neem contact met ons op",
+    "intro": "Vragen over een verbinding, een bestelling of een COA? We reageren snel.",
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "send": "Bericht versturen",
+    "sending": "Versturen…",
+    "sent": "Bericht verstuurd. We nemen snel contact met je op.",
+    "error": "Je bericht kon niet worden verstuurd. Probeer het opnieuw."
+  },
+  "about": {
+    "meta": {
+      "title": "Over Nexum Labs — onderzoekspeptiden verzonden vanuit de EU",
+      "description": "Nexum Labs levert onderzoeksstoffen vanuit een logistiek centrum in de EU. Het openbare register bevat de beschikbare rapporten van geïdentificeerde partijen."
+    },
+    "eyebrow": "Over ons",
+    "heading": "Over Nexum Labs",
+    "intro": "Nexum Labs levert onderzoeksstoffen vanuit een logistiek centrum in de EU. Het openbare register bevat de beschikbare rapporten van geïdentificeerde partijen.",
+    "missionHeading": "Wat we doen",
+    "mission": "Nexum Labs levert stoffen voor laboratoriumonderzoek. Het openbare register vermeldt voor welke monsters een rapport beschikbaar is.",
+    "whereHeading": "Waar we zijn",
+    "where": "Het bedrijf achter de winkel is NEXUM BIOHACK LTD, een bedrijf gevestigd in Duitsland. Bestellingen vertrekken vanuit ons logistieke centrum in de Europese Unie naar België, Duitsland, Frankrijk, Italië, Luxemburg, Nederland, Portugal en Spanje, elk met een eigen trackingnummer.",
+    "notHeading": "Wat we niet zijn",
+    "not": "We zijn geen doorverkoper van batches van derden. Elk certificaat op de certificatenpagina hoort bij een batch die wij zelf hebben laten testen. We leveren niet in bulk aan andere winkels: nexumlabs.eu is de enige online winkel die Nexum Labs-peptiden verkoopt.",
+    "ctaBefore": "Meer: onze ",
+    "ctaTrust": "vertrouwenspijlers",
+    "ctaMiddle": ", onze ",
+    "ctaCoa": "certificaten",
+    "ctaAfter": " en ",
+    "ctaContact": "contact",
+    "ctaEnd": ".",
+    "crumb": "Over ons"
+  },
+  "cart": {
+    "heading": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg.",
+    "browse": "Bekijk catalogus",
+    "total": "Totaal",
+    "checkout": "Verder naar afrekenen",
+    "remove": "Verwijderen",
+    "increase": "Aantal verhogen",
+    "decrease": "Aantal verlagen",
+    "secureNote": "Je rekent veilig af via ons betaalportaal.",
+    "close": "Sluiten",
+    "loading": "Je winkelwagen wordt bijgewerkt…",
+    "viewFullCart": "Bekijk volledige winkelwagen",
+    "pack": {
+      "label": "Pakket",
+      "remove": "Pakket verwijderen"
+    },
+    "discount": {
+      "label": "Kortingscode",
+      "placeholder": "Voer je code in",
+      "apply": "Toepassen",
+      "remove": "Verwijderen",
+      "applied": "Code {code} toegepast",
+      "invalidCode": "Deze kortingscode is ongeldig.",
+      "notActive": "Deze code is nog niet actief.",
+      "expired": "Deze code is verlopen.",
+      "currencyMismatch": "Deze code kan niet in deze valuta worden gebruikt.",
+      "belowMinimum": "Je bestelling haalt het minimumbedrag voor deze code niet.",
+      "usageLimitReached": "Deze code is al het maximale aantal keren gebruikt.",
+      "generic": "We konden deze code niet toepassen. Probeer het opnieuw.",
+      "noSubtotalReduction": "Toegepast. Het subtotaal wordt hierdoor niet lager.",
+      "volumeDiscountActive": "Een staffelkorting kan niet worden gecombineerd met een kortingscode.",
+      "twoCodeHint": "Voer maximaal twee codes in. Alleen de hoogste korting wordt toegepast.",
+      "addAnother": "Nog een code toevoegen",
+      "emailOfferNotEligible": "Deze code voor een eerste aankoop werkt alleen met het e-mailadres waarmee hij is aangevraagd en als je nog niet eerder iets hebt gekocht."
+    },
+    "problems": {
+      "heading": "Controleer je winkelwagen voordat je verdergaat",
+      "blocked": "Los de problemen hierboven op om je aankoop af te ronden.",
+      "outOfStock": "{name}: uitverkocht. Verwijder het uit je winkelwagen om verder te gaan.",
+      "insufficientStock": "{name}: er zijn nog maar {count} stuks beschikbaar.",
+      "productUnavailable": "{name}: niet meer te koop.",
+      "priceChanged": "{name}: de prijs is gewijzigd sinds je het hebt toegevoegd.",
+      "quantityExceedsMax": "{name}: je hebt het maximale aantal per bestelling overschreden.",
+      "countryRestricted": "{name}: we kunnen dit niet naar het land van bestemming verzenden.",
+      "unknownItem": "Een artikel in je winkelwagen"
+    },
+    "freeShipping": {
+      "remaining": "Nog {amount} tot gratis verzending",
+      "qualified": "Gratis verzending"
+    }
+  },
+  "checkout": {
+    "processing": {
+      "reference": "Bestelling",
+      "waiting": {
+        "title": "Je betaling wordt bevestigd",
+        "body": "Je betaling wordt gecontroleerd bij onze betaalprovider. Dit duurt meestal een paar seconden. Zodra de betaling is bevestigd, wordt deze pagina automatisch bijgewerkt.",
+        "doNotClose": "Sluit of herlaad dit venster niet."
+      },
+      "paid": {
+        "title": "Betaling bevestigd",
+        "body": "We hebben je betaling ontvangen en je bestelling wordt klaargemaakt. Je ontvangt een e-mail met de bevestiging en de track & trace-gegevens."
+      },
+      "mismatch": {
+        "title": "Je betaling moet handmatig worden gecontroleerd",
+        "body": "Het bedrag dat de betaalprovider doorgeeft, komt niet overeen met het totaal van je bestelling. Daarom hebben we de betaling vastgehouden in plaats van geaccepteerd. Er wordt niets verzonden totdat een medewerker het heeft gecontroleerd. Is er geld afgeschreven? Mail ons dan met je bestelnummer en we lossen het op. Als dat de juiste uitkomst is, krijg je het volledige bedrag terug."
+      },
+      "failed": {
+        "title": "Betaling niet voltooid",
+        "body": "We konden de betaling voor deze bestelling niet bevestigen. Er is niets afgeschreven. Je kunt het opnieuw proberen vanuit je winkelwagen, of neem contact met ons op als je denkt dat er iets niet klopt."
+      },
+      "timedOut": {
+        "title": "Je betaling wordt nog verwerkt",
+        "body": "De bevestiging duurt langer dan normaal. Je bestelling is veilig: zodra de betaling is bevestigd, sturen we je een e-mail. Betaal niet nog een keer — neem contact met ons op als je twijfelt."
+      },
+      "notFound": {
+        "title": "We konden deze bestelling niet vinden",
+        "body": "Er is geen bestelling met deze referentie. Controleer de link die je hebt gevolgd, of neem contact met ons op, dan zoeken we het voor je uit."
+      },
+      "missing": {
+        "title": "Bestelreferentie ontbreekt",
+        "body": "Deze link bevat geen bestelnummer, dus we kunnen de status niet opzoeken.",
+        "action": "Naar mijn winkelwagen"
+      },
+      "continueShopping": "Verder winkelen",
+      "contactSupport": "Neem contact op",
+      "servicePoint": {
+        "heading": "Afhaalpunt"
+      }
+    },
+    "form": {
+      "title": "Afrekenen",
+      "heading": "Afrekenen",
+      "contactHeading": "Contactgegevens",
+      "email": "E-mail",
+      "addressHeading": "Verzendadres",
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "company": "Bedrijf",
+      "line1": "Adres",
+      "houseNumber": "Huisnummer",
+      "line2": "Appartement, toevoeging, enz.",
+      "city": "Plaats",
+      "region": "Provincie / staat",
+      "postalCode": "Postcode",
+      "country": "Land",
+      "countryPlaceholder": "Selecteer een land",
+      "phone": "Telefoonnummer",
+      "optional": "optioneel",
+      "vatNumber": "Btw-nummer",
+      "shippingHeading": "Verzendmethode",
+      "shippingPrompt": "Vul je land en postcode in om de verzendopties te zien.",
+      "shippingLoading": "Verzendkosten berekenen…",
+      "shippingUnserved": "We verzenden nog niet naar dit land.",
+      "shippingNone": "Er is geen verzendmethode voor deze bestelling. Neem contact met ons op, dan lossen we het op.",
+      "shippingFree": "Gratis",
+      "shippingUnnamed": "Verzendmethode",
+      "termsLabel": "Ik heb de algemene voorwaarden gelezen en ga ermee akkoord.",
+      "termsLink": "Lees de voorwaarden",
+      "submit": "Verder naar betalen",
+      "submitting": "Doorsturen naar betaling…",
+      "emptyHeading": "Je winkelwagen is leeg",
+      "emptyBody": "Voeg een product toe voordat je afrekent.",
+      "backToCart": "Terug naar winkelwagen",
+      "summaryHeading": "Overzicht bestelling",
+      "subtotal": "Subtotaal",
+      "shipping": "Verzending",
+      "shippingPending": "Kies een methode",
+      "discount": "Korting",
+      "total": "Totaal",
+      "taxNote": "Btw inbegrepen in het totaal.",
+      "errors": {
+        "generic": "Betaling starten is mislukt. Probeer het opnieuw.",
+        "validation": "Controleer het formulier: een van de velden is ongeldig.",
+        "outOfStock": "Een artikel is uitverkocht terwijl je dit invulde. Ga terug naar je winkelwagen om het te controleren.",
+        "priceChanged": "De prijzen zijn bijgewerkt. Ga terug naar je winkelwagen om het totaal te bevestigen.",
+        "rateLimited": "Te veel pogingen achter elkaar. Wacht een paar seconden en probeer het opnieuw.",
+        "payment": "De betaalprovider heeft het verzoek geweigerd. Er is niets afgeschreven.",
+        "conflict": "Je winkelwagen is gewijzigd. Ga terug naar je winkelwagen om hem te controleren.",
+        "terms": "Je moet akkoord gaan met de algemene voorwaarden om verder te gaan.",
+        "shippingMethod": "Selecteer een verzendmethode.",
+        "servicePointRequired": "Kies een afhaalpunt om verder te gaan.",
+        "servicePointNotAllowed": "Deze verzendmethode levert op je adres. Kies de verzendmethode opnieuw.",
+        "servicePointUnavailable": "Het gekozen afhaalpunt is niet meer beschikbaar. Kies een ander afhaalpunt en probeer het opnieuw.",
+        "emailOfferNotEligible": "Deze code voor een eerste aankoop werkt alleen met het e-mailadres waarmee hij is aangevraagd en als je nog niet eerder iets hebt gekocht.",
+        "offerUnavailable": "Deze actiecode is niet meer beschikbaar. Controleer je codes in de winkelwagen."
+      },
+      "servicePoint": {
+        "heading": "Afhaalpunt",
+        "helper": "Kies je afhaalpunt om de bestelling te bevestigen",
+        "placeholder": "Kies een afhaalpunt",
+        "needPostcode": "Vul je land en postcode in om afhaalpunten te zien.",
+        "loading": "Afhaalpunten zoeken…",
+        "noneNearby": "Deze vervoerder heeft geen afhaalpunten in de buurt van die postcode. Probeer een andere postcode of kies een andere verzendmethode.",
+        "addressNotFound": "We konden dat adres niet vinden: controleer de postcode.",
+        "unavailable": "We kunnen de afhaalpunten nu niet laden. Probeer het opnieuw.",
+        "retry": "Opnieuw proberen",
+        "distance": "{km} km",
+        "submitHint": "Kies een afhaalpunt om verder te gaan.",
+        "shopType": {
+          "servicepoint": "Afhaalpunt",
+          "locker": "Pakketautomaat",
+          "post_office": "Postkantoor",
+          "other": "Afhaalpunt"
+        },
+        "days": {
+          "monday": "ma",
+          "tuesday": "di",
+          "wednesday": "wo",
+          "thursday": "do",
+          "friday": "vr",
+          "saturday": "za",
+          "sunday": "zo"
+        }
+      },
+      "transitRange": "{min}–{max} dagen",
+      "transitSingle": "{days, plural, one {# dag} other {# dagen}}"
+    }
+  },
+  "coa": {
+    "eyebrow": "Kwaliteitscontrole en analyse",
+    "title": "Analysecertificaten per batch",
+    "pageTitle": "Certificates of Analysis",
+    "heroLede": "Vind uw batchrapport en verifieer het rechtstreeks bij het testlaboratorium.",
+    "searchPlaceholder": "Zoek op product of batchnummer",
+    "viewPdf": "PDF bekijken",
+    "verifyWithLab": "Verifiëren bij lab",
+    "lede": "Geteste batches hebben een onafhankelijk analysecertificaat dat je direct kunt inzien.",
+    "empty": "Er zijn nog geen certificaten gepubliceerd.",
+    "factsLabel": "Samenvatting van de tests",
+    "factLabs": "Onafhankelijk laboratorium: {labs}",
+    "factVerifiable": "Openbaar te controleren op de website van het laboratorium",
+    "productLabel": "Product",
+    "fields": {
+      "sample": "Monster",
+      "lot": "Batch",
+      "purity": "Gemeten zuiverheid",
+      "laboratory": "Laboratorium",
+      "verificationKey": "Verificatiecode"
+    },
+    "enlarge": "Document vergroten",
+    "download": "Document downloaden",
+    "copyKey": "Kopiëren",
+    "verify": "Controleren op {site}",
+    "viewAll": "Alle certificaten bekijken",
+    "byCompound": "Per verbinding:",
+    "howWeTest": "Hoe een batch wordt getest: HPLC en LC-MS uitgelegd",
+    "table": {
+      "heading": "De gepubliceerde batches in één oogopslag",
+      "compound": "Verbinding",
+      "lot": "Batch",
+      "purity": "Gemeten zuiverheid",
+      "laboratory": "Laboratorium",
+      "key": "Verificatiesleutel"
+    },
+    "unreported": {
+      "heading": "Referenties zonder gepubliceerd rapport",
+      "intro": "Voor deze referenties is op deze pagina nog geen analysecertificaat gepubliceerd. Ze staan hier zodat het register even duidelijk toont wat het niet dekt als wat het wel dekt."
+    },
+    "molecule": {
+      "metaTitle": "{product} COA — labanalyses per batch",
+      "metaDescription": "{count, plural, one {# gepubliceerd analysecertificaat} other {# gepubliceerde analysecertificaten}} voor {product}, batch per batch, elk controleerbaar op de website van het laboratorium.",
+      "heading": "{product} — analysecertificaten",
+      "lede": "{count, plural, one {# gepubliceerde batch} other {# gepubliceerde batches}}, elk met het rapport en een link om het op de website van het laboratorium te controleren.",
+      "buyLink": "Koop {product}",
+      "lotLink": "Pagina van batch {lot}"
+    },
+    "lot": {
+      "metaTitle": "{product} batch {lot} — analysecertificaat",
+      "metaTitleWithPurity": "{product} batch {lot} — zuiverheid {purity}, COA",
+      "metaDescription": "Analysecertificaat van {product}, batch {lot}. Controleer het rapport bij de bron, op de website van het laboratorium.",
+      "metaDescriptionWithLab": "Analysecertificaat van {product}, batch {lot}, getest door {lab}. Controleer het rapport bij de bron, op de website van het laboratorium.",
+      "heading": "{product} — batch {lot}",
+      "lede": "Gemeten zuiverheid van batch {lot}: {purity}. Het rapport hieronder is te controleren op de website van het laboratorium.",
+      "ledeNoPurity": "Het analysecertificaat van batch {lot} van {product}, controleerbaar op de website van het laboratorium.",
+      "allLots": "Alle batches van {product}"
+    }
+  },
+  "signIn": {
+    "title": "Inloggen",
+    "lede": "Log in op je account om je bestellingen te bekijken.",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "submit": "Inloggen",
+    "busy": "Inloggen…",
+    "twoFactorLede": "Voer de code uit je authenticator-app in.",
+    "totpLabel": "Verificatiecode",
+    "errors": {
+      "credentials": "Onjuist e-mailadres of wachtwoord.",
+      "code": "Deze code is ongeldig. Vraag een nieuwe aan.",
+      "captcha": "We konden niet verifiëren dat je een mens bent. Herlaad de pagina en probeer het opnieuw.",
+      "forbidden": "Met dit account kun je niet inloggen in de winkel.",
+      "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
+      "generic": "We konden je niet inloggen. Probeer het opnieuw."
+    },
+    "continue": "Doorgaan",
+    "emailLede": "Vul je e-mailadres in om verder te gaan.",
+    "usingEmail": "Inloggen als {email}.",
+    "changeEmail": "Wijzigen",
+    "emailCode": "Stuur me liever een code per e-mail",
+    "codeLede": "Als er een account bij dit adres hoort, hebben we er een zescijferige code naartoe gestuurd. De code verloopt over een paar minuten.",
+    "codeLabel": "Inlogcode",
+    "resendCode": "Nieuwe code sturen",
+    "usePassword": "Mijn wachtwoord gebruiken",
+    "sendingCode": "Versturen…",
+    "noAccount": "Nog geen account?",
+    "createAccount": "Account aanmaken"
+  },
+  "signUp": {
+    "title": "Maak je account aan",
+    "lede": "Sla je adressen op en volg je bestelgeschiedenis.",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "passwordHint": "Minimaal 12 tekens. Een lange zin is sterker dan losse symbolen.",
+    "marketing": "Stuur me productnieuws en aanbiedingen per e-mail.",
+    "submit": "Account aanmaken",
+    "busy": "Account aanmaken…",
+    "haveAccount": "Heb je al een account?",
+    "signInLink": "Inloggen",
+    "successTitle": "Check je inbox",
+    "successBody": "Als dit adres kan worden geregistreerd, hebben we een link gestuurd om je account te bevestigen.",
+    "errors": {
+      "validation": "Controleer de gegevens in het formulier en probeer het opnieuw.",
+      "captcha": "We konden niet verifiëren dat je een mens bent. Herlaad de pagina en probeer het opnieuw.",
+      "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
+      "generic": "We konden je registratie niet afronden. Probeer het opnieuw."
+    }
+  },
+  "legal": {
+    "terms": {
+      "description": "Voorwaarden voor bestellingen, betalingen en het gebruik van de Nexum Labs-webwinkel.",
+      "title": "Algemene Verkoop- en Gebruiksvoorwaarden",
+      "contentsHeading": "Inhoudsopgave",
+      "contents": [
+        {
+          "label": "1. Preambule",
+          "href": "#terms-section-1"
+        },
+        {
+          "label": "2. Definities",
+          "href": "#terms-section-2"
+        },
+        {
+          "label": "3. Toelatingsvoorwaarden",
+          "href": "#terms-section-3"
+        },
+        {
+          "label": "4. Gebruik van de Producten",
+          "href": "#terms-section-4"
+        },
+        {
+          "label": "5. Aanvaarding van bestellingen",
+          "href": "#terms-section-5"
+        },
+        {
+          "label": "6. Prijzen en belastingen",
+          "href": "#terms-section-6"
+        },
+        {
+          "label": "7. Betaling",
+          "href": "#terms-section-7"
+        },
+        {
+          "label": "8. Verzending en risico-overgang",
+          "href": "#terms-section-8"
+        },
+        {
+          "label": "9. Retourzendingen",
+          "href": "#terms-section-9"
+        },
+        {
+          "label": "10. Beperking van aansprakelijkheid",
+          "href": "#terms-section-10"
+        },
+        {
+          "label": "11. Uitsluiting van garanties",
+          "href": "#terms-section-11"
+        },
+        {
+          "label": "12. Vrijwaring",
+          "href": "#terms-section-12"
+        },
+        {
+          "label": "13. Naleving van regelgeving",
+          "href": "#terms-section-13"
+        },
+        {
+          "label": "14. Overmacht",
+          "href": "#terms-section-14"
+        },
+        {
+          "label": "15. Toepasselijk recht",
+          "href": "#terms-section-15"
+        },
+        {
+          "label": "16. Geschillenbeslechting",
+          "href": "#terms-section-16"
+        },
+        {
+          "label": "17. Collectieve acties",
+          "href": "#terms-section-17"
+        },
+        {
+          "label": "18. Partiële nietigheid",
+          "href": "#terms-section-18"
+        },
+        {
+          "label": "19. Wijzigingen van de Voorwaarden",
+          "href": "#terms-section-19"
+        },
+        {
+          "label": "20. Contact",
+          "href": "#terms-section-20"
+        }
+      ],
+      "sections": [
+        {
+          "id": "terms-section-1",
+          "heading": "1. PREAMBULE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Deze Algemene Verkoop- en Gebruiksvoorwaarden (de “Voorwaarden”) regelen de toegang tot de door Nexum Labs geëxploiteerde website (de “Site”) en elke bestelling die via de Site wordt geplaatst."
+            },
+            {
+              "type": "paragraph",
+              "text": "Door toegang te verkrijgen tot de Site en/of een bestelling te plaatsen, erkent de Koper deze Voorwaarden te hebben gelezen, begrepen en zonder voorbehoud te hebben aanvaard."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-2",
+          "heading": "2. DEFINITIES",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "“Nexum Labs”, “wij”, “ons”, “onze”: NEXUM BIOHACK LTD, een bedrijf gevestigd in Duitsland."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Koper”: iedere meerderjarige natuurlijke persoon of rechtspersoon die via de Site een aankoop doet."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Producten”: alle artikelen die op de Site worden verkocht, onderverdeeld in vier categorieën:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Onderzoeksproducten: peptiden, verbindingen en materialen die uitsluitend bestemd zijn voor experimenteel laboratoriumgebruik, ongeacht de presentatievorm: gelyofiliseerde flacon, neusspray voor onderzoeksdoeleinden of penformaat.",
+                "Topische Cosmetische Producten: formuleringen die bestemd zijn voor uitwendige toepassing op de huid overeenkomstig hun beschrijving.",
+                "Benodigdheden: technische verbruiksartikelen voor het laboratorium.",
+                "Stacks: assortimenten waarin meerdere artikelen worden gecombineerd, onderworpen aan de regels die gelden voor de meest restrictieve categorie onder hun onderdelen."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "“Onderzoeksgebruik”: gebruik uitsluitend voor experimentele of analytische doeleinden in een gecontroleerde omgeving."
+            },
+            {
+              "type": "paragraph",
+              "text": "“Cosmetisch Gebruik”: uitwendige toepassing bestemd voor de verzorging of het uiterlijk van de huid, zonder medisch of therapeutisch doel."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-3",
+          "heading": "3. TOELATINGSVOORWAARDEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "3.1 Onderzoeksproducten"
+            },
+            {
+              "type": "paragraph",
+              "text": "Producten die als Onderzoeksproducten zijn aangemerkt, worden uitsluitend verkocht aan gekwalificeerde professionals, laboratoria, academische instellingen en onderzoeksorganisaties."
+            },
+            {
+              "type": "paragraph",
+              "text": "De Koper bevestigt te beschikken over de vaardigheden die vereist zijn voor het hanteren van onderzoeksstoffen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs behoudt zich het recht voor om bewijsstukken op te vragen en bij twijfel elke bestelling te weigeren."
+            },
+            {
+              "type": "paragraph",
+              "text": "3.2 Topische Cosmetische Producten"
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze Producten mogen door iedere meerderjarige worden gekocht. Zij zijn uitsluitend bestemd voor uitwendig gebruik, overeenkomstig hun beschrijving en de instructies op hun etikettering."
+            },
+            {
+              "type": "paragraph",
+              "text": "3.3 Benodigdheden"
+            },
+            {
+              "type": "paragraph",
+              "text": "Technische verbruiksartikelen mogen door iedere meerderjarige worden gekocht. Hun beschikbaarheid vormt geen enkele aanbeveling voor gebruik in verband met Onderzoeksproducten."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-4",
+          "heading": "4. GEBRUIK VAN DE PRODUCTEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "4.1 Onderzoeksproducten"
+            },
+            {
+              "type": "paragraph",
+              "text": "Onderzoeksproducten zijn strikt bestemd voor experimentele laboratoriumdoeleinden."
+            },
+            {
+              "type": "paragraph",
+              "text": "Gebruikswaarschuwing"
+            },
+            {
+              "type": "paragraph",
+              "text": "Not for human or veterinary consumption."
+            },
+            {
+              "type": "paragraph",
+              "text": "Niet geschikt voor consumptie door mens of dier."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs verstrekt geen instructies met betrekking tot toediening of dosering. De Producten zijn niet bedoeld om enige ziekte te diagnosticeren, te behandelen, te genezen of te voorkomen."
+            },
+            {
+              "type": "paragraph",
+              "text": "4.2 Topische Cosmetische Producten"
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze Producten zijn uitsluitend bestemd voor uitwendige toepassing. Zij zijn niet bedoeld om enige ziekte te diagnosticeren, te behandelen, te genezen of te voorkomen. Nexum Labs doet met betrekking tot deze Producten geen medische of therapeutische claims. De Koper is verantwoordelijk voor het opvolgen van de instructies op de etikettering."
+            },
+            {
+              "type": "paragraph",
+              "text": "Wettelijke vermelding · Verenigde Staten"
+            },
+            {
+              "type": "paragraph",
+              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-5",
+          "heading": "5. AANVAARDING VAN BESTELLINGEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Elke bestelling vormt een aanbod tot aankoop. Nexum Labs behoudt zich het recht voor deze naar eigen goeddunken te aanvaarden of te weigeren. Een bestelling wordt pas als aanvaard beschouwd na bevestiging of verzending."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-6",
+          "heading": "6. PRIJZEN EN BELASTINGEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Prijzen kunnen te allen tijde zonder voorafgaande kennisgeving worden gewijzigd; de op een bestelling toepasselijke prijs is de prijs die wordt weergegeven op het moment dat de bestelling wordt geplaatst."
+            },
+            {
+              "type": "paragraph",
+              "text": "Douanerechten, invoerbelastingen en lokale heffingen zijn uitsluitend de verantwoordelijkheid van de Koper."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-7",
+          "heading": "7. BETALING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De momenteel beschikbare betaalmethoden worden tijdens het afrekenen weergegeven en kunnen betaling per kaart, bankoverschrijving of cryptovaluta omvatten."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs behoudt zich het recht voor elke verdachte transactie te weigeren. In geval van een ongerechtvaardigde betwisting van een betaling kan Nexum Labs passende maatregelen nemen om de verschuldigde bedragen te innen."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-8",
+          "heading": "8. VERZENDING EN RISICO-OVERGANG",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De Producten worden verzonden naar bestemmingen die Nexum Labs momenteel bedient. De lijst met beschikbare bestemmingen wordt tijdens het afrekenen weergegeven en kan wijzigen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Het risico van verlies, beschadiging, vertraging of inbeslagname gaat op de Koper over overeenkomstig de dwingende regels die op de betreffende transactie van toepassing zijn."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs is, voor zover toegestaan door het toepasselijk recht, niet aansprakelijk voor:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "vertragingen bij de douane;",
+                "weigeringen van invoer;",
+                "administratieve inbeslagnames;",
+                "verliezen die aan de vervoerder toe te rekenen zijn."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "De Koper is verantwoordelijk voor het nagaan of de Producten in het eigen rechtsgebied aan de wettelijke voorschriften voldoen."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-9",
+          "heading": "9. RETOURZENDINGEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Retourzendingen kunnen uitsluitend worden aanvaard wanneer het Product ongeopend is, de originele verpakking intact is en het verzoek wordt ingediend binnen de toepasselijke termijn die is vermeld in het Retour- en terugbetalingsbeleid, dat integraal deel uitmaakt van deze Voorwaarden."
+            },
+            {
+              "type": "paragraph",
+              "text": "De kosten van terugzending kunnen voor rekening van de Koper komen, onder voorbehoud van de toepasselijke dwingende bepalingen. Voor een Product dat is geopend, gewijzigd of gehanteerd, wordt geen terugbetaling verleend, tenzij dwingend recht anders bepaalt."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-10",
+          "heading": "10. BEPERKING VAN AANSPRAKELIJKHEID",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "In de ruimste mate die door het toepasselijk recht is toegestaan, is de totale aansprakelijkheid van Nexum Labs beperkt tot het bedrag dat voor het betreffende Product is betaald."
+            },
+            {
+              "type": "paragraph",
+              "text": "Verklaring in het Engels"
+            },
+            {
+              "type": "paragraph",
+              "text": "IN NO EVENT SHALL NEXUM LABS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs is, voor zover toegestaan door het toepasselijk recht, niet aansprakelijk voor financiële verliezen, bedrijfsschade, indirecte schade, gevolgen van oneigenlijk gebruik, of gebruik dat niet in overeenstemming is met de aanvaarde voorwaarden."
+            },
+            {
+              "type": "paragraph",
+              "text": "De aansprakelijkheid met betrekking tot Topische Cosmetische Producten is eveneens beperkt tot het bedrag dat voor het betreffende Product is betaald, tenzij dwingende bepalingen anders voorschrijven."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-11",
+          "heading": "11. UITSLUITING VAN GARANTIES",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De Producten worden geleverd “in de staat waarin zij zich bevinden” en “naar beschikbaarheid”, voor zover toegestaan door het toepasselijk recht."
+            },
+            {
+              "type": "paragraph",
+              "text": "Verklaring in het Engels"
+            },
+            {
+              "type": "paragraph",
+              "text": "NEXUM LABS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs garandeert niet dat de Producten voldoen aan de regelgeving in elk specifiek rechtsgebied van de Koper."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-12",
+          "heading": "12. VRIJWARING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Voor zover toegestaan door het toepasselijk recht, verbindt de Koper zich ertoe Nexum Labs schadeloos te stellen en te vrijwaren voor iedere vordering die voortvloeit uit oneigenlijk gebruik, niet-conform gebruik, schending van toepasselijke wetgeving of niet-toegestane doorverkoop."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-13",
+          "heading": "13. NALEVING VAN REGELGEVING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De Koper is verantwoordelijk voor het nagaan of de Producten in het eigen rechtsgebied rechtmatig zijn, voor het verkrijgen van eventueel vereiste vergunningen en voor het naleven van de toepasselijke wet- en regelgeving."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-14",
+          "heading": "14. OVERMACHT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs is niet aansprakelijk in geval van omstandigheden die redelijkerwijs buiten haar macht liggen, waaronder met name:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "natuurramp;",
+                "conflict;",
+                "overheidsbesluit;",
+                "logistieke verstoring;",
+                "wijziging van regelgeving;",
+                "ernstige verstoring bij een dienstverlener."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "terms-section-15",
+          "heading": "15. TOEPASSELIJK RECHT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Op deze Voorwaarden is het recht van de staat New Mexico, Verenigde Staten, van toepassing, onder voorbehoud van dwingende bepalingen die op de Koper in diens rechtsgebied van toepassing kunnen zijn."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-16",
+          "heading": "16. GESCHILLENBESLECHTING EN ARBITRAGE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Elk geschil kan worden voorgelegd aan bindende arbitrage in de staat New Mexico, wanneer die procedure rechtsgeldig is en jegens de betrokken Koper afdwingbaar is."
+            },
+            {
+              "type": "paragraph",
+              "text": "Verklaring in het Engels"
+            },
+            {
+              "type": "paragraph",
+              "text": "The parties may agree to resolve an eligible dispute through binding arbitration, subject to applicable mandatory law."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-17",
+          "heading": "17. COLLECTIEVE ACTIES",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Elke afstand van het recht op een collectieve actie geldt uitsluitend voor zover deze op grond van het toepasselijk recht is toegestaan en afdwingbaar is."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-18",
+          "heading": "18. PARTIËLE NIETIGHEID",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Indien een bepaling ongeldig, onwettig of niet-afdwingbaar wordt bevonden, blijven de overige bepalingen in de ruimst mogelijke mate van kracht."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-19",
+          "heading": "19. WIJZIGINGEN VAN DE VOORWAARDEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs behoudt zich het recht voor deze Voorwaarden te wijzigen. Wijzigingen treden voor toekomstige bestellingen in werking op het moment van publicatie, onder voorbehoud van de toepasselijke wettelijke bepalingen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Elke versie wordt aangeduid met een nummer en een datum, die samen met het bewijs van aanvaarding door de Koper worden bewaard."
+            }
+          ]
+        },
+        {
+          "id": "terms-section-20",
+          "heading": "20. CONTACT",
+          "content": []
+        }
+      ]
+    },
+    "privacy": {
+      "description": "Welke persoonsgegevens Nexum Labs verzamelt, waarvoor die worden gebruikt en hoe je je privacyrechten uitoefent.",
+      "title": "Privacybeleid",
+      "sections": [
+        {
+          "heading": "1. Verwerkingsverantwoordelijke",
+          "text": "NEXUM BIOHACK LTD, een bedrijf gevestigd in Duitsland, bepaalt de doeleinden en middelen van de in dit Privacybeleid beschreven verwerking."
+        },
+        {
+          "heading": "2. Gegevens die wij verzamelen",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Afhankelijk van de wijze waarop u de Website gebruikt, kunnen wij de volgende gegevens verzamelen:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "voor- en achternaam;",
+                "bedrijfsnaam, indien van toepassing;",
+                "factuur- en bezorgadressen;",
+                "e-mailadres en telefoonnummer;",
+                "bestelgegevens;",
+                "gegevens waaruit de aanvaarding van contractuele documenten blijkt;",
+                "gegevens voor het volgen van zendingen;",
+                "gegevens die nodig zijn om fraude te voorkomen;",
+                "beperkte betalingsgegevens die door de betaalprovider worden verstrekt;",
+                "IP-adres, wanneer de verzameling daarvan noodzakelijk en wettelijk gerechtvaardigd is."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "3. Herkomst van de gegevens",
+          "text": "De gegevens zijn rechtstreeks afkomstig van u, via bestel- en contactformulieren, of van onze dienstverleners: de betaalprovider verstrekt de betalingsstatus en de vervoerder verstrekt de gegevens voor het volgen van zendingen."
+        },
+        {
+          "heading": "4. Doeleinden",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Wij kunnen gegevens voor de volgende doeleinden gebruiken:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het verwerken en verzenden van bestellingen;",
+                "het beheren van de klantenservice;",
+                "het vastleggen van de aanvaarding van de verkoopvoorwaarden en mededelingen;",
+                "het beheren van de door kopers verklaarde geschiktheid;",
+                "het voorkomen van fraude en verdachte transacties;",
+                "het nakomen van wettelijke, fiscale en boekhoudkundige verplichtingen;",
+                "het beheren van de logistiek;",
+                "het afhandelen van geschillen of retourverzoeken;",
+                "het beveiligen van de Website."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Wij verzamelen geen gegevens voor advertentieprofielen."
+            }
+          ]
+        },
+        {
+          "heading": "5. Rechtsgronden",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Afhankelijk van de verwerking baseren wij ons op:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "de uitvoering van een overeenkomst: het verwerken en verzenden van bestellingen, klantenservice met betrekking tot bestellingen en retourzendingen;",
+                "het nakomen van een wettelijke verplichting: boekhoudkundige en fiscale verplichtingen en het bewaren van gegevens over de aanvaarding;",
+                "onze gerechtvaardigde belangen: fraudepreventie, beveiliging van de Website en bewijs van aanvaarding van de voorwaarden;",
+                "uw toestemming voor optionele marketingcommunicatie, los van de aanvaarding van de verkoopvoorwaarden en te allen tijde intrekbaar."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "6. Ontvangers",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Uitsluitend voor zover noodzakelijk kunnen gegevens worden gedeeld met:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "bevoegd personeel van NEXUM BIOHACK LTD;",
+                "betaalproviders en banken;",
+                "aanbieders van betalingen in cryptovaluta;",
+                "vervoerders en logistieke diensten;",
+                "de host van de Website en de technische dienstverleners die nodig zijn voor de werking van de Website;",
+                "dienstverleners op het gebied van beveiliging en fraudepreventie;",
+                "bevoegde autoriteiten, wanneer de wet dit vereist."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Persoonsgegevens worden niet aan derden verkocht of verhuurd."
+            }
+          ]
+        },
+        {
+          "heading": "7. Dienstverleners",
+          "text": "Wij selecteren dienstverleners die voldoende waarborgen op het gebied van gegevensbescherming bieden. Zij handelen volgens onze instructies en, waar vereist, op grond van verwerkersovereenkomsten."
+        },
+        {
+          "heading": "8. Betalingen",
+          "text": "De voor een transactie gekozen betaalprovider verwerkt de betalingsgegevens volgens zijn eigen voorwaarden. Afhankelijk van de dienst treedt hij op als verwerkingsverantwoordelijke of als verwerker. NEXUM BIOHACK LTD slaat geen volledige bankkaartgegevens op haar servers op."
+        },
+        {
+          "heading": "9. Bewaring",
+          "text": "Gegevens worden bewaard zolang dat nodig is om bestellingen te verwerken, wettelijke, fiscale en boekhoudkundige verplichtingen na te komen, fraude te voorkomen, geschillen af te handelen en de aanvaarding van de voorwaarden aan te tonen. Na afloop van de toepasselijke bewaartermijnen worden gegevens verwijderd of geanonimiseerd wanneer geen enkele verplichting vereist dat zij worden bewaard."
+        },
+        {
+          "heading": "10. Beveiliging",
+          "text": "Wij nemen redelijke technische en organisatorische maatregelen om gegevens te beschermen tegen ongeoorloofde toegang, openbaarmaking, wijziging, verlies en vernietiging."
+        },
+        {
+          "heading": "11. Cookies en lokale opslag",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De Website maakt geen gebruik van cookies voor bezoekersmeting, advertentiepixels of marketingtrackers. De Website gebruikt een zelf gehoste Umami-instantie om het bezoek anoniem te meten en de inhoud, de gebruikerstrajecten en de technische prestaties te verbeteren."
+            },
+            {
+              "type": "paragraph",
+              "text": "Bij deze meting kan het volgende worden verwerkt:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het paginapad en de verwijzende website;",
+                "UTM-campagneparameters;",
+                "het geschatte land;",
+                "apparaattype, besturingssysteem en browser;",
+                "de prestatiemetingen LCP, INP, CLS, FCP en TTFB."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "E-mail- en postadressen, bestelreferenties, klant-ID’s, formulierinhoud en onbewerkte IP-adressen worden nooit in Umami vastgelegd. Andere URL-parameters dan de vijf toegestane UTM-parameters, evenals alle URL-fragmenten, worden verwijderd voordat gegevens worden verzonden."
+            },
+            {
+              "type": "paragraph",
+              "text": "Umami maakt geen gebruik van sessieherhaling, heatmaps of individuele identificatie. De gegevens worden op onze infrastructuur gehost, maximaal 25 maanden bewaard en daarna verwijderd. De Do Not Track-instelling van de browser wordt gerespecteerd; u kunt ook bezwaar maken tegen deze meting door Do Not Track in uw browserinstellingen in te schakelen."
+            },
+            {
+              "type": "paragraph",
+              "text": "De lokale opslag van de browser wordt uitsluitend gebruikt voor strikt functionele doeleinden:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het onthouden van de leeftijdsbevestiging;",
+                "het opslaan van de inhoud van de winkelwagen;",
+                "het onthouden van een toegepaste promotiecode;",
+                "het onthouden dat de aankondigingsbanner is gesloten."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze waarden blijven in de browser en kunnen via de instellingen van de browser worden gewist. De leeftijdsbevestiging vormt geen toestemming voor bezoekersmeting. Indien niet-essentiële cookies worden ingevoerd, zal een toestemmingsmechanisme worden aangeboden."
+            }
+          ]
+        },
+        {
+          "heading": "12. Internationale doorgiften",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "NEXUM BIOHACK LTD is een bedrijf gevestigd in Duitsland. Bepaalde gegevens kunnen worden verwerkt in of geraadpleegd vanuit landen waar onze dienstverleners actief zijn, onder meer voor hosting, betalingsverwerking en logistiek."
+            },
+            {
+              "type": "paragraph",
+              "text": "Wanneer gegevens die onder de Algemene Verordening Gegevensbescherming (AVG) vallen, worden doorgegeven buiten de Europese Economische Ruimte, moet de doorgifte berusten op een mechanisme uit hoofdstuk V, zoals:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "een adequaatheidsbesluit;",
+                "standaardcontractbepalingen;",
+                "een toepasselijke afwijking."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "U kunt informatie over de toepasselijke waarborgen opvragen via de contactgegevens in artikel 15."
+            }
+          ]
+        },
+        {
+          "heading": "13. Rechten van betrokkenen",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Onder voorbehoud van het toepasselijke recht kunt u over de volgende rechten beschikken:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het recht op inzage in uw gegevens;",
+                "het recht op rectificatie van uw gegevens;",
+                "het recht op wissing van uw gegevens;",
+                "het recht op beperking van de verwerking;",
+                "het recht om bezwaar te maken tegen de verwerking;",
+                "het recht om, waar van toepassing, overdraagbaarheid van gegevens te verzoeken;",
+                "het recht om uw toestemming te allen tijde in te trekken wanneer de verwerking op toestemming is gebaseerd."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Wij kunnen uw identiteit op redelijke wijze verifiëren voordat wij gevolg geven aan een verzoek."
+            }
+          ]
+        },
+        {
+          "heading": "14. Klachten bij een toezichthoudende autoriteit",
+          "text": "U kunt een klacht indienen bij de bevoegde toezichthoudende autoriteit, waaronder de autoriteit van de EU-lidstaat waar u woont, indien u zich in de Europese Unie bevindt."
+        },
+        {
+          "heading": "15. Contact",
+          "text": "Gebruik voor vragen of verzoeken over privacy het contactformulier op de Website."
+        },
+        {
+          "heading": "16. Wijzigingen",
+          "text": "NEXUM BIOHACK LTD kan dit Privacybeleid bijwerken. De datum van de laatste bijwerking staat bovenaan de pagina. Wijzigingen worden van kracht op het moment van publicatie, onder voorbehoud van het toepasselijke recht."
+        }
+      ],
+      "updatedAt": "Laatst bijgewerkt: 4 oktober 2026",
+      "contentsHeading": "Inhoud"
+    },
+    "shipping": {
+      "description": "Bestemmingen, verzendkosten, geschatte levertijden en het volgen van je Nexum Labs-pakket.",
+      "title": "Verzending en levering",
+      "sections": [
+        {
+          "id": "shipping-destinations",
+          "heading": "Bestemmingen",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Verzending door heel Europa 🌍",
+              "tone": "accent"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Landen waarnaar we verzenden:** België, Duitsland, Frankrijk, Italië, Luxemburg, Nederland, Portugal en Spanje."
+            }
+          ]
+        },
+        {
+          "id": "shipping-rates",
+          "heading": "Tarieven en levertijden",
+          "content": [
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "Verzendmethode"
+                },
+                {
+                  "label": "Prijs",
+                  "kind": "figure"
+                },
+                {
+                  "label": "Geschatte levertijd"
+                }
+              ],
+              "rows": [
+                [
+                  "Afhaalpunt · Mondial Relay/InPost",
+                  "€ 8,95",
+                  "3 tot 5 dagen na verzending"
+                ],
+                [
+                  "UPS-afhaalpunt",
+                  "€ 19,99",
+                  "2 tot 4 dagen na verzending"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**Bij het afrekenen kies je het afhaalpunt dat het dichtst bij je huis ligt en haal je je bestelling op wanneer het jou uitkomt, zonder thuis op de bezorger te hoeven wachten.**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Meer gemak, meer flexibiliteit en ophalen op het moment dat bij jouw planning past."
+            },
+            {
+              "type": "paragraph",
+              "text": "🕒 Haal je bestelling op bij het afhaalpunt wanneer het jou het beste uitkomt.",
+              "tone": "accent"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Verzending is gratis bij bestellingen **boven € 250**.",
+                "Bestellingen worden verzonden vanuit ons logistiek centrum in de Europese Unie."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shipping-tracking",
+          "heading": "📦 Je bestelling volgen",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Elke bestelling krijgt een **eigen trackingnummer**, dat we je sturen zodra ze verzonden is."
+            },
+            {
+              "type": "paragraph",
+              "text": "Met dit nummer kun je op elk moment de status en locatie van je pakket bekijken en het volgen tot het bij het gekozen afhaalpunt is aangekomen."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Je bestelling altijd in beeld, van verzending tot ophalen.**"
+            }
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "Gebruiksvoorwaarden die van toepassing zijn op elke productcategorie die op de Website wordt aangeboden.",
+      "contentsHeading": "Inhoud",
+      "contents": [
+        {
+          "label": "1. Algemene waarschuwing",
+          "href": "#general"
+        },
+        {
+          "label": "2. Onderzoeksproducten",
+          "href": "#recherche"
+        },
+        {
+          "label": "3. Topische cosmetische producten",
+          "href": "#cosmetiques"
+        },
+        {
+          "label": "4. Laboratoriumbenodigdheden",
+          "href": "#fournitures"
+        },
+        {
+          "label": "5. Geen medisch advies",
+          "href": "#conseil"
+        },
+        {
+          "label": "6. Verantwoordelijkheid van de Koper",
+          "href": "#responsabilite"
+        },
+        {
+          "label": "7. Gerelateerde documenten",
+          "href": "#documents"
+        }
+      ],
+      "sections": [
+        {
+          "id": "general",
+          "heading": "1. Algemene waarschuwing",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De op deze Website gepubliceerde informatie wordt verstrekt voor documentaire en technische doeleinden. Zij vormt geen medisch advies, geen gepersonaliseerd wetenschappelijk advies en geen gebruiksaanbeveling."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs doet geen therapeutische, medische of resultaatclaims met betrekking tot de gepresenteerde producten."
+            },
+            {
+              "type": "callout",
+              "variant": "note",
+              "title": "Wettelijke mededeling · Verenigde Staten",
+              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+            },
+            {
+              "type": "paragraph",
+              "text": "De verklaringen op deze Website zijn niet beoordeeld door de Food and Drug Administration."
+            }
+          ]
+        },
+        {
+          "id": "recherche",
+          "heading": "2. Onderzoeksproducten",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Deze categorie omvat alle verbindingen die bestemd zijn voor experimenten, ongeacht de presentatievorm: flacons met gevriesdroogde peptiden, **neussprays voor onderzoek**, penformaten en assortimenten die deze referenties bevatten."
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze producten zijn **strikt bestemd voor experimenteel laboratoriumgebruik**."
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "title": "Gebruikswaarschuwing",
+              "text": "*Not for human or veterinary consumption.*\nNiet bestemd voor menselijke of veterinaire consumptie."
+            },
+            {
+              "type": "paragraph",
+              "text": "Zij zijn niet bedoeld om een ziekte te diagnosticeren, te behandelen, te genezen of te voorkomen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs treedt op als leverancier van onderzoeksmaterialen en is noch een bereidingsapotheek, noch een instelling in de zin van secties 503A of 503B van de *Federal Food, Drug, and Cosmetic Act*."
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze producten zijn bestemd voor gekwalificeerde professionals die in een gecontroleerde omgeving werken."
+            },
+            {
+              "type": "paragraph",
+              "text": "De Koper erkent het experimentele karakter van deze producten, aanvaardt de volledige verantwoordelijkheid voor de hantering ervan en verbindt zich ertoe alle wet- en regelgeving na te leven die in diens rechtsgebied van toepassing is. Elk gebruik buiten een strikt experimentele context valt uitsluitend onder de verantwoordelijkheid van de gebruiker."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Nexum Labs verstrekt geen toedieningsinstructies of doseringsrichtlijnen.**"
+            }
+          ]
+        },
+        {
+          "id": "cosmetiques",
+          "heading": "3. Topische cosmetische producten",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Deze categorie omvat formuleringen die in de catalogus uitdrukkelijk als topische cosmetica zijn aangeduid. Zij zijn **uitsluitend bestemd voor uitwendige toepassing**, overeenkomstig hun beschrijving en de instructies op hun etikettering."
+            },
+            {
+              "type": "paragraph",
+              "text": "Het zijn geen geneesmiddelen en zij zijn niet bedoeld om een ziekte te diagnosticeren, te behandelen, te genezen of te voorkomen. Nexum Labs doet met betrekking tot deze producten geen medische of therapeutische claims."
+            },
+            {
+              "type": "paragraph",
+              "text": "De gebruiker is verantwoordelijk voor het opvolgen van de instructies op het etiket en voor een passend gebruik van het product."
+            }
+          ]
+        },
+        {
+          "id": "fournitures",
+          "heading": "4. Laboratoriumbenodigdheden",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De technische verbruiksartikelen die op de Website worden aangeboden, zijn bestemd voor laboratoriumgebruik. De beschikbaarheid ervan vormt geen aanbeveling of instructie voor het gebruik van Onderzoeksproducten."
+            }
+          ]
+        },
+        {
+          "id": "conseil",
+          "heading": "5. Geen medisch advies",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Geen enkele inhoud op deze Website (met inbegrip van een beschrijving, technische documentatie, concentratiecalculator of antwoord van de klantenservice) vormt medisch advies, een diagnose of een voorschrift."
+            },
+            {
+              "type": "paragraph",
+              "text": "Alleen een gekwalificeerde zorgverlener kan vragen over gezondheid beantwoorden."
+            }
+          ]
+        },
+        {
+          "id": "responsabilite",
+          "heading": "6. Verantwoordelijkheid van de Koper",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De Koper is als enige verantwoordelijk voor:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het nagaan of de producten in diens rechtsgebied legaal zijn;",
+                "het invoeren, bezitten en gebruiken ervan in overeenstemming met de toepasselijke wetgeving;",
+                "de opslag, hantering en verwijdering ervan;",
+                "het naleven van beperkingen op wederverkoop."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Voor zover toegestaan door het toepasselijke recht, wijst Nexum Labs elke aansprakelijkheid af voor niet-conform, oneigenlijk of onrechtmatig gebruik, en behoudt zij zich het recht voor elke bestelling te weigeren wanneer het beoogde gebruik onverenigbaar lijkt met haar gebruiksvoorwaarden."
+            }
+          ]
+        },
+        {
+          "id": "documents",
+          "heading": "7. Gerelateerde documenten",
+          "text": "",
+          "links": [
+            {
+              "label": "Algemene Verkoopvoorwaarden",
+              "href": "/terms"
+            },
+            {
+              "label": "Retour- en terugbetalingsbeleid",
+              "href": "/returns"
+            },
+            {
+              "label": "Privacybeleid",
+              "href": "/privacy"
+            },
+            {
+              "label": "Beschikbare batchanalyses",
+              "href": "/coa"
+            }
+          ]
+        }
+      ]
+    },
+    "notice": {
+      "description": "Gegevens van de uitgever van de Nexum Labs-webwinkel, contactinformatie en informatie over intellectueel eigendom.",
+      "title": "Juridische mededeling",
+      "sections": [
+        {
+          "heading": "Exploitant van de website",
+          "text": "Deze Site wordt geëxploiteerd door NEXUM BIOHACK LTD, een bedrijf gevestigd in Duitsland. Voor vragen kunt u gebruikmaken van het contactformulier op deze Site."
+        },
+        {
+          "heading": "Intellectueel eigendom",
+          "text": "De inhoud van de Site, waaronder teksten, beeldmateriaal, logo’s en paginavormgeving, wordt beschermd door de toepasselijke wetgeving inzake intellectueel eigendom. Gehele of gedeeltelijke reproductie, publicatie of bewerking zonder voorafgaande toestemming is verboden."
+        },
+        {
+          "heading": "Productinformatie en documenten",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Onderzoeksproducten op deze Site zijn uitsluitend bestemd voor experimenteel laboratoriumgebruik. Zij zijn niet bestemd voor consumptie door mens of dier, noch om een ziekte te diagnosticeren, te behandelen, te genezen of te voorkomen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Gerelateerde documenten:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Algemene Voorwaarden;",
+                "Privacybeleid;",
+                "Disclaimer;",
+                "Retour- en terugbetalingsbeleid."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Contact en ondersteuning",
+          "text": "Laboratoriumondersteuning is beschikbaar van maandag tot en met vrijdag, van 9.00 tot 18.00 uur CET. Voor laboratoria en wederverkopers zijn op verzoek specifieke voorwaarden beschikbaar. Neemt u contact op met Nexum Labs via het contactformulier op deze Site."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Retour- en terugbetalingsbeleid",
+      "description": "Voorwaarden voor retournering, procedure en verwerking van terugbetalingen.",
+      "contentsHeading": "Inhoud",
+      "contents": [
+        {
+          "label": "1. Algemeen beginsel",
+          "href": "#returns-section-1"
+        },
+        {
+          "label": "2. Producten waarop dit beleid van toepassing is",
+          "href": "#returns-section-2"
+        },
+        {
+          "label": "3. Voorwaarden voor retournering",
+          "href": "#returns-section-3"
+        },
+        {
+          "label": "4. Termijn",
+          "href": "#returns-section-4"
+        },
+        {
+          "label": "5. Procedure",
+          "href": "#returns-section-5"
+        },
+        {
+          "label": "6. Retourtoestemming",
+          "href": "#returns-section-6"
+        },
+        {
+          "label": "7. Kosten en risico’s",
+          "href": "#returns-section-7"
+        },
+        {
+          "label": "8. Inspectie",
+          "href": "#returns-section-8"
+        },
+        {
+          "label": "9. Terugbetaling",
+          "href": "#returns-section-9"
+        },
+        {
+          "label": "10. Niet-retourneerbare producten",
+          "href": "#returns-section-10"
+        },
+        {
+          "label": "11. Beschadigd, onjuist of onvolledig product",
+          "href": "#returns-section-11"
+        },
+        {
+          "label": "12. Herroepingsrecht",
+          "href": "#returns-section-12"
+        },
+        {
+          "label": "13. Contact",
+          "href": "#returns-section-13"
+        }
+      ],
+      "sections": [
+        {
+          "id": "returns-section-1",
+          "heading": "1. ALGEMEEN BEGINSEL",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Onderzoeksproducten die door Nexum Labs worden verkocht, zijn bestemd voor experimenteel laboratoriumgebruik. Omdat bepaalde artikelen gevoelig zijn en hun integriteit moet worden gewaarborgd, gelden voor retourzendingen specifieke regels."
+            },
+            {
+              "type": "paragraph",
+              "text": "De toepasselijke regels kunnen verschillen naargelang de categorie van het Product, de hoedanigheid van de Koper, het professionele of consumentenkarakter van de transactie en de toepasselijke dwingende bepalingen."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-2",
+          "heading": "2. PRODUCTEN WAAROP DIT BELEID VAN TOEPASSING IS",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Dit Beleid is van toepassing op de vier categorieën van de catalogus: Onderzoeksproducten, Topische cosmetische producten, Benodigdheden en Stacks. Voor Stacks gelden de regels van de meest restrictieve categorie onder hun componenten."
+            },
+            {
+              "type": "paragraph",
+              "text": "Injectiepennen: geen retourzendingen"
+            },
+            {
+              "type": "paragraph",
+              "text": "Injectiepennen kunnen niet worden geretourneerd of omgeruild. Hun inhoud gaat achteruit wanneer deze bij kamertemperatuur wordt bewaard, en Nexum Labs kan de koudeketen op geen enkele wijze controleren zodra het pakket is bezorgd. Een geretourneerde pen kan daarom niet opnieuw in een veilige toeleveringsketen worden opgenomen: de aanvaarding ervan zou betekenen dat de pen opnieuw te koop wordt aangeboden zonder enige garantie voor de integriteit ervan."
+            },
+            {
+              "type": "paragraph",
+              "text": "Deze uitsluiting valt onder de uitzondering voor goederen die snel kunnen bederven. Zij laat de wettelijke garanties onverlet: een pen die beschadigd, onjuist of niet-conform wordt geleverd, wordt nog steeds behandeld overeenkomstig artikel 11."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-3",
+          "heading": "3. VOORWAARDEN VOOR RETOURNERING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Onder voorbehoud van het toepasselijke recht kan een retourzending worden aanvaard wanneer:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het Product ongeopend is;",
+                "de originele verzegeling intact is;",
+                "de verpakking volledig en onbeschadigd is;",
+                "het Product niet is gehanteerd;",
+                "het Product onder passende omstandigheden is bewaard;",
+                "het verzoek binnen de toepasselijke termijn wordt ingediend."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Een Product dat is geopend, gehanteerd, gewijzigd of onder ongecontroleerde omstandigheden is bewaard, kan voor retournering worden geweigerd, onder voorbehoud van de toepasselijke dwingende rechten."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-4",
+          "heading": "4. TERMIJN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Elk retourverzoek moet worden ingediend binnen de toepasselijke termijn, die in de orderbevestiging wordt vermeld en ingaat bij ontvangst van de Producten."
+            },
+            {
+              "type": "paragraph",
+              "text": "Wanneer een dwingend herroepingsrecht op de Koper van toepassing is, heeft de desbetreffende termijn voorrang (zie artikel 12)."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-5",
+          "heading": "5. PROCEDURE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Alle retourverzoeken moeten worden ingediend via de op de Website vermelde contactmethode, met vermelding van het bestelnummer en de reden van het verzoek."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-6",
+          "heading": "6. RETOURTOESTEMMING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De retourtoestemming wordt verleend voordat er iets wordt teruggestuurd. Geen enkel Product mag zonder voorafgaande goedkeuring worden verzonden: een retourzending zonder toestemming wordt mogelijk niet verwerkt."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-7",
+          "heading": "7. KOSTEN EN RISICO’S",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "De retourkosten kunnen voor rekening van de Koper komen, tenzij het toepasselijke recht of de aard van het probleem een andere oplossing vereist, onder meer wanneer een Product niet-conform of beschadigd is, of wanneer een fout aan Nexum Labs is toe te rekenen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Het geretourneerde Product blijft onder de verantwoordelijkheid van de afzender totdat het daadwerkelijk is ontvangen, voor zover het toepasselijke recht dit toestaat. Verzending met tracking en verzekering wordt aanbevolen."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-8",
+          "heading": "8. INSPECTIE",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Na ontvangst wordt het geretourneerde Product geïnspecteerd om na te gaan of het voldoet aan de in artikel 3 vermelde voorwaarden voor retournering."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-9",
+          "heading": "9. TERUGBETALING",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Indien de retourzending wordt aanvaard:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "vindt de terugbetaling plaats via de oorspronkelijke betaalmethode, voor zover dit technisch mogelijk is;",
+                "kan een andere methode worden aangeboden wanneer de oorspronkelijke betaalmethode geen rechtstreekse terugbetaling toelaat;",
+                "kunnen de bancaire of technische verwerkingstijden variëren."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "De oorspronkelijke verzendkosten worden niet terugbetaald, behalve wanneer de wet dit vereist of wanneer een fout aan Nexum Labs is toe te rekenen."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nexum Labs kan een terugbetaling weigeren indien niet aan de retourvoorwaarden is voldaan, onder voorbehoud van de toepasselijke dwingende rechten."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-10",
+          "heading": "10. NIET-RETOURNEERBARE PRODUCTEN",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Voor zover de wet dit toestaat, kan met name het volgende van retournering worden uitgesloten:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Producten die zijn geopend of gehanteerd;",
+                "Producten met een verbroken verzegeling;",
+                "Producten die onjuist zijn bewaard;",
+                "Op maat gemaakte Producten en speciale bestellingen;",
+                "Producten die niet meer opnieuw in een veilige commerciële toeleveringsketen kunnen worden opgenomen;",
+                "Injectiepennen, in welke staat dan ook, om de in artikel 2 uiteengezette redenen die verband houden met de bewaring."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returns-section-11",
+          "heading": "11. BESCHADIGD, ONJUIST OF ONVOLLEDIG PRODUCT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Indien een Product beschadigd, onjuist of onvolledig wordt ontvangen, wordt de Koper verzocht zo spoedig mogelijk contact op te nemen met Nexum Labs. Een melding binnen 48 uur wordt aanbevolen om de afhandeling van het dossier te vergemakkelijken."
+            },
+            {
+              "type": "paragraph",
+              "text": "De Koper dient het volgende te verstrekken:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "het bestelnummer;",
+                "een beschrijving van het probleem;",
+                "foto’s van het Product;",
+                "foto’s van de verpakking;",
+                "alle overige nuttige informatie."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Doel van deze termijn"
+            },
+            {
+              "type": "paragraph",
+              "text": "De termijn van 48 uur is een operationele aanbeveling die bedoeld is om de afhandeling te versnellen. Deze termijn ontneemt de Koper geen dwingende rechten die hij kan hebben, onder meer op grond van de wettelijke garanties die in diens rechtsgebied van toepassing zijn."
+            }
+          ]
+        },
+        {
+          "id": "returns-section-12",
+          "heading": "12. HERROEPINGSRECHT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Onderzoeksproducten zijn bestemd voor professionele Kopers die handelen in de uitoefening van hun beroep of bedrijf. Het is niet de bedoeling dat het herroepingsrecht voor consumenten op deze Kopers van toepassing is."
+            },
+            {
+              "type": "paragraph",
+              "text": "Wanneer een Koper als consument handelt en de verkoop wettelijk voor hem openstaat, kan hij een herroepingsrecht genieten onder de voorwaarden en binnen de termijnen die zijn vastgelegd in de regelgeving die in diens rechtsgebied van toepassing is."
+            },
+            {
+              "type": "paragraph",
+              "text": "Dit recht kan echter, overeenkomstig de uitzonderingen die doorgaans in die regelgeving zijn opgenomen, niet worden uitgeoefend voor:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "verzegelde Producten die om redenen van gezondheidsbescherming of hygiëne niet kunnen worden teruggezonden en waarvan de verzegeling na de levering is verbroken;",
+                "Producten die volgens specifieke specificaties zijn vervaardigd;",
+                "Producten die snel kunnen bederven, waaronder injectiepennen."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returns-section-13",
+          "heading": "13. CONTACT",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Er mag geen retourzending worden verzonden voordat de retourtoestemming is verkregen."
+            }
+          ]
+        }
+      ]
+    },
+    "contentsLabel": "Inhoudsopgave"
+  },
+  "trust": {
+    "meta": {
+      "title": "Waarom Nexum Labs vertrouwen — testen, lab, EU-verzending",
+      "description": "Bekijk de bedrijfsgegevens van Nexum Labs, het laboratorium op de gepubliceerde rapporten en hoe je een partijnummer controleert."
+    },
+    "eyebrow": "Vertrouwen en transparantie",
+    "heading": "Waarom Nexum Labs vertrouwen",
+    "intro": "Vertrouwen in een leverancier van onderzoekspeptiden komt neer op vijf dingen. We publiceren alle vijf, met een manier voor iedereen om elke pijler bij de bron te controleren.",
+    "pillarsHeading": "De vijf pijlers",
+    "pillars": [
+      {
+        "strong": "3+ jaar actief.",
+        "rest": "Continue activiteit sinds 2023, door NEXUM BIOHACK LTD, het bedrijf dat in de juridische informatie staat."
+      },
+      {
+        "strong": "Gepubliceerde partijresultaten",
+        "rest": "Zoek het monster en het partijnummer in het register voor de gemeten zuiverheid."
+      },
+      {
+        "strong": "Janoshik Analytical COA’s.",
+        "rest": "Onafhankelijk EU-laboratorium, HPLC + LC-MS, verificatielink op elk certificaat."
+      },
+      {
+        "strong": "EU-verzending.",
+        "rest": "Vanuit de Unie naar alle 27 lidstaten, met tracking."
+      },
+      {
+        "strong": "AVG-naleving.",
+        "rest": "Geen data verkocht, volledige informatie in het privacybeleid, cookietoestemming met Google Consent Mode v2."
+      }
+    ],
+    "companyHeading": "Het bedrijf",
+    "company": "Nexum Labs wordt geëxploiteerd door NEXUM BIOHACK LTD, een bedrijf gevestigd in Duitsland. Bestellingen vertrekken vanuit het logistieke centrum in de Europese Unie, met tracking van begin tot eind binnen de EU. De juridische informatie noemt het bedrijf; vragen lopen via het contactformulier.",
+    "shipHeading": "Verzending",
+    "ship": "Verzending vanuit de Europese Unie naar alle 27 lidstaten, met tracking. Bestellingen betaald vóór 14:00 CET worden binnen 24–48 uur verstuurd.",
+    "ctaBefore": "Bekijk het bewijs: ",
+    "ctaCoa": "certificaten",
+    "ctaMiddle": ", lees de ",
+    "ctaFaq": "FAQ",
+    "ctaAfter": " of ",
+    "ctaContact": "neem contact op",
+    "ctaEnd": " met ons.",
+    "crumb": "Vertrouwen"
+  },
+  "floatingShop": "Producten",
+  "whatsapp": {
+    "order": "Hoi Nexum Labs, ik heb een vraag over mijn bestelling.",
+    "shipment": "Hoi Nexum Labs, ik heb een vraag over mijn zending.",
+    "coa": "Hoi Nexum Labs, ik wil het COA voor"
+  }
+}

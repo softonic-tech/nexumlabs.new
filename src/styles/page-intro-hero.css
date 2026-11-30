@@ -1,0 +1,166 @@
+/* Premium page intros — /coa, /bundles, /shop listing */
+.page-intro-hero {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  color: #0d0f15;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+.page-intro-hero__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.page-intro-hero__shell {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 36px) 0 0;
+  padding-bottom: clamp(32px, 5vw, 48px);
+}
+
+.page-intro-hero__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #878d9a;
+}
+
+.page-intro-hero__crumb a {
+  color: #565b67;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.page-intro-hero__crumb a:hover {
+  color: #2b2fd9;
+}
+
+.page-intro-hero__crumb [aria-current='page'] {
+  color: #0d0f15;
+  font-weight: 600;
+}
+
+.page-intro-hero__crumb-sep {
+  color: #c5c9d2;
+  user-select: none;
+}
+
+.page-intro-hero__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: end;
+}
+
+@media (min-width: 840px) {
+  .page-intro-hero__main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+  }
+}
+
+.page-intro-hero__copy {
+  max-width: 40rem;
+  display: grid;
+  gap: 12px;
+}
+
+.page-intro-hero__eyebrow {
+  margin: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2326c0;
+}
+
+.page-intro-hero__title {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.05rem, 4.5vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #0d0f15;
+}
+
+.page-intro-hero__lead {
+  margin: 0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.62;
+  color: #565b67;
+  max-width: 36rem;
+}
+
+.page-intro-hero__fact,
+.page-intro-hero__meta {
+  margin: 4px 0 0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #565b67;
+}
+
+.page-intro-hero__fact {
+  padding-left: 14px;
+  border-left: 2px solid #2b2fd9;
+  color: #0d0f15;
+}
+
+.page-intro-hero__filter {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #565b67;
+}
+
+.page-intro-hero__filter a {
+  color: #2b2fd9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-intro-hero__crest {
+  display: none;
+  justify-self: end;
+  align-self: end;
+  padding: 22px 24px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #2b2fd9;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 16px 40px rgba(43, 47, 217, 0.08),
+    0 4px 14px rgba(13, 15, 21, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+@media (min-width: 840px) {
+  .page-intro-hero__crest {
+    display: flex;
+  }
+}
+
+.page-intro-hero__crest-svg {
+  width: 80px;
+  height: auto;
+}
+
+.page-intro-hero__dock {
+  margin-top: clamp(24px, 4vw, 36px);
+}
+
+/* Bundles, products, COA clean hero — catalog-intro-hero.css + certificate-guide.css */

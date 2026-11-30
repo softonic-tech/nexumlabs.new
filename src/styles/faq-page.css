@@ -1,0 +1,116 @@
+/* FAQ list + cards (head: subpage-layout.css) */
+body.page-faq .faq-page,
+body.page-faq .faq-register,
+body.page-faq .site,
+body.page-shop .home-faq-band {
+  background: #ffffff;
+}
+
+body.page-faq .faq-list--register,
+body.page-shop .home-faq-band .faq-list--register {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-register-card {
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+  overflow: hidden;
+}
+
+.faq-register-card__question {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 22px) clamp(18px, 2.5vw, 24px);
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #0d0f15;
+  transition: background 0.15s ease;
+}
+
+.faq-register-card__question:hover {
+  background: #f8f9fc;
+}
+
+.faq-register-card__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-register-card__question::after {
+  content: '+';
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2fd9;
+  line-height: 1.4;
+}
+
+.faq-register-card[open] .faq-register-card__question {
+  background: #f8f9fc;
+  border-bottom: 1px solid rgba(13, 15, 21, 0.06);
+}
+
+.faq-register-card[open] .faq-register-card__question::after {
+  content: '−';
+}
+
+.faq-register-card__answer {
+  margin: 0;
+  padding: clamp(14px, 2vw, 18px) clamp(18px, 2.5vw, 24px) clamp(18px, 2.5vw, 22px);
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #565b67;
+}
+
+body.page-faq .faq-page-empty {
+  text-align: center;
+  color: #565b67;
+  margin: 0 0 24px;
+}
+
+.faq-page-footer {
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: clamp(20px, 3vw, 26px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #f8f9fc;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+.faq-page-footer__title {
+  margin: 0 0 10px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0d0f15;
+}
+
+.faq-page-footer__text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #565b67;
+}
+
+.faq-page-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
