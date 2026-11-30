@@ -1,0 +1,20 @@
+{
+  "name": "nexumlabs-stripe-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stripe PaymentIntent + webhook API (ported from Pepnova)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.116.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "stripe": "^22.1.0",
+    "zod": "^3.22.4"
+  }
+}

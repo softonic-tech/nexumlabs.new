@@ -1,7 +1,8 @@
 import { CATEGORY_LABELS } from '../data/catalogue'
 import { skuId } from './catalogue'
+import { productImageUrl } from './product-images'
 import { normalizeProductCategorySlug } from './product-category-slugs'
-import { isSupabaseConfigured, supabase } from './supabase'
+import { isSupabaseConfigured, supabasePublic } from './supabase'
 
 function productMetaFromRow(product) {
   if (!product) return null
@@ -79,7 +80,7 @@ function mapDbVariantsToSkus(product, variants) {
         strength,
         description: plainDescription,
         htmlDescription,
-        image: variant.img || '',
+        image: productImageUrl(variant.img) || '',
         kind: isPack ? 'PACK' : 'SIMPLE',
         bestseller: /best/i.test(product.tag || ''),
         lowStock,
@@ -118,12 +119,17 @@ export function mapDbProductDetail(product, variants) {
 
 export async function fetchSupabaseProductDetail(slug) {
   if (!slug) return null
-  if (!isSupabaseConfigured || !supabase) return null
+  if (!isSupabaseConfigured || !supabasePublic) return null
 
   const [{ data: product, error: pErr }, { data: variants, error: vErr }] =
     await Promise.all([
-      supabase.from('products').select('*').eq('id', slug).eq('active', true).maybeSingle(),
-      supabase
+      supabasePublic
+        .from('products')
+        .select('*')
+        .eq('id', slug)
+        .eq('active', true)
+        .maybeSingle(),
+      supabasePublic
         .from('product_variants')
         .select('*')
         .eq('product_id', slug)

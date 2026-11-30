@@ -23,8 +23,8 @@ export default function Login() {
       <form className="login-card" onSubmit={onSubmit}>
         <div className="login-brand">
           <img src="/logo.png" alt="Nexum Labs" />
-          <h1>Admin</h1>
-          <p>Sign in to manage orders and products.</p>
+          <h1>Nexum Labs</h1>
+          <p>Admin — sign in to manage orders and products.</p>
         </div>
 
         <label>

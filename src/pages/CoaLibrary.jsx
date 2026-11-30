@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import PageIntroHero from '../components/PageIntroHero'
 import CertificateCard from '../components/CertificateCard'
+import { CertificateListSkeleton } from '../components/Skeleton'
 import { usePublishedCertificates } from '../hooks/usePublishedCertificates'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useT } from '../i18n/LocaleContext'
@@ -107,7 +108,9 @@ export default function CoaLibrary() {
       </section>
 
       <section className="coa-register section-wrap" aria-live="polite">
-        {loading && <p className="coa-home__loading">{t('shop.loading')}</p>}
+        {loading ? (
+          <CertificateListSkeleton count={6} label={t('shop.loading')} />
+        ) : null}
         {error && <p className="shop-no-results">{error}</p>}
         {!loading && !error && visible.length === 0 && (
           <p className="coa-page-empty">{coa.empty}</p>

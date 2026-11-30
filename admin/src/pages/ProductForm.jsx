@@ -33,7 +33,7 @@ const emptyProduct = {
   research_focus: '',
   description: '',
   story: '',
-  hue: '#efb56a',
+  hue: '#2b2fd9',
   active: true,
   sort_order: 0,
   coa_url: '',
@@ -266,7 +266,7 @@ export default function ProductForm() {
       research_focus: linesToArray(form.research_focus),
       description: form.description.trim(),
       story: form.story.trim(),
-      hue: form.hue.trim() || '#efb56a',
+      hue: form.hue.trim() || '#2b2fd9',
       active: form.active,
       sort_order: Number(form.sort_order) || 0,
       coa_url: (form.coa_url || '').trim() || null,
@@ -798,7 +798,7 @@ export default function ProductForm() {
                 <div className="color-field">
                   <input
                     type="color"
-                    value={form.hue || '#efb56a'}
+                    value={form.hue || '#2b2fd9'}
                     onChange={(e) => setField('hue', e.target.value)}
                   />
                   <input

@@ -1,12 +1,22 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
+import {
+  BUSINESS_EMAIL,
+  TELEGRAM_URL,
+  WHATSAPP_DISPLAY,
+  whatsappHref,
+} from '../lib/brand'
+import { sendContactMessage } from '../lib/email'
+import { useFeedback } from '../context/FeedbackContext'
 import { useT } from '../i18n/LocaleContext'
-import WhatsAppIcon from '../components/WhatsAppIcon'
+import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa'
+import { HiOutlineMail } from 'react-icons/hi'
 
 export default function Contact() {
   const t = useT()
   const contact = t('contact')
+  const { toast } = useFeedback()
 
   useDocumentMeta({
     title: `${contact.heading} — ${t('common.brand')}`,
@@ -14,9 +24,39 @@ export default function Contact() {
     bodyClass: 'page-shop page-contact',
   })
 
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
+
+  const onSubmit = async (event) => {
+    event.preventDefault()
+    setBusy(true)
+
+    // Always treat submit as success for the user — email delivery is best-effort.
+    try {
+      await sendContactMessage({ name, email, message })
+    } catch (err) {
+      console.warn('[contact] email send failed', err)
+    }
+
+    setBusy(false)
+    setSent(true)
+    setName('')
+    setEmail('')
+    setMessage('')
+    toast({
+      type: 'success',
+      title: 'Form submitted',
+      message: 'Thanks — our team will reach out to you soon.',
+      duration: 5600,
+    })
+  }
+
   return (
     <main className="contact-page">
-      <header className="subpage-head section-wrap">
+      <header className="contact-hero section-wrap">
         <nav className="subpage-head__crumb" aria-label="Breadcrumb">
           <Link to="/">{t('shop.breadcrumbHome')}</Link>
           <span className="subpage-head__crumb-sep" aria-hidden="true">
@@ -24,45 +64,116 @@ export default function Contact() {
           </span>
           <span aria-current="page">{contact.title}</span>
         </nav>
-        <p className="subpage-head__eyebrow">{contact.eyebrow || contact.title}</p>
-        <h1 id="contact-page-title" className="subpage-head__title">
+        <p className="contact-hero__eyebrow">{contact.eyebrow || contact.title}</p>
+        <h1 id="contact-page-title" className="contact-hero__title">
           {contact.heading}
         </h1>
-        <p className="subpage-head__lead">{contact.intro}</p>
+        <p className="contact-hero__lead">{contact.intro}</p>
       </header>
 
-      <section className="subpage-body section-wrap" aria-labelledby="contact-page-title">
+      <section className="section-wrap contact-body" aria-labelledby="contact-page-title">
         <div className="contact-layout">
           <aside className="contact-meta">
-            <h2>WhatsApp</h2>
-            <p className="contact-actions">
-              <a className="whatsapp-cta" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon size={18} /> WhatsApp
+            <div className="contact-meta__card">
+              <h2>Chat</h2>
+              <a className="contact-channel contact-channel--wa" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                <span className="contact-channel__icon">
+                  <FaWhatsapp size={18} aria-hidden />
+                </span>
+                <span>
+                  <strong>WhatsApp</strong>
+                  <small>{WHATSAPP_DISPLAY}</small>
+                </span>
               </a>
-            </p>
-            <h2>{contact.email}</h2>
-            <p>
-              <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
-            </p>
-            <p className="micro-note">{t('footer.ships')}</p>
+              <a className="contact-channel contact-channel--tg" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                <span className="contact-channel__icon">
+                  <FaTelegramPlane size={18} aria-hidden />
+                </span>
+                <span>
+                  <strong>Telegram</strong>
+                  <small>nexumlabsgroup</small>
+                </span>
+              </a>
+            </div>
+
+            <div className="contact-meta__card">
+              <h2>{contact.email}</h2>
+              <a className="contact-channel contact-channel--mail" href={`mailto:${BUSINESS_EMAIL}`}>
+                <span className="contact-channel__icon">
+                  <HiOutlineMail size={18} aria-hidden />
+                </span>
+                <span>
+                  <strong>{BUSINESS_EMAIL}</strong>
+                  <small>We reply within one business day</small>
+                </span>
+              </a>
+              <p className="contact-meta__note">{t('footer.ships')}</p>
+            </div>
           </aside>
-          <form className="contact-form" action="#" method="post" onSubmit={(event) => event.preventDefault()}>
-            <label>
-              {contact.name}
-              <input type="text" name="name" autoComplete="name" required />
-            </label>
-            <label>
-              {contact.email}
-              <input type="email" name="email" autoComplete="email" required />
-            </label>
-            <label>
-              {contact.message}
-              <textarea name="message" rows={6} required />
-            </label>
-            <button className="button" type="submit">
-              {contact.send}
-            </button>
-          </form>
+
+          {sent ? (
+            <div className="contact-form contact-form--success" role="status">
+              <span className="contact-success-mark" aria-hidden="true">
+                ✓
+              </span>
+              <h2>Form submitted</h2>
+              <p>
+                Thanks — we received your enquiry. Our team will get in touch with you soon.
+              </p>
+              <button className="contact-submit" type="button" onClick={() => setSent(false)}>
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={onSubmit}>
+              <div className="contact-form__head">
+                <h2>Send a message</h2>
+                <p>Tell us about an order, COA, or compound — we’ll reply by email.</p>
+              </div>
+
+              <div className="contact-form__grid">
+                <label className="contact-field">
+                  <span>{contact.name}</span>
+                  <input
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </label>
+                <label className="contact-field">
+                  <span>{contact.email}</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    placeholder="you@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </label>
+                <label className="contact-field contact-field--full">
+                  <span>{contact.message}</span>
+                  <textarea
+                    name="message"
+                    rows={6}
+                    required
+                    placeholder="How can we help?"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <button className="contact-submit" type="submit" disabled={busy}>
+                {busy ? contact.sending : contact.send}
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </main>

@@ -2,12 +2,17 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useAuth } from '../context/AuthContext'
+import { useFeedback } from '../context/FeedbackContext'
 import { useT } from '../i18n/LocaleContext'
+import AuthShell from '../components/AuthShell'
 
 export default function ForgotPassword() {
   const t = useT()
+  const signIn = t('signIn')
+  const { toast } = useFeedback()
+
   useDocumentMeta({
-    title: `${t('signIn.title')} — ${t('common.brand')}`,
+    title: `${signIn.forgotPassword || 'Forgot password?'} — ${t('common.brand')}`,
     description: t('signIn.lede'),
     bodyClass: 'page-content page-auth',
   })
@@ -22,32 +27,73 @@ export default function ForgotPassword() {
     e.preventDefault()
     setError('')
     setBusy(true)
-    const result = await resetPassword(email)
+    toast({
+      type: 'info',
+      title: 'Sending reset link…',
+      message: 'Please wait a moment.',
+      duration: 2500,
+    })
+    const result = await resetPassword(email.trim())
     setBusy(false)
     if (!result.ok) {
       setError(result.error)
+      toast({
+        type: 'error',
+        title: 'Could not send reset email',
+        message: result.error || 'Try again in a minute.',
+      })
       return
     }
     setSent(true)
+    toast({
+      type: 'success',
+      title: 'Reset email requested',
+      message: `If an account exists for ${email.trim()}, a reset link is on its way. Check inbox and spam.`,
+      duration: 7000,
+    })
   }
 
   return (
-    <main id="content" className="content-page section-wrap auth-page">
-      <p className="content-eyebrow">ACCOUNT</p>
-      <h1 className="content-title">Reset password</h1>
-      <p className="auth-lead">We will email you a secure link to choose a new password.</p>
-
+    <AuthShell
+      eyebrow={t('common.account.signIn')}
+      title={signIn.resetTitle || 'Reset password'}
+      lead={
+        sent
+          ? signIn.resetSent || 'If an account exists for that email, a reset link is on its way.'
+          : signIn.resetLede || 'We will email you a secure link to choose a new password.'
+      }
+      footer={
+        <>
+          <Link to="/login">{signIn.backToSignIn || 'Back to sign in'}</Link>
+        </>
+      }
+    >
       {sent ? (
-        <div className="auth-card auth-success">
-          <p>If an account exists for that email, a reset link is on its way.</p>
-          <p className="auth-links">
-            <Link to="/login">Back to sign in</Link>
+        <div className="auth-shell__body">
+          <p className="auth-banner is-ok" role="status">
+            {signIn.resetSent || 'If an account exists for that email, a reset link is on its way.'}
           </p>
+          <p className="auth-field__hint">
+            Didn’t get it? Check spam, wait a minute, then try again — or contact support if mail never arrives (SMTP must be set in Supabase).
+          </p>
+          <button
+            className="auth-submit"
+            type="button"
+            disabled={busy || !configured}
+            onClick={() => {
+              setSent(false)
+              setError('')
+            }}
+          >
+            Send again
+          </button>
         </div>
       ) : (
-        <form className="auth-card" onSubmit={onSubmit}>
-          <label className="field">
-            <span>Email</span>
+        <form className="auth-shell__body" onSubmit={onSubmit}>
+          {!configured && <p className="auth-banner is-warn">Supabase is not configured.</p>}
+
+          <label className="auth-field">
+            <span className="auth-field__label">{signIn.email}</span>
             <input
               type="email"
               autoComplete="email"
@@ -59,15 +105,11 @@ export default function ForgotPassword() {
 
           {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <button className="checkout-submit" type="submit" disabled={busy || !configured}>
-            {busy ? 'Sending…' : 'Send reset link'}
+          <button className="auth-submit" type="submit" disabled={busy || !configured}>
+            {busy ? signIn.sendingCode || 'Sending…' : signIn.resetSubmit || 'Send reset link'}
           </button>
-
-          <p className="auth-links">
-            <Link to="/login">Back to sign in</Link>
-          </p>
         </form>
       )}
-    </main>
+    </AuthShell>
   )
 }

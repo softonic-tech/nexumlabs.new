@@ -7,6 +7,8 @@ import { useT } from '../i18n/LocaleContext'
 import { fetchSupabaseProductDetail } from '../lib/product-detail'
 import ProductDetailSpecs from '../components/ProductDetailSpecs'
 import RecommendedProducts from '../components/RecommendedProducts'
+import { ProductDetailSkeleton } from '../components/Skeleton'
+import ProductImage from '../components/ProductImage'
 import { VolumeAwarePrice, VolumeQuickAdd } from '../components/VolumeDiscountOffer'
 import { groupProducts } from '../data/catalogue'
 
@@ -92,9 +94,7 @@ export default function ProductDetail() {
   if (loading) {
     return (
       <main className="pdp">
-        <div className="pdp__state section-wrap">
-          <p className="catalogue-loading">{t('shop.loading')}</p>
-        </div>
+        <ProductDetailSkeleton label={t('shop.loading')} />
       </main>
     )
   }
@@ -121,7 +121,6 @@ export default function ProductDetail() {
   const plainDescription = detail.description || product.description
   const hasDescription = Boolean(detail.htmlDescription || plainDescription)
   const hasSpecsPanel = Boolean(detail.productMeta)
-  const imageSrc = product.image || detail.image || '/assets/hero-banner.jpg'
   const categoryLabel = detail.categoryLabel || product?.categoryLabel || ''
 
   return (
@@ -139,13 +138,12 @@ export default function ProductDetail() {
           <div className="pdp-hero__grid">
             <figure className="pdp-visual">
               <div className="pdp-visual__frame">
-                <img
-                  src={imageSrc}
+                <ProductImage
+                  src={product.image || detail.image}
                   alt={product.name}
                   width="1024"
                   height="1536"
                   loading="eager"
-                  decoding="async"
                 />
               </div>
               <figcaption className="pdp-visual__badges">

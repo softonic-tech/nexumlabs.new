@@ -43,6 +43,7 @@ function orderEmailDevPlugin(env) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const nexumTarget = (env.VITE_NEXUM_API_URL || 'https://api.nexumlabs.eu').replace(/\/$/, '')
+  const stripeBackend = (env.VITE_STRIPE_API_URL || 'http://localhost:4000').replace(/\/$/, '')
   return {
     plugins: [react(), orderEmailDevPlugin(env)],
     server: {
@@ -52,6 +53,19 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api\/nexum/, ''),
         },
+        // Node backend (Stripe payments + SendCloud shipping)
+        '/api/payments': {
+          target: stripeBackend,
+          changeOrigin: true,
+        },
+        '/api/shipping': {
+          target: stripeBackend,
+          changeOrigin: true,
+        },
+        '/payments/stripe': {
+          target: stripeBackend,
+          changeOrigin: true,
+        },
       },
     },
     preview: {
@@ -60,6 +74,18 @@ export default defineConfig(({ mode }) => {
           target: nexumTarget,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api\/nexum/, ''),
+        },
+        '/api/payments': {
+          target: stripeBackend,
+          changeOrigin: true,
+        },
+        '/api/shipping': {
+          target: stripeBackend,
+          changeOrigin: true,
+        },
+        '/payments/stripe': {
+          target: stripeBackend,
+          changeOrigin: true,
         },
       },
     },

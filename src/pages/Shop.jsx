@@ -11,6 +11,8 @@ import { isBundleProduct, isSimpleProduct } from '../lib/catalogue-kinds'
 import { isAllCategoriesFilter } from '../lib/product-category-slugs'
 import { useCatalogue } from '../context/CatalogueContext'
 import { VolumeAwarePrice, VolumeQuickAdd } from '../components/VolumeDiscountOffer'
+import { ProductGridSkeleton } from '../components/Skeleton'
+import ProductImage from '../components/ProductImage'
 import { FREE_SHIPPING_THRESHOLD, money } from '../lib/pricing'
 import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
@@ -73,7 +75,6 @@ function ProductCard({ group, t }) {
 
   const product = variants.find((v) => v.id === selectedId) || variants[0]
   const added = justAdded === product.id
-  const imageSrc = product.image || group.image || '/assets/hero-banner.jpg'
 
   const onAdd = () => {
     addItem(product.id, qty)
@@ -94,13 +95,12 @@ function ProductCard({ group, t }) {
         <div className="pc-media">
           <div className="pc-media-glow" aria-hidden="true" />
           <div className="pc-media-frame">
-            <img
-              src={imageSrc}
+            <ProductImage
+              src={product.image || group.image}
               alt={product.name}
               width="1024"
               height="1536"
               loading="lazy"
-              decoding="async"
             />
           </div>
           {product.lowStock ? (
@@ -495,9 +495,13 @@ export function CataloguePage({
             </header>
           ) : null}
 
-          <div className="product-grid vx-product-grid" id="product-grid">
+          <div
+            className="product-grid vx-product-grid"
+            id="product-grid"
+            aria-busy={loading && visible.length === 0 ? 'true' : undefined}
+          >
             {loading && visible.length === 0 ? (
-              <p className="shop-no-results">{t('shop.loading')}</p>
+              <ProductGridSkeleton count={9} label={t('shop.loading')} />
             ) : (
               visible.map((group) => (
                 <ProductCard key={group.dbId || group.compound} group={group} t={t} />

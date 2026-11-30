@@ -7,18 +7,21 @@ export const SHIPPING_FLAT = 8.95
 export const FREE_SHIPPING_THRESHOLD = 250
 export const POINTS_PER_DOLLAR = 2
 
+/** rateId values match backend/src/shipping/rates.js (SendCloud carriers). */
 export const SHIP_METHODS = [
   {
     id: 'pickup',
     name: 'Pickup point · Mondial Relay / InPost',
     eta: '3–5 days after dispatch',
     price: 8.95,
+    deliveryType: 'SERVICE_POINT',
   },
   {
     id: 'ups',
     name: 'UPS pickup point',
     eta: '2–4 days after dispatch',
     price: 19.99,
+    deliveryType: 'SERVICE_POINT',
   },
 ]
 

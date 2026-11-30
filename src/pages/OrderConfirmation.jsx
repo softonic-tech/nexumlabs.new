@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { money } from '../lib/pricing'
 import { readStripeSession } from '../lib/stripe-checkout'
-import { whatsappHref } from '../lib/brand'
+import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
 import { EU_COUNTRIES } from '../lib/eu-countries'
 
@@ -16,7 +16,7 @@ function CopyValue({ label, value, copyLabel, copiedLabel }) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
-      /* clipboard blocked — the value stays visible for manual copying */
+      /* clipboard blocked */
     }
   }
 
@@ -46,9 +46,11 @@ export default function OrderConfirmation() {
 
   const [params] = useSearchParams()
   const sessionId = params.get('session_id') || ''
+  const redirectStatus = params.get('redirect_status') || ''
+  const paidFlag = params.get('paid') === '1' || redirectStatus === 'succeeded'
   const [order, setOrder] = useState(null)
-  const [paid, setPaid] = useState(false)
-  const [checking, setChecking] = useState(Boolean(sessionId))
+  const [paid, setPaid] = useState(paidFlag)
+  const [checking, setChecking] = useState(Boolean(sessionId) && !paidFlag)
 
   const firstName = order?.name?.split(' ')?.[0]
 
@@ -70,6 +72,11 @@ export default function OrderConfirmation() {
   }, [orderId])
 
   useEffect(() => {
+    if (paidFlag) {
+      setPaid(true)
+      setChecking(false)
+      return undefined
+    }
     if (!sessionId) return undefined
     let active = true
     readStripeSession(sessionId)
@@ -85,7 +92,7 @@ export default function OrderConfirmation() {
     return () => {
       active = false
     }
-  }, [sessionId])
+  }, [sessionId, paidFlag])
 
   const emailTail = order?.emailSent
     ? t('checkout.confirm.emailSent', { email: order.email })
@@ -100,8 +107,10 @@ export default function OrderConfirmation() {
   return (
     <main id="content" className="content-page section-wrap confirm-page">
       <div className="confirm-hero">
-        <span className="confirm-check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m5 12 5 5L20 7" /></svg>
+        <span className={`confirm-check${paid ? ' is-paid' : ''}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.4">
+            <path d="m5 12 5 5L20 7" />
+          </svg>
         </span>
         <p className="content-eyebrow">{confirm.eyebrow}</p>
         <h1 className="content-title">
@@ -111,39 +120,42 @@ export default function OrderConfirmation() {
           {t('checkout.confirm.referenceLead', { orderId })}
           {emailTail}
         </p>
+        <div className="confirm-status-pill">
+          {checking ? 'Checking payment…' : paid ? 'Payment received' : 'Awaiting payment'}
+        </div>
       </div>
 
       <div className="confirm-layout">
-        <section className="confirm-block">
-          <h2>{checking ? confirm.loadingPayment : paid ? processing.paid?.title : confirm.payHeading}</h2>
-          <p>
-            {checking
-              ? confirm.loadingPayment
-              : paid
-                ? processing.paid?.body
-                : confirm.payIntro}
-          </p>
-          <CopyValue
-            label={labels.reference}
-            value={orderId}
-            copyLabel={confirm.copy}
-            copiedLabel={confirm.copied}
-          />
-        </section>
+        <div className="confirm-main">
+          <section className="confirm-block">
+            <h2>{checking ? confirm.loadingPayment : paid ? processing.paid?.title : confirm.payHeading}</h2>
+            <p className="confirm-block__text">
+              {checking ? confirm.loadingPayment : paid ? processing.paid?.body : confirm.payIntro}
+            </p>
+            <CopyValue
+              label={labels.reference}
+              value={orderId}
+              copyLabel={confirm.copy}
+              copiedLabel={confirm.copied}
+            />
+          </section>
 
-        <section className="confirm-block">
-          <h2>{confirm.nextHeading}</h2>
-          <ol className="confirm-steps">
-            <li>{confirm.step1}</li>
-            <li>{confirm.step2}</li>
-            <li>{processing.paid?.body}</li>
-          </ol>
-          <p className="micro-note">
-            <a href={whatsappHref(t('whatsapp.order'))} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            {' · '}
-            <Link to="/contact">{t('contact.title')}</Link>
-          </p>
-        </section>
+          <section className="confirm-block">
+            <h2>{confirm.nextHeading}</h2>
+            <ol className="confirm-steps">
+              <li>{confirm.step1}</li>
+              <li>{confirm.step2}</li>
+              <li>{processing.paid?.body}</li>
+            </ol>
+            <div className="confirm-help">
+              <a href={whatsappHref(t('whatsapp.order'))} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              <Link to="/contact">{t('contact.title')}</Link>
+              <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+            </div>
+          </section>
+        </div>
 
         {order && (
           <aside className="confirm-summary">
@@ -153,7 +165,9 @@ export default function OrderConfirmation() {
                 <li key={item.id}>
                   <span className="summary-info">
                     <strong>{item.compound}</strong>
-                    <span>{item.size} · ×{item.qty}</span>
+                    <span>
+                      {item.size} · ×{item.qty}
+                    </span>
                   </span>
                   <span className="summary-price">{money(item.price * item.qty)}</span>
                 </li>
@@ -174,7 +188,9 @@ export default function OrderConfirmation() {
               )}
               <div>
                 <dt>{formCopy.shipping}</dt>
-                <dd>{order.totals.shippingFee === 0 ? formCopy.shippingFree : money(order.totals.shippingFee)}</dd>
+                <dd>
+                  {order.totals.shippingFee === 0 ? formCopy.shippingFree : money(order.totals.shippingFee)}
+                </dd>
               </div>
               <div className="cart-grand">
                 <dt>{formCopy.total}</dt>
@@ -200,9 +216,14 @@ export default function OrderConfirmation() {
         )}
       </div>
 
-      <Link className="button confirm-cta" to="/">
-        {confirm.backCatalogue}
-      </Link>
+      <div className="confirm-footer-actions">
+        <Link className="confirm-cta" to="/shop">
+          {confirm.backCatalogue}
+        </Link>
+        <Link className="confirm-cta-secondary" to="/account">
+          View account
+        </Link>
+      </div>
     </main>
   )
 }

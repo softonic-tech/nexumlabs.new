@@ -19,16 +19,56 @@ const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-function formatFromAddress(email: string, nameFallback = "Tigerlabz"): string {
-  if (email.includes("<") && email.includes(">")) return email;
-  const name = Deno.env.get("RESEND_FROM_NAME")?.trim() || nameFallback;
+/** Build a Resend-valid From: `Name <email@domain.com>` or bare email. */
+function formatFromAddress(rawEmail: string, nameFallback = "Nexum Labs"): string {
+  const raw = String(rawEmail || "").trim();
+  if (!raw) return "";
+
+  // Accept "Name <email@x.com>" and normalize.
+  const angled = raw.match(/^(.*)<\s*([^<>@\s]+@[^<>@\s]+)\s*>$/);
+  let email = "";
+  let nameFromRaw = "";
+  if (angled) {
+    nameFromRaw = angled[1].trim().replace(/^["']|["']$/g, "");
+    email = angled[2].trim().toLowerCase();
+  } else if (/^[^<>@\s]+@[^<>@\s]+$/.test(raw)) {
+    email = raw.toLowerCase();
+  } else {
+    // Recover email if staff pasted "Name email@x.com" without brackets.
+    const loose = raw.match(/([^<>@\s]+@[^<>@\s]+)/);
+    if (!loose) return "";
+    email = loose[1].toLowerCase();
+  }
+
+  const name =
+    (Deno.env.get("RESEND_FROM_NAME")?.trim() || nameFromRaw || nameFallback).replace(
+      /[<>]/g,
+      "",
+    );
+  if (!name) return email;
   return `${name} <${email}>`;
 }
 
-function resolveFromAddress(): string | null {
-  const email = Deno.env.get("RESEND_FROM_EMAIL")?.trim();
-  if (!email) return null;
-  return formatFromAddress(email);
+function resolveFromAddress(): { from: string | null; reason: string | null } {
+  const raw =
+    Deno.env.get("RESEND_FROM_EMAIL")?.trim() ||
+    Deno.env.get("RESEND_FROM")?.trim() ||
+    "";
+  if (!raw) {
+    return {
+      from: null,
+      reason:
+        "Missing RESEND_FROM_EMAIL. In Dashboard → Edge Functions → Secrets set RESEND_FROM_EMAIL to exactly: contact@nexum-labs.eu (email only, no name).",
+    };
+  }
+  const from = formatFromAddress(raw);
+  if (!from) {
+    return {
+      from: null,
+      reason: `Invalid RESEND_FROM_EMAIL value "${raw.slice(0, 80)}". Use email only: contact@nexum-labs.eu`,
+    };
+  }
+  return { from, reason: null };
 }
 
 Deno.serve(async (req: Request) => {
@@ -58,18 +98,12 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const from = resolveFromAddress();
+    const { from, reason } = resolveFromAddress();
     if (!from) {
-      return new Response(
-        JSON.stringify({
-          error:
-            "Missing RESEND_FROM_EMAIL on the function. Add it under Edge Function secrets.",
-        }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
+      return new Response(JSON.stringify({ error: reason }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const body = (await req.json()) as {

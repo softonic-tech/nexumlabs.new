@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext'
 import { useCatalogue } from '../context/CatalogueContext'
 import { money, quantityVolumePercent, unitPriceWithVolume } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
+import ProductImage from './ProductImage'
 
 function VolumeProgress({ items, totals, t }) {
   const hasVolume = totals.appliedSource === 'volume' && totals.discount > 0
@@ -118,7 +119,7 @@ export default function CartDrawer() {
                 {items.map((item) => (
                   <li className="cart-line" key={item.id}>
                     <div className="cart-line-media">
-                      <img src={item.image} alt="" width="80" height="120" loading="lazy" />
+                      <ProductImage src={item.image} alt="" width="80" height="120" loading="lazy" />
                     </div>
                     <div className="cart-line-body">
                       <span className="cart-line-cat">{categoryLabels[item.category]}</span>

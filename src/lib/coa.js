@@ -1,6 +1,6 @@
 import { resolveCoaDocumentUrl } from './coa-storage'
 import { fetchNexumPublishedCertificates } from './nexum-certificates'
-import { isSupabaseConfigured, supabase } from './supabase'
+import { isSupabaseConfigured, supabasePublic } from './supabase'
 
 function parsePurityPercent(text) {
   if (text === null || text === undefined) return null
@@ -30,14 +30,14 @@ function mapSupabaseProduct(row) {
 }
 
 async function fetchSupabaseCertificates() {
-  if (!isSupabaseConfigured || !supabase) return []
+  if (!isSupabaseConfigured || !supabasePublic) return []
   const [{ data: products, error: pErr }, { data: variants, error: vErr }] = await Promise.all([
-    supabase
+    supabasePublic
       .from('products')
       .select('id, name, lot, purity, coa_url')
       .eq('active', true)
       .not('coa_url', 'is', null),
-    supabase
+    supabasePublic
       .from('product_variants')
       .select('product_id, coa_url, label')
       .eq('active', true)

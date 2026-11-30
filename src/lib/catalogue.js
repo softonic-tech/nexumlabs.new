@@ -5,7 +5,8 @@ import {
   groupProducts,
 } from '../data/catalogue'
 import { normalizeProductCategorySlug } from './product-category-slugs'
-import { isSupabaseConfigured, supabase } from './supabase'
+import { productImageUrl } from './product-images'
+import { isSupabaseConfigured, supabasePublic } from './supabase'
 
 export function skuId(productId, variantKey) {
   return `${productId}::${variantKey}`
@@ -59,7 +60,7 @@ export function mapDbToSkus(products, variants) {
       strength,
       description: plainDescription,
       htmlDescription,
-      image: variant.img || '',
+      image: productImageUrl(variant.img) || '',
       kind: isPack ? 'PACK' : 'SIMPLE',
       bestseller: /best/i.test(product.tag || ''),
       lowStock,
@@ -93,20 +94,33 @@ export function mapDbToSkus(products, variants) {
   return skus
 }
 
+function fallbackCatalogue(error) {
+  return {
+    products: FALLBACK_PRODUCTS.map((p) => ({
+      ...p,
+      image: productImageUrl(p.image) || p.image,
+    })),
+    source: 'fallback',
+    error,
+  }
+}
+
 /** Load the shop catalogue from Supabase (falls back to static demo data). */
 export async function fetchLiveCatalogue() {
-  if (!isSupabaseConfigured || !supabase) {
-    return { products: FALLBACK_PRODUCTS, source: 'fallback' }
+  // Always use the session-free client so guests and logged-in users
+  // get the same public catalogue (never blocked by an expired login JWT).
+  if (!isSupabaseConfigured || !supabasePublic) {
+    return fallbackCatalogue('Supabase is not configured')
   }
 
   const [{ data: products, error: pErr }, { data: variants, error: vErr }] =
     await Promise.all([
-      supabase
+      supabasePublic
         .from('products')
         .select('*')
         .eq('active', true)
         .order('sort_order', { ascending: true }),
-      supabase
+      supabasePublic
         .from('product_variants')
         .select('*')
         .eq('active', true)
@@ -115,21 +129,14 @@ export async function fetchLiveCatalogue() {
 
   if (pErr || vErr) {
     const message = pErr?.message || vErr?.message || 'Catalogue fetch failed'
-    console.error(message)
-    return {
-      products: FALLBACK_PRODUCTS,
-      source: 'fallback',
-      error: message,
-    }
+    console.error('[catalogue]', message)
+    return fallbackCatalogue(message)
   }
 
   const skus = mapDbToSkus(products, variants)
   if (!skus.length) {
-    return {
-      products: FALLBACK_PRODUCTS,
-      source: 'fallback',
-      error: 'No active products in Supabase',
-    }
+    console.error('[catalogue] No active products in Supabase — using demo catalogue')
+    return fallbackCatalogue('No active products in Supabase')
   }
 
   const categories = buildCategoriesFromSkus(skus)

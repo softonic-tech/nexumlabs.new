@@ -1,4 +1,5 @@
-const img = (file) => `/assets/products/${file}`
+/** Local product PNGs are not shipped; use the shared hero placeholder. */
+const img = () => '/hero-banner.jpg'
 
 export const CATEGORIES = [
   { value: 'glp', label: 'GLP Research' },

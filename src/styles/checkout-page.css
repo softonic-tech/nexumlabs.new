@@ -245,6 +245,102 @@ body.page-content.page-checkout .checkout-submit {
   border-radius: 999px;
 }
 
+body.page-content.page-checkout .checkout-stripe-block {
+  margin-top: 8px;
+}
+
+body.page-content.page-checkout .stripe-elements-pay {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #f8f9fc;
+}
+
+body.page-content.page-checkout .stripe-elements-pay h3 {
+  margin: 0;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .stripe-elements-pay .checkout-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* SendCloud pickup point picker (Nexum Labs–style) */
+body.page-content.page-checkout .service-point-picker {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #f8f9fc;
+}
+
+body.page-content.page-checkout .service-point-picker legend {
+  padding: 0 4px;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .service-point-select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: #0d0f15;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+body.page-content.page-checkout .service-point-select:focus {
+  outline: none;
+  border-color: rgba(43, 47, 217, 0.45);
+  box-shadow: 0 0 0 3px rgba(43, 47, 217, 0.12);
+}
+
+body.page-content.page-checkout .service-point-selected {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(43, 47, 217, 0.28);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13.5px;
+  color: #565b67;
+}
+
+body.page-content.page-checkout .service-point-selected strong {
+  color: #0d0f15;
+}
+
+body.page-content.page-checkout .service-point-selected em {
+  font-style: normal;
+  font-size: 12px;
+  color: #2326c0;
+  font-weight: 600;
+}
+
+body.page-content.page-checkout .service-point-unavailable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 body.page-content.page-checkout .checkout-submit:hover:not(:disabled) {
   filter: brightness(1.05);
   background: #2326c0;
@@ -360,4 +456,210 @@ body.page-content.page-checkout .cart-promo-applied {
   border-color: rgba(13, 15, 21, 0.08);
   background: #fff;
   color: #565b67;
+}
+
+/* —— Checkout hero + progress —— */
+body.page-content.page-checkout .checkout-hero {
+  margin-bottom: 22px;
+}
+
+body.page-content.page-checkout .checkout-steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 520px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #f0f2f7;
+}
+
+body.page-content.page-checkout .checkout-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  font: 600 12.5px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #878d9a;
+}
+
+body.page-content.page-checkout .checkout-steps li span {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 15, 21, 0.08);
+  font-size: 11px;
+}
+
+body.page-content.page-checkout .checkout-steps li.is-current {
+  background: #fff;
+  color: #0d0f15;
+  box-shadow: 0 1px 3px rgba(13, 15, 21, 0.08);
+}
+
+body.page-content.page-checkout .checkout-steps li.is-current span,
+body.page-content.page-checkout .checkout-steps li.is-done span {
+  background: #2b2fd9;
+  color: #fff;
+}
+
+body.page-content.page-checkout .checkout-steps li.is-done {
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .checkout-block {
+  box-shadow: 0 8px 28px rgba(13, 15, 21, 0.04);
+}
+
+body.page-content.page-checkout .field input,
+body.page-content.page-checkout .field select,
+body.page-content.page-checkout .field textarea {
+  background: #f8f9fc;
+}
+
+body.page-content.page-checkout .checkout-submit {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2b2fd9 0%, #5256ff 100%);
+  box-shadow: 0 10px 24px rgba(43, 47, 217, 0.18);
+  letter-spacing: 0.04em;
+}
+
+/* —— Order confirmation —— */
+body.page-content.page-checkout .confirm-hero {
+  text-align: left;
+  margin-bottom: 24px;
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 80% 80% at 100% 0%, rgba(43, 47, 217, 0.08), transparent 55%),
+    #f8f9fc;
+}
+
+body.page-content.page-checkout .confirm-check {
+  width: 52px;
+  height: 52px;
+  margin: 0 0 14px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #eff2ff;
+  color: #2b2fd9;
+}
+
+body.page-content.page-checkout .confirm-check.is-paid {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+body.page-content.page-checkout .confirm-status-pill {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  font: 600 12px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #565b67;
+}
+
+body.page-content.page-checkout .confirm-layout {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  body.page-content.page-checkout .confirm-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  }
+}
+
+body.page-content.page-checkout .confirm-main {
+  display: grid;
+  gap: 16px;
+}
+
+body.page-content.page-checkout .confirm-block__text {
+  margin: 0 0 14px;
+  color: #565b67;
+  font: 400 14.5px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-content.page-checkout .confirm-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+body.page-content.page-checkout .confirm-help a {
+  color: #2b2fd9;
+  font: 600 13.5px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+body.page-content.page-checkout .confirm-help a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.page-content.page-checkout .confirm-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+body.page-content.page-checkout .confirm-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2b2fd9 0%, #5256ff 100%);
+  color: #fff !important;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(43, 47, 217, 0.18);
+}
+
+body.page-content.page-checkout .confirm-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  background: #fff;
+  color: #0d0f15;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+body.page-content.page-checkout .confirm-cta-secondary:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+  color: #2b2fd9;
+}
+
+@media (max-width: 640px) {
+  body.page-content.page-checkout .checkout-steps {
+    max-width: none;
+  }
+
+  body.page-content.page-checkout .checkout-steps li {
+    font-size: 11px;
+    padding: 9px 4px;
+  }
 }

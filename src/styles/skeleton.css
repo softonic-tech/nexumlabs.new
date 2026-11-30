@@ -1,0 +1,231 @@
+/* Shared shimmer skeletons — keep layout stable while data loads */
+
+@keyframes nx-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.nx-skel {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #e8eaf3 0%,
+    #f5f6fa 42%,
+    #e8eaf3 84%
+  );
+  background-size: 200% 100%;
+  animation: nx-shimmer 1.25s ease-in-out infinite;
+}
+
+.nx-skel--circle {
+  border-radius: 999px;
+}
+
+.nx-skel--line {
+  height: 12px;
+}
+
+.nx-skel--title {
+  height: 18px;
+  width: min(70%, 16rem);
+}
+
+.nx-skel--muted {
+  height: 11px;
+  width: min(42%, 9rem);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-skel {
+    animation: none;
+    background: #e8eaf3;
+  }
+}
+
+/* Certificate register row */
+.coa-skel-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 3vw, 28px);
+  align-items: center;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+.coa-skel-card__thumb {
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+}
+
+.coa-skel-card__main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.coa-skel-card__metrics {
+  display: grid;
+  gap: 8px;
+}
+
+.coa-skel-card__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.coa-skel-card__btn {
+  width: 96px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.coa-skel-card__purity {
+  width: 72px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .coa-skel-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .coa-skel-card__purity {
+    display: none;
+  }
+}
+
+/* Product card */
+.pcard-skel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  min-height: 100%;
+}
+
+.pcard-skel__media {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 0;
+}
+
+.pcard-skel__body {
+  display: grid;
+  gap: 10px;
+  padding: 16px 14px 18px;
+}
+
+.pcard-skel__price {
+  width: 4.5rem;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.pcard-skel__cta {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+
+/* Product detail */
+.pdp-skel {
+  padding-top: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 24px);
+  padding-bottom: 64px;
+}
+
+.pdp-skel__grid {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .pdp-skel__grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 40px;
+  }
+}
+
+.pdp-skel__visual {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.pdp-skel__panel {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.pdp-skel__cta {
+  width: min(100%, 16rem);
+  height: 48px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+
+/* Account */
+.account-skel {
+  display: grid;
+  gap: 18px;
+  padding-top: calc(var(--vx-header-height, 80px) + 28px);
+  padding-bottom: 64px;
+}
+
+.account-skel__banner {
+  height: 88px;
+  border-radius: 18px;
+}
+
+.account-skel__tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.account-skel__tab {
+  width: 96px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+.account-skel-order {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.account-skel-order__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

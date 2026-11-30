@@ -13,6 +13,8 @@ const ALWAYS_SCROLLED = new Set([
   '/signup',
   '/forgot-password',
   '/update-password',
+  '/auth/callback',
+  '/verify-email',
   '/account',
   '/about',
   '/lab-standards',
@@ -27,14 +29,23 @@ const ALWAYS_SCROLLED = new Set([
   '/returns',
 ])
 
+const HIDE_FLOAT = new Set([
+  '/',
+  '/shop',
+  '/checkout',
+  '/login',
+  '/signup',
+  '/forgot-password',
+  '/update-password',
+  '/auth/callback',
+  '/verify-email',
+  '/account',
+])
+
 export default function Layout() {
   const { pathname } = useLocation()
   const forceScrolled = ALWAYS_SCROLLED.has(pathname) || pathname.startsWith('/order/')
-  const hideFloat =
-    pathname === '/' ||
-    pathname === '/shop' ||
-    pathname === '/checkout' ||
-    pathname.startsWith('/order/')
+  const hideFloat = HIDE_FLOAT.has(pathname) || pathname.startsWith('/order/')
 
   return (
     <div className="site">

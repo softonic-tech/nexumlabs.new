@@ -1,5 +1,21 @@
-const SUPPORT_EMAIL = 'soporte@nexumlabs.eu'
-const DEFAULT_FROM = `Nexum Labs <${SUPPORT_EMAIL}>`
+const SUPPORT_EMAIL = 'contact@nexum-labs.eu'
+const DEFAULT_FROM = 'Nexum Labs <contact@nexum-labs.eu>'
+
+function normalizeResendFrom(value) {
+  const raw = String(value || '').trim()
+  if (!raw) return DEFAULT_FROM
+  const angled = raw.match(/^(.*)<\s*([^<>@\s]+@[^<>@\s]+)\s*>$/)
+  if (angled) {
+    const name = angled[1].trim().replace(/^["']|["']$/g, '') || 'Nexum Labs'
+    return `${name} <${angled[2].trim().toLowerCase()}>`
+  }
+  if (/^[^<>@\s]+@[^<>@\s]+$/.test(raw)) {
+    return `Nexum Labs <${raw.toLowerCase()}>`
+  }
+  const loose = raw.match(/([^<>@\s]+@[^<>@\s]+)/)
+  if (loose) return `Nexum Labs <${loose[1].toLowerCase()}>`
+  return DEFAULT_FROM
+}
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -216,7 +232,7 @@ export async function handleOrderEmail(req, res, env = process.env) {
     const { subject, html } = renderEmail({ status, order, items, bank })
 
     const payload = {
-      from: env.RESEND_FROM || DEFAULT_FROM,
+      from: normalizeResendFrom(env.RESEND_FROM || env.RESEND_FROM_EMAIL || DEFAULT_FROM),
       to: [customer],
       reply_to: SUPPORT_EMAIL,
       subject,

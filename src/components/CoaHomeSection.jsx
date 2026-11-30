@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import CertificateCard from './CertificateCard'
 import PageIntroHero from './PageIntroHero'
+import { CertificateListSkeleton } from './Skeleton'
 import { usePublishedCertificates } from '../hooks/usePublishedCertificates'
 import { useT } from '../i18n/LocaleContext'
 
@@ -42,7 +43,7 @@ export default function CoaHomeSection() {
         aria-label={home.certificatesRailLabel || coa.title}
         aria-live="polite"
       >
-        {loading && <p className="coa-home__loading">{t('shop.loading')}</p>}
+        {loading ? <CertificateListSkeleton count={HOME_LIMIT} label={t('shop.loading')} /> : null}
         {error && <p className="shop-no-results">{error}</p>}
         {!loading && !error && teaser.length === 0 && (
           <p className="coa-page-empty">

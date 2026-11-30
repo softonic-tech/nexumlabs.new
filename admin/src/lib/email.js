@@ -91,7 +91,7 @@ function callout(inner, tone = 'info') {
 
 function cta(href, label) {
   return `<p style="margin:18px 0 0;text-align:center;">
-    <a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:linear-gradient(120deg,#f0d19a,#d4a85a 55%,#b8873d);color:#120e08;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;">${escapeHtml(label)}</a>
+    <a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#2b2fd9;color:#ffffff;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;">${escapeHtml(label)}</a>
   </p>`
 }
 

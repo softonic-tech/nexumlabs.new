@@ -1,8 +1,8 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { HiOutlineChevronDown, HiOutlineSearch } from 'react-icons/hi'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
-import WhatsAppIcon from '../components/WhatsAppIcon'
 
 export default function Faq() {
   const t = useT()
@@ -15,57 +15,91 @@ export default function Faq() {
   })
 
   const items = Array.isArray(faq.items) ? faq.items : []
+  const [query, setQuery] = useState('')
+  const [openKey, setOpenKey] = useState(null)
 
-  const topicMeta =
-    items.length > 0 && faq.topicMeta ? t('faq.topicMeta', { count: items.length }) : null
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return items
+    return items.filter(
+      (item) =>
+        String(item.question || '')
+          .toLowerCase()
+          .includes(q) ||
+        String(item.answer || '')
+          .toLowerCase()
+          .includes(q),
+    )
+  }, [items, query])
 
   return (
     <main className="faq-page">
-      <header className="subpage-head section-wrap">
-        <nav className="subpage-head__crumb" aria-label="Breadcrumb">
-          <Link to="/">{t('shop.breadcrumbHome')}</Link>
-          <span className="subpage-head__crumb-sep" aria-hidden="true">
-            /
-          </span>
-          <span aria-current="page">{faq.title}</span>
-        </nav>
-        {faq.eyebrow ? <p className="subpage-head__eyebrow">{faq.eyebrow}</p> : null}
-        <h1 id="faq-page-title" className="subpage-head__title">
-          {faq.title}
-        </h1>
-        {faq.description ? <p className="subpage-head__lead">{faq.description}</p> : null}
-        {topicMeta ? <p className="subpage-head__meta">{topicMeta}</p> : null}
-      </header>
+      <div className="faq-shell section-wrap">
+        <header className="faq-hero">
+          <nav className="faq-crumb" aria-label="Breadcrumb">
+            <Link to="/">{t('shop.breadcrumbHome')}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">FAQ</span>
+          </nav>
+          <h1 id="faq-page-title">FAQ</h1>
+          <p>Quick answers about shipping, testing, certificates, and orders.</p>
+        </header>
 
-      <section className="subpage-body faq-register section-wrap" aria-labelledby="faq-page-title">
-        {items.length === 0 ? (
-          <p className="faq-page-empty">{faq.empty}</p>
-        ) : (
-          <ul className="faq-list faq-list--register">
-            {items.map((item) => (
-              <li key={item.question}>
-                <details className="faq-register-card">
-                  <summary className="faq-register-card__question">{item.question}</summary>
-                  <p className="faq-register-card__answer">{item.answer}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-        )}
+        <label className="faq-search">
+          <HiOutlineSearch size={18} aria-hidden className="faq-search__icon" />
+          <span className="visually-hidden">{faq.searchPlaceholder}</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setOpenKey(null)
+            }}
+            placeholder={faq.searchPlaceholder || 'Search questions'}
+            autoComplete="off"
+          />
+        </label>
 
-        <aside className="faq-page-footer">
-          <h2 className="faq-page-footer__title">{t('footer.disclaimer')}</h2>
-          <p className="faq-page-footer__text">{t('footer.blurb')}</p>
-          <p className="faq-page-footer__actions">
-            <a className="whatsapp-cta" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={18} /> WhatsApp
-            </a>
-            <Link className="button" to="/contact">
-              {t('contact.title')}
-            </Link>
-          </p>
-        </aside>
-      </section>
+        <section className="faq-panel" aria-labelledby="faq-page-title">
+          {filtered.length === 0 ? (
+            <div className="faq-empty" role="status">
+              <p>{faq.empty}</p>
+              <button type="button" onClick={() => setQuery('')}>
+                Clear search
+              </button>
+            </div>
+          ) : (
+            <ul className="faq-list">
+              {filtered.map((item, index) => {
+                const key = item.question
+                const isOpen = openKey === key
+                const panelId = `faq-a-${index}`
+                return (
+                  <li key={key} className={isOpen ? 'is-open' : undefined}>
+                    <button
+                      type="button"
+                      className="faq-q"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenKey((prev) => (prev === key ? null : key))}
+                    >
+                      <span>{item.question}</span>
+                      <HiOutlineChevronDown size={18} aria-hidden className="faq-q__icon" />
+                    </button>
+                    <div id={panelId} className="faq-a" hidden={!isOpen}>
+                      <p>{item.answer}</p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+
+        <p className="faq-foot">
+          Need more help? <Link to="/contact">Contact us</Link>
+        </p>
+      </div>
     </main>
   )
 }

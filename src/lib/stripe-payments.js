@@ -1,0 +1,72 @@
+/**
+ * Pepnova-compatible Stripe PaymentIntent client.
+ * Calls POST /api/payments/stripe/payment-intent on the Node backend.
+ */
+
+export async function createStripePaymentIntent(payload) {
+  const res = await fetch('/api/payments/stripe/payment-intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(data.error || data.message || 'Could not start Stripe payment.')
+  }
+  if (!data.client_secret) {
+    throw new Error('Stripe did not return a client secret.')
+  }
+  return data
+}
+
+/** Map this storefront's cart + checkout form into the Pepnova payload shape. */
+export function buildStripePaymentIntentPayload({
+  form,
+  items,
+  totals,
+  userId = null,
+  affiliateCode = null,
+  currency = 'eur',
+}) {
+  const nameParts = String(form.name || '')
+    .trim()
+    .split(/\s+/)
+  const first = nameParts[0] || 'Customer'
+  const last = nameParts.slice(1).join(' ') || first
+
+  const line1 = String(form.line1 || form.address || '').trim()
+  const line2 = String(form.line2 || '').trim()
+  const shippingAddress = [line1, line2].filter(Boolean).join(', ')
+
+  return {
+    customer_email: String(form.email || '').trim().toLowerCase(),
+    customer_first_name: first,
+    customer_last_name: last,
+    customer_phone: String(form.phone || '').trim(),
+    shipping_address: shippingAddress,
+    shipping_suburb: String(form.suburb || form.city || '').trim() || '—',
+    shipping_state: String(form.country || form.state || '').trim() || '—',
+    shipping_postcode: String(form.postcode || '').trim(),
+    shipping_method: totals.shipMethod?.id || totals.shipMethod?.name || 'standard',
+    shipping_cost: Number(totals.shippingFee || 0),
+    subtotal: Number(totals.subtotal || 0),
+    discount_amount: Number(totals.discount || 0),
+    points_redeemed: 0,
+    total: Number(totals.total || 0),
+    currency,
+    age_verified: true,
+    customer_notes: String(form.notes || '').trim(),
+    affiliate_code: affiliateCode,
+    user_id: userId,
+    items: items.map((item) => ({
+      product_id: String(item.dbId || item.id || ''),
+      name: item.compound || item.name,
+      dosage: item.size || '',
+      price: Number(item.price || 0),
+      quantity: Number(item.qty || item.quantity || 1),
+      is_free: false,
+      is_preorder: false,
+    })),
+    is_preorder: false,
+  }
+}

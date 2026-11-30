@@ -1,0 +1,602 @@
+/* Account — tabbed, light, easy to scan */
+body.page-account {
+  background: #ffffff !important;
+}
+
+body.page-account .site {
+  background:
+    radial-gradient(ellipse 70% 40% at 80% 0%, rgba(43, 47, 217, 0.06), transparent 50%),
+    #ffffff !important;
+}
+
+body.page-account .account-page {
+  max-width: 920px;
+  padding-block: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 28px)
+    clamp(48px, 7vw, 80px);
+}
+
+/* Identity header */
+body.page-account .account-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: 20px;
+}
+
+body.page-account .account-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+body.page-account .account-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #2b2fd9, #5256ff);
+  color: #fff;
+  font: 700 1.05rem/1 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+body.page-account .account-kicker {
+  margin: 0 0 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2326c0;
+}
+
+body.page-account .account-name {
+  margin: 0 0 4px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.65rem, 3.5vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #0d0f15;
+}
+
+body.page-account .account-email {
+  margin: 0;
+  color: #565b67;
+  font: 400 14px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  word-break: break-all;
+}
+
+body.page-account .account-top__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+body.page-account .account-stat {
+  min-width: 76px;
+  padding: 10px 12px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 12px;
+  background: #f8f9fc;
+  display: grid;
+  gap: 2px;
+}
+
+body.page-account .account-stat span {
+  font: 600 10px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+body.page-account .account-stat strong {
+  font: 700 1.15rem/1.1 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+/* Tabs */
+body.page-account .account-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 4px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #f0f2f7;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.page-account .account-tabs button {
+  flex: 1 1 0;
+  min-width: max-content;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: transparent;
+  color: #565b67;
+  font: 600 14px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+body.page-account .account-tabs button em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(13, 15, 21, 0.08);
+  color: #0d0f15;
+}
+
+body.page-account .account-tabs button em.is-on {
+  background: rgba(6, 118, 71, 0.12);
+  color: #067647;
+}
+
+body.page-account .account-tabs button.is-active {
+  background: #ffffff;
+  color: #0d0f15;
+  box-shadow: 0 1px 3px rgba(13, 15, 21, 0.08);
+}
+
+body.page-account .account-tabs button:hover:not(.is-active) {
+  color: #0d0f15;
+}
+
+/* Panels */
+body.page-account .account-panel {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 32px rgba(13, 15, 21, 0.04);
+  animation: account-panel-in 0.35s ease both;
+}
+
+@keyframes account-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body.page-account .account-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+body.page-account .account-panel h2 {
+  margin: 0 0 4px;
+  font: 600 1.15rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+body.page-account .account-panel__lede {
+  margin: 0;
+  color: #878d9a;
+  font: 400 13.5px/1.45 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+/* Buttons */
+body.page-account .account-btn-primary,
+body.page-account .account-panel .checkout-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #2b2fd9 0%, #5256ff 100%);
+  color: #fff;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(43, 47, 217, 0.16);
+}
+
+body.page-account .account-btn-primary:disabled,
+body.page-account .account-panel .checkout-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+body.page-account .account-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #0d0f15;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.page-account .account-btn-secondary:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+  color: #2b2fd9;
+}
+
+body.page-account .account-signout {
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  color: #565b67;
+  padding: 10px 14px;
+  font: 600 12px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body.page-account .account-signout:hover {
+  border-color: #f87171;
+  color: #b42318;
+  background: #fef3f2;
+}
+
+body.page-account .account-link {
+  color: #2b2fd9;
+  font: 600 13.5px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+body.page-account .account-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Form */
+body.page-account .account-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+body.page-account .account-form__full {
+  grid-column: 1 / -1;
+}
+
+body.page-account .account-panel .field {
+  margin: 0;
+}
+
+body.page-account .account-panel .field > span {
+  color: #565b67;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+body.page-account .account-panel .field input,
+body.page-account .account-panel .field select {
+  background: #f8f9fc;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  color: #0d0f15;
+  border-radius: 12px;
+}
+
+body.page-account .account-panel .field input:focus,
+body.page-account .account-panel .field select:focus {
+  outline: none;
+  background: #fff;
+  border-color: #2b2fd9;
+  box-shadow: 0 0 0 3px rgba(43, 47, 217, 0.12);
+}
+
+body.page-account .account-form__footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Empty / orders */
+body.page-account .account-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 28px 20px;
+  border: 1px dashed rgba(13, 15, 21, 0.14);
+  border-radius: 14px;
+  background: #f8f9fc;
+  text-align: left;
+}
+
+body.page-account .account-empty strong {
+  font: 600 1rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+body.page-account .account-empty p {
+  margin: 0 0 8px;
+  color: #878d9a;
+  font: 400 14px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  max-width: 36ch;
+}
+
+body.page-account .account-muted {
+  margin: 0;
+  color: #878d9a;
+  font: 400 14px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-account .account-muted a {
+  color: #2b2fd9;
+  font-weight: 600;
+}
+
+body.page-account .account-orders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+body.page-account .account-order {
+  padding: 16px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #f8f9fc;
+}
+
+body.page-account .account-order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+body.page-account .account-order-head strong {
+  display: block;
+  color: #0d0f15;
+  font: 600 14px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+body.page-account .account-order-head span {
+  display: block;
+  margin-top: 4px;
+  color: #878d9a;
+  font-size: 12px;
+}
+
+body.page-account .account-order-meta {
+  text-align: right;
+}
+
+body.page-account .account-order-meta em {
+  display: block;
+  font-style: normal;
+  color: #2b2fd9;
+  font: 600 11px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+body.page-account .account-order-meta strong {
+  color: #0d0f15;
+}
+
+body.page-account .account-order-items {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+body.page-account .account-order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #565b67;
+  font: 400 13px/1.35 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+/* Security cards */
+body.page-account .account-security-list {
+  display: grid;
+  gap: 12px;
+}
+
+body.page-account .account-security-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 14px;
+  background: #f8f9fc;
+}
+
+@media (min-width: 720px) {
+  body.page-account .account-security-card {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  body.page-account .account-security-card__body {
+    grid-column: 1 / -1;
+  }
+}
+
+body.page-account .account-security-card h3 {
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.95rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+body.page-account .account-security-card p {
+  margin: 0;
+  color: #878d9a;
+  font: 400 13.5px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  max-width: 48ch;
+}
+
+body.page-account .account-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(13, 15, 21, 0.08);
+  color: #565b67;
+  font: 700 10px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.page-account .account-pill.is-on {
+  background: rgba(6, 118, 71, 0.12);
+  color: #067647;
+}
+
+body.page-account .account-security-card__body {
+  display: grid;
+  gap: 12px;
+}
+
+body.page-account .account-mfa-enroll {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+body.page-account .account-mfa-enroll img {
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+body.page-account .account-mfa-form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 280px);
+}
+
+/* Tip */
+body.page-account .account-mfa-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(43, 47, 217, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff2ff 0%, #f8f9fc 100%);
+}
+
+body.page-account .account-mfa-tip__copy {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+body.page-account .account-mfa-tip__copy strong {
+  display: block;
+  margin: 0 0 4px;
+  font: 600 15px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+body.page-account .account-mfa-tip__copy p {
+  margin: 0;
+  font: 400 13.5px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #565b67;
+  max-width: 52ch;
+}
+
+body.page-account .account-mfa-tip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.page-account .account-mfa-tip__primary {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #2b2fd9;
+  color: #fff;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body.page-account .account-mfa-tip__ghost {
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #565b67;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body.page-account .auth-error {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+body.page-account .auth-success-msg,
+body.page-account .auth-banner {
+  color: #067647;
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 0;
+  font: 500 13.5px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+@media (max-width: 640px) {
+  body.page-account .account-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.page-account .account-top__aside {
+    width: 100%;
+  }
+
+  body.page-account .account-stat {
+    flex: 1;
+  }
+
+  body.page-account .account-signout {
+    margin-left: auto;
+  }
+
+  body.page-account .account-tabs button {
+    flex: 0 0 auto;
+  }
+}

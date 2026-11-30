@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { HiOutlineChevronDown } from 'react-icons/hi'
 import { useT } from '../i18n/LocaleContext'
 
 export default function HomeFaqSection() {
@@ -6,39 +8,66 @@ export default function HomeFaqSection() {
   const faq = t('faq')
   const home = t('home')
   const items = Array.isArray(faq.items) ? faq.items : []
-
-  const topicMeta =
-    items.length > 0 && faq.topicMeta ? t('faq.topicMeta', { count: items.length }) : null
+  const preview = items.slice(0, 5)
+  const [openKey, setOpenKey] = useState(null)
 
   return (
     <section className="home-faq-band" id="faq" aria-labelledby="home-faq-title" data-testid="home-faq">
       <header className="subpage-head subpage-head--section section-wrap">
         <p className="subpage-head__eyebrow">{faq.eyebrow}</p>
         <h2 id="home-faq-title" className="subpage-head__title">
-          {faq.title}
+          FAQ
         </h2>
-        {faq.description ? <p className="subpage-head__lead">{faq.description}</p> : null}
-        {topicMeta ? <p className="subpage-head__meta">{topicMeta}</p> : null}
+        <p className="subpage-head__lead">
+          Shipping, testing, certificates, and orders — answered in plain language.
+        </p>
         <p className="home-band__actions">
           <Link className="button" to="/faq">
-            {home.faqViewAll || faq.title}
+            {home.faqViewAll || 'View all questions'}
           </Link>
         </p>
       </header>
 
       <section className="subpage-body faq-register section-wrap" aria-labelledby="home-faq-title">
-        {items.length === 0 ? (
+        {preview.length === 0 ? (
           <p className="faq-page-empty">{faq.empty}</p>
         ) : (
           <ul className="faq-list faq-list--register">
-            {items.map((item) => (
-              <li key={item.question}>
-                <details className="faq-register-card">
-                  <summary className="faq-register-card__question">{item.question}</summary>
-                  <p className="faq-register-card__answer">{item.answer}</p>
-                </details>
-              </li>
-            ))}
+            {preview.map((item, index) => {
+              const key = item.question
+              const isOpen = openKey === key
+              const panelId = `home-faq-answer-${index}`
+              return (
+                <li key={key}>
+                  <div className={`faq-register-card${isOpen ? ' is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-register-card__question"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenKey((prev) => (prev === key ? null : key))}
+                    >
+                      <span className="faq-register-card__text">{item.question}</span>
+                      <span className="faq-register-card__toggle" aria-hidden="true">
+                        <HiOutlineChevronDown
+                          size={18}
+                          className={`faq-register-card__chevron${isOpen ? ' is-open' : ''}`}
+                        />
+                      </span>
+                    </button>
+                    <div
+                      id={panelId}
+                      className={`faq-register-card__panel${isOpen ? ' is-open' : ''}`}
+                      role="region"
+                    >
+                      <div className="faq-register-card__panel-inner">
+                        <p className="faq-register-card__answer">{item.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         )}
       </section>

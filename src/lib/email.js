@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabase'
+import { BUSINESS_EMAIL } from './brand'
 import { fetchPaymentDetails } from './orders'
 import { money } from './pricing'
 
@@ -106,6 +107,92 @@ function formatShipAddress(shipping) {
     shipping.country || 'Australia',
   ].filter(Boolean)
   return lines.join('\n')
+}
+
+/**
+ * Contact form → support inbox + confirmation autoreply to the customer.
+ */
+export async function sendContactMessage({ name, email, message }) {
+  const safeName = String(name || '').trim()
+  const safeEmail = String(email || '').trim().toLowerCase()
+  const safeMessage = String(message || '').trim()
+
+  if (!safeName || !safeEmail || !safeMessage) {
+    return { ok: false, error: 'Name, email, and message are required.' }
+  }
+
+  const staffSubject = `Contact form — ${safeName}`
+  const staffBodyHtml = `
+    <p style="margin:0 0 16px;font-size:15px;color:${PAPER};line-height:1.55;">
+      New message from the storefront contact form.
+    </p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 18px;">
+      ${detailRow('Name', safeName)}
+      ${detailRow('Email', safeEmail)}
+    </table>
+    <p style="margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};font-weight:700;">Message</p>
+    <p style="margin:0;font-size:14px;color:${PAPER};line-height:1.6;white-space:pre-wrap;">${escapeHtml(safeMessage)}</p>
+    <p style="margin:20px 0 0;font-size:12px;color:${MUTED};">Reply directly to ${escapeHtml(safeEmail)}.</p>
+  `
+
+  const staffHtml = wrapEmail({
+    preheader: `Contact from ${safeName}`,
+    headline: 'Contact form',
+    bodyHtml: staffBodyHtml,
+  })
+
+  const staffResult = await sendEmail({
+    to: BUSINESS_EMAIL,
+    subject: staffSubject,
+    html: staffHtml,
+    text: [`Contact form from ${safeName} <${safeEmail}>`, '', safeMessage].join('\n'),
+  })
+
+  if (!staffResult.success) {
+    return { ok: false, error: staffResult.error, id: staffResult.id }
+  }
+
+  const first = safeName.split(/\s+/)[0] || 'there'
+  const autoBodyHtml = `
+    <p style="margin:0 0 16px;font-size:15px;color:${PAPER};line-height:1.55;text-align:center;">
+      Hi ${escapeHtml(first)}, we received your message and will get back to you shortly.
+    </p>
+    <p style="margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};font-weight:700;text-align:center;">Your message</p>
+    <p style="margin:0 0 20px;font-size:14px;color:${PAPER};line-height:1.6;white-space:pre-wrap;text-align:center;">${escapeHtml(safeMessage)}</p>
+    <p style="margin:0;font-size:13px;color:${MUTED};line-height:1.55;text-align:center;">
+      Need something faster? Email <a href="mailto:${escapeHtml(BUSINESS_EMAIL)}" style="color:${ACCENT};text-decoration:none;">${escapeHtml(BUSINESS_EMAIL)}</a>
+      or reply to this confirmation.
+    </p>
+  `
+
+  const autoHtml = wrapEmail({
+    preheader: 'We received your message — Nexum Labs',
+    headline: 'Message received',
+    bodyHtml: autoBodyHtml,
+  })
+
+  const autoResult = await sendEmail({
+    to: safeEmail,
+    subject: 'We received your message — Nexum Labs',
+    html: autoHtml,
+    text: [
+      `Hi ${first},`,
+      '',
+      'We received your message and will get back to you shortly.',
+      '',
+      'Your message:',
+      safeMessage,
+      '',
+      `Contact: ${BUSINESS_EMAIL}`,
+    ].join('\n'),
+  })
+
+  return {
+    ok: true,
+    id: staffResult.id,
+    confirmationSent: Boolean(autoResult.success),
+    confirmationError: autoResult.success ? undefined : autoResult.error,
+  }
 }
 
 /**

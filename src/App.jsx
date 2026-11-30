@@ -23,11 +23,14 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import ForgotPassword from './pages/ForgotPassword'
 import UpdatePassword from './pages/UpdatePassword'
+import AuthCallback from './pages/AuthCallback'
 import Account from './pages/Account'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { CatalogueProvider } from './context/CatalogueContext'
+import { FeedbackProvider } from './context/FeedbackContext'
 import { LocaleProvider } from './i18n/LocaleContext'
+import FeedbackUI from './components/FeedbackUI'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -51,41 +54,46 @@ export default function App() {
   return (
     <BrowserRouter>
       <LocaleProvider>
-        <CatalogueProvider>
-          <AuthProvider>
-            <CartProvider>
-              <ScrollManager />
-              <Routes>
-              <Route element={<Layout />}>
-                <Route index element={<Home />} />
-                <Route path="landing" element={<Landing />} />
-                <Route path="shop" element={<Shop />} />
-                <Route path="products/:slug" element={<ProductDetail />} />
-                <Route path="checkout" element={<Checkout />} />
-                <Route path="order/:orderId" element={<OrderConfirmation />} />
-                <Route path="login" element={<Login />} />
-                <Route path="signup" element={<Signup />} />
-                <Route path="forgot-password" element={<ForgotPassword />} />
-                <Route path="update-password" element={<UpdatePassword />} />
-                <Route path="account" element={<Account />} />
-                <Route path="about" element={<About />} />
-                <Route path="lab-standards" element={<LabStandards />} />
-                <Route path="coa" element={<CoaLibrary />} />
-                <Route path="coa-library" element={<CoaLibrary />} />
-                <Route path="faq" element={<Faq />} />
-                <Route path="shipping" element={<Shipping />} />
-                <Route path="contact" element={<Contact />} />
-                <Route path="blog" element={<Blog />} />
-                <Route path="bundles" element={<Bundles />} />
-                <Route path="build-a-stack" element={<BuildAStack />} />
-                <Route path="privacy" element={<Privacy />} />
-                <Route path="terms" element={<Terms />} />
-                <Route path="returns" element={<Returns />} />
-              </Route>
-              </Routes>
-            </CartProvider>
-          </AuthProvider>
-        </CatalogueProvider>
+        <FeedbackProvider>
+          <CatalogueProvider>
+            <AuthProvider>
+              <CartProvider>
+                <ScrollManager />
+                <FeedbackUI />
+                <Routes>
+                <Route element={<Layout />}>
+                  <Route index element={<Home />} />
+                  <Route path="landing" element={<Landing />} />
+                  <Route path="shop" element={<Shop />} />
+                  <Route path="products/:slug" element={<ProductDetail />} />
+                  <Route path="checkout" element={<Checkout />} />
+                  <Route path="order/:orderId" element={<OrderConfirmation />} />
+                  <Route path="login" element={<Login />} />
+                  <Route path="signup" element={<Signup />} />
+                  <Route path="forgot-password" element={<ForgotPassword />} />
+                  <Route path="update-password" element={<UpdatePassword />} />
+                  <Route path="auth/callback" element={<AuthCallback />} />
+                  <Route path="verify-email" element={<AuthCallback />} />
+                  <Route path="account" element={<Account />} />
+                  <Route path="about" element={<About />} />
+                  <Route path="lab-standards" element={<LabStandards />} />
+                  <Route path="coa" element={<CoaLibrary />} />
+                  <Route path="coa-library" element={<CoaLibrary />} />
+                  <Route path="faq" element={<Faq />} />
+                  <Route path="shipping" element={<Shipping />} />
+                  <Route path="contact" element={<Contact />} />
+                  <Route path="blog" element={<Blog />} />
+                  <Route path="bundles" element={<Bundles />} />
+                  <Route path="build-a-stack" element={<BuildAStack />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="terms" element={<Terms />} />
+                  <Route path="returns" element={<Returns />} />
+                </Route>
+                </Routes>
+              </CartProvider>
+            </AuthProvider>
+          </CatalogueProvider>
+        </FeedbackProvider>
       </LocaleProvider>
     </BrowserRouter>
   )

@@ -5,8 +5,10 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useCatalogue } from '../context/CatalogueContext'
 import { calculateTotals, money, SHIP_METHODS, unitPriceWithVolume } from '../lib/pricing'
-import { placeOrder } from '../lib/orders'
-import { startStripeCheckout, stripeLineItems } from '../lib/stripe-checkout'
+import { buildStripePaymentIntentPayload, createStripePaymentIntent } from '../lib/stripe-payments'
+import { formatServicePointLocality, formatServicePointStreet } from '../lib/shipping'
+import StripeElementsPay, { isStripeElementsConfigured } from '../components/StripeElementsPay'
+import ServicePointPicker from '../components/ServicePointPicker'
 import { EU_COUNTRIES } from '../lib/eu-countries'
 import { useT } from '../i18n/LocaleContext'
 
@@ -147,15 +149,36 @@ export default function Checkout() {
   const [prefilled, setPrefilled] = useState(false)
   const [codeInput, setCodeInput] = useState('')
   const [codeError, setCodeError] = useState('')
+  const [clientSecret, setClientSecret] = useState('')
+  const [pendingOrderId, setPendingOrderId] = useState('')
+  const [servicePoint, setServicePoint] = useState(null)
 
   const totals = useMemo(
     () => calculateTotals(items, promoCode, shipMethodId),
     [items, promoCode, shipMethodId],
   )
 
+  // Drop the chosen point when method or destination changes (same as nexumlabs).
   useEffect(() => {
-    if (items.length === 0 && !submitted) navigate('/', { replace: true })
-  }, [items.length, submitted, navigate])
+    setServicePoint(null)
+  }, [shipMethodId, form.country, form.postcode, form.suburb])
+
+  const stripeLabels = useMemo(
+    () => ({
+      cardDetails: flow.cardDetails || 'Card details',
+      payNow: flow.payNow || 'Pay {amount}',
+      processing: flow.processingPayment || flow.submitting || 'Processing…',
+      cardError: flow.cardError || 'Check your card details and try again.',
+      paymentFailed: flow.paymentFailed || flow.orderFailed || 'Payment failed.',
+      secureNote: flow.elementsNote || flow.stripeNote,
+      publishableMissing: flow.stripeMissing || 'Card payment is not set up yet.',
+    }),
+    [flow],
+  )
+
+  useEffect(() => {
+    if (items.length === 0 && !submitted && !clientSecret) navigate('/', { replace: true })
+  }, [items.length, submitted, clientSecret, navigate])
 
   useEffect(() => {
     if (!user || !profile || prefilled) return
@@ -209,6 +232,7 @@ export default function Checkout() {
 
   const onSubmit = async (event) => {
     event.preventDefault()
+    if (clientSecret || busy) return
     setSubmitError('')
     const found = validate(form, validation)
     setErrors(found)
@@ -221,8 +245,30 @@ export default function Checkout() {
       return
     }
 
+    if (!servicePoint?.id) {
+      setSubmitError(
+        formCopy.errors?.servicePointRequired ||
+          formCopy.servicePoint?.submitHint ||
+          'Choose a pickup point to continue.',
+      )
+      return
+    }
+
+    if (!isStripeElementsConfigured()) {
+      setSubmitError(flow.stripeMissing || 'Card payment is not set up yet.')
+      return
+    }
+
     setBusy(true)
     try {
+      const pointAddress = [
+        formatServicePointStreet(servicePoint),
+        formatServicePointLocality(servicePoint),
+        servicePoint.countryCode,
+      ]
+        .filter(Boolean)
+        .join(', ')
+
       const shipping = {
         line1: form.line1.trim(),
         line2: form.line2.trim(),
@@ -232,28 +278,37 @@ export default function Checkout() {
         country: form.country,
         method: totals.shipMethod.id,
         methodLabel: totals.shipMethod.name,
+        servicePointId: servicePoint.id,
+        servicePointName: servicePoint.name,
+        servicePointAddress: pointAddress,
       }
 
-      const orderId = await placeOrder({
-        customer: {
-          name: form.name.trim(),
-          email: form.email.trim().toLowerCase(),
-          phone: form.phone.trim(),
-        },
-        shipping,
-        items,
-        totals,
-        notes: form.notes.trim(),
-        userId: user?.id || null,
-        paymentMethod: 'stripe',
-      })
+      const notesWithPoint = [
+        form.notes.trim(),
+        `Pickup: ${servicePoint.name}`,
+        pointAddress,
+        `SendCloud point #${servicePoint.id}`,
+      ]
+        .filter(Boolean)
+        .join(' · ')
 
-      const email = form.email.trim().toLowerCase()
+      // Pepnova flow: one API call creates pending order + PaymentIntent (total only to Stripe).
+      const intent = await createStripePaymentIntent(
+        buildStripePaymentIntentPayload({
+          form: { ...form, notes: notesWithPoint },
+          items,
+          totals,
+          userId: user?.id || null,
+          currency: 'eur',
+        }),
+      )
+
+      const orderId = intent.order_id || intent.order_number
       sessionStorage.setItem(
         'nexum.lastOrder',
         JSON.stringify({
           orderId,
-          email,
+          email: form.email.trim().toLowerCase(),
           name: form.name.trim(),
           shipping,
           items: items.map((i) => ({
@@ -265,32 +320,46 @@ export default function Checkout() {
           })),
           totals,
           paymentMethod: 'stripe',
+          paymentIntentId: intent.payment_intent_id,
         }),
       )
 
-      const url = await startStripeCheckout({
-        orderId,
-        email,
-        lines: stripeLineItems(items, totals),
-      })
-
-      sessionStorage.removeItem(FORM_KEY)
+      setPendingOrderId(orderId)
+      setClientSecret(intent.client_secret)
       setSubmitted(true)
-      clearCart()
-      window.location.assign(url)
     } catch (err) {
       setSubmitError(err.message || flow.orderFailed)
+    } finally {
       setBusy(false)
     }
   }
 
-  if (items.length === 0) return null
+  const onPaymentSuccess = async () => {
+    sessionStorage.removeItem(FORM_KEY)
+    clearCart()
+    navigate(`/order/${encodeURIComponent(pendingOrderId)}?paid=1`, { replace: true })
+  }
+
+  if (items.length === 0 && !clientSecret) return null
 
   return (
     <main id="content" className="content-page section-wrap checkout-page">
-      <p className="content-eyebrow">{flow.eyebrow}</p>
-      <h1 className="content-title">{flow.title}</h1>
-      <p className="checkout-lead">{flow.lead}</p>
+      <header className="checkout-hero">
+        <p className="content-eyebrow">{flow.eyebrow}</p>
+        <h1 className="content-title">{flow.title}</h1>
+        <p className="checkout-lead">{flow.lead}</p>
+        <ol className="checkout-steps" aria-label="Checkout progress">
+          <li className={clientSecret ? 'is-done' : 'is-current'}>
+            <span>1</span> Details
+          </li>
+          <li className={clientSecret ? 'is-current' : ''}>
+            <span>2</span> Payment
+          </li>
+          <li>
+            <span>3</span> Confirmed
+          </li>
+        </ol>
+      </header>
       {cancelled ? <p className="checkout-error">{flow.cancelled}</p> : null}
 
       <form className="checkout-layout" onSubmit={onSubmit}>
@@ -412,6 +481,15 @@ export default function Checkout() {
                 </label>
               ))}
             </div>
+
+            <ServicePointPicker
+              rateId={shipMethodId}
+              countryCode={form.country}
+              postalCode={form.postcode}
+              city={form.suburb}
+              selectedId={servicePoint?.id || null}
+              onSelect={setServicePoint}
+            />
           </section>
 
           <section className="checkout-block">
@@ -423,13 +501,33 @@ export default function Checkout() {
 
           {submitError ? <p className="checkout-error">{submitError}</p> : null}
 
-          <div className="checkout-actions">
-            <Link className="checkout-back" to="/">{flow.keepBrowsing}</Link>
-            <button className="checkout-submit" type="submit" disabled={busy || !legalAck}>
-              {busy ? flow.submitting : t('checkout.flow.placeOrder', { total: money(totals.total) })}
-            </button>
-          </div>
-          <p className="micro-note">{flow.stripeNote}</p>
+          {!clientSecret ? (
+            <>
+              <div className="checkout-actions">
+                <Link className="checkout-back" to="/">{flow.keepBrowsing}</Link>
+                <button className="checkout-submit" type="submit" disabled={busy || !legalAck}>
+                  {busy
+                    ? flow.preparingCard || flow.submitting
+                    : t('checkout.flow.continueToCard', { total: money(totals.total) })}
+                </button>
+              </div>
+              <p className="micro-note">{flow.elementsNote || flow.stripeNote}</p>
+            </>
+          ) : (
+            <section className="checkout-block checkout-stripe-block">
+              <h2>{flow.cardHeading}</h2>
+              <p className="checkout-hint">
+                {t('checkout.flow.orderReady', { orderId: pendingOrderId })}
+              </p>
+              <StripeElementsPay
+                clientSecret={clientSecret}
+                amount={totals.total}
+                returnUrl={`${window.location.origin}/order/${encodeURIComponent(pendingOrderId)}?paid=1`}
+                onSuccess={onPaymentSuccess}
+                labels={stripeLabels}
+              />
+            </section>
+          )}
         </div>
 
         <aside className="checkout-summary">

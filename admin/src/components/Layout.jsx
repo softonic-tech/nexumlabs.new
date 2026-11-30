@@ -111,9 +111,9 @@ export default function Layout() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-brand">
-          <img src="/logo.png" alt="" />
+          <img src="/logo.png" alt="Nexum Labs" />
           <div>
-            <strong>NEXUMLABS</strong>
+            <strong>Nexum Labs</strong>
             <span>Admin</span>
           </div>
         </div>
@@ -138,8 +138,8 @@ export default function Layout() {
       <div className="admin-content">
         <header className="admin-topbar">
           <div className="admin-brand compact">
-            <img src="/logo.png" alt="" />
-            <strong>Admin</strong>
+            <img src="/logo.png" alt="Nexum Labs" />
+            <strong>Nexum Labs</strong>
           </div>
           <button type="button" className="topbar-logout" onClick={logout}>
             Sign out

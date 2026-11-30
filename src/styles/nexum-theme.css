@@ -528,21 +528,248 @@ body.page-home .cap-icon {
   color: var(--gold) !important;
 }
 
-/* Cart + checkout */
+/* Cart + checkout — full light client theme (overrides dark-gold future.css) */
 .cart-drawer {
   background: #fff !important;
   color: var(--paper) !important;
   border-left: 1px solid var(--line) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
 }
 
-.cart-drawer .cart-eyebrow,
+.cart-head {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.cart-drawer .cart-eyebrow {
+  color: var(--accent-ink) !important;
+}
+
 .cart-drawer h2 {
   color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-drawer h2 span {
+  color: var(--muted) !important;
+}
+
+.cart-close {
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--paper) !important;
+}
+
+.cart-close:hover {
+  border-color: rgba(43, 47, 217, 0.35) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+}
+
+.cart-empty {
+  color: var(--muted) !important;
+}
+
+.cart-empty svg {
+  color: rgba(13, 15, 21, 0.22) !important;
+}
+
+.cart-secondary {
+  border: 1px solid var(--line) !important;
+  background: #fff !important;
+  color: var(--paper) !important;
+}
+
+.cart-secondary:hover {
+  border-color: rgba(43, 47, 217, 0.4) !important;
+  color: var(--accent-ink) !important;
+  background: var(--accent-soft) !important;
+}
+
+.cart-line {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.cart-line-media {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.cart-line-cat {
+  color: var(--muted) !important;
+}
+
+.cart-line-body strong {
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-line-size {
+  color: var(--muted) !important;
+}
+
+.cart-drawer .qty-stepper {
+  border: 1px solid var(--line) !important;
+  background: #fff !important;
+  border-radius: 999px !important;
+}
+
+.cart-drawer .qty-stepper button {
+  color: var(--paper) !important;
+}
+
+.cart-drawer .qty-stepper button:hover:not(:disabled) {
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+}
+
+.cart-drawer .qty-stepper span {
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-remove {
+  color: var(--muted) !important;
+}
+
+.cart-remove:hover {
+  color: #c23b3b !important;
+}
+
+.cart-line-price {
+  color: var(--accent-ink) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-upsell {
+  border: 1px dashed rgba(43, 47, 217, 0.28) !important;
+  background: var(--accent-soft) !important;
+}
+
+.cart-upsell p {
+  color: var(--muted) !important;
+}
+
+.cart-upsell button {
+  color: var(--accent-ink) !important;
+}
+
+.cart-upsell button:hover {
+  color: var(--gold) !important;
+}
+
+.cart-foot {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--paper) !important;
+}
+
+.cart-tier-hint,
+.cart-ship-hint {
+  color: var(--muted) !important;
+}
+
+.cart-tier-hint.is-active,
+.cart-ship-hint.is-active {
+  color: var(--accent-ink) !important;
+}
+
+.cart-tier-hint strong {
+  color: var(--paper) !important;
+}
+
+.cart-promo input {
+  border: 1px solid var(--line) !important;
+  background: #fff !important;
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-promo input::placeholder {
+  color: rgba(86, 91, 103, 0.72) !important;
+}
+
+.cart-promo input:focus {
+  border-color: rgba(43, 47, 217, 0.45) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+.cart-promo button {
+  border: 1px solid var(--line) !important;
+  background: #fff !important;
+  color: var(--paper) !important;
+}
+
+.cart-promo button:hover {
+  border-color: rgba(43, 47, 217, 0.4) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+}
+
+.cart-promo-applied {
+  border: 1px solid rgba(43, 47, 217, 0.22) !important;
+  background: var(--accent-soft) !important;
+  color: var(--paper) !important;
+}
+
+.cart-promo-applied strong {
+  color: var(--accent-ink) !important;
+}
+
+.cart-promo-applied button {
+  color: var(--muted) !important;
+}
+
+.cart-totals dt {
+  color: var(--muted) !important;
+}
+
+.cart-totals dd {
+  color: var(--paper) !important;
+}
+
+.cart-totals .is-discount dt,
+.cart-totals .is-discount dd {
+  color: #0f8a55 !important;
+}
+
+.cart-grand {
+  border-top: 1px solid var(--line) !important;
+}
+
+.cart-grand dt {
+  color: var(--paper) !important;
+}
+
+.cart-grand dd {
+  color: var(--accent-ink) !important;
 }
 
 .cart-checkout {
   background: var(--gold) !important;
   color: #fff !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+}
+
+.cart-checkout:hover {
+  background: var(--accent-bright) !important;
+  filter: none !important;
+}
+
+.cart-note {
+  color: var(--muted) !important;
+}
+
+.cart-toast {
+  border: 1px solid var(--line) !important;
+  background: #fff !important;
+  color: var(--paper) !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  box-shadow: 0 12px 36px rgba(13, 15, 21, 0.12) !important;
+}
+
+.cart-toast-mark {
+  background: linear-gradient(120deg, var(--accent-bright), var(--gold)) !important;
+  box-shadow: 0 0 10px rgba(43, 47, 217, 0.35) !important;
 }
 
 /* Footer — full-width black Nexum band */
@@ -683,6 +910,86 @@ body.page-home .footer-vx--nexum .footer-brand:hover .brand-emblem img {
   background: #fff !important;
   color: var(--paper) !important;
   border-left: 1px solid var(--line) !important;
+}
+
+.nav-drawer .drawer-close {
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--paper) !important;
+}
+
+.nav-drawer .drawer-close:hover {
+  border-color: rgba(43, 47, 217, 0.35) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink) !important;
+}
+
+.nav-drawer .drawer-brand .wordmark,
+.nav-drawer .drawer-brand .brand-labs {
+  color: var(--paper) !important;
+}
+
+.nav-drawer .drawer-brand .brand-tagline {
+  color: var(--muted) !important;
+}
+
+.nav-drawer .drawer-nav:not(.mobile-drawer-nav) a,
+.nav-drawer .drawer-nav:not(.mobile-drawer-nav) button {
+  border-bottom-color: var(--line) !important;
+  color: var(--paper) !important;
+}
+
+.nav-drawer .drawer-nav:not(.mobile-drawer-nav) a:hover {
+  color: var(--accent-ink) !important;
+}
+
+.nav-drawer .drawer-account {
+  border-color: var(--line) !important;
+  color: var(--paper) !important;
+}
+
+.nav-drawer .drawer-account:hover {
+  border-color: rgba(43, 47, 217, 0.4) !important;
+  color: var(--accent-ink) !important;
+  background: var(--accent-soft) !important;
+}
+
+.nav-drawer .drawer-cart {
+  background: var(--gold) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.cart-count {
+  background: var(--gold) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(43, 47, 217, 0.35) !important;
+}
+
+.floating-shop {
+  background: var(--gold) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 32px rgba(43, 47, 217, 0.28) !important;
+}
+
+.floating-shop:hover {
+  background: var(--accent-bright) !important;
+  filter: none !important;
+}
+
+.coa-badge {
+  background: var(--gold) !important;
+  color: #fff !important;
+}
+
+.stack-price,
+.summary-thumb i {
+  color: var(--accent-ink) !important;
+}
+
+.summary-thumb i {
+  background: var(--gold) !important;
+  color: #fff !important;
 }
 
 .vx-header--premium .header-lang-menu {

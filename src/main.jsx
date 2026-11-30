@@ -12,8 +12,12 @@ import './styles/certificate-guide.css'
 import './styles/subpage-layout.css'
 import './styles/faq-page.css'
 import './styles/contact-page.css'
+import './styles/auth-pages.css'
+import './styles/account-pages.css'
+import './styles/feedback.css'
 import './styles/checkout-page.css'
 import './styles/header-premium.css'
+import './styles/skeleton.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

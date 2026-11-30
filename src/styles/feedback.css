@@ -1,0 +1,171 @@
+.app-toast-stack {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1400;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.app-toast {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 14px 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(13, 15, 21, 0.14);
+  animation: app-toast-in 0.28s ease both;
+}
+
+.app-toast__dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #2b2fd9;
+}
+
+.app-toast--success .app-toast__dot {
+  background: #12b76a;
+}
+
+.app-toast--error .app-toast__dot {
+  background: #f04438;
+}
+
+.app-toast--warn .app-toast__dot {
+  background: #f79009;
+}
+
+.app-toast__copy {
+  min-width: 0;
+}
+
+.app-toast__copy strong {
+  display: block;
+  margin: 0 0 2px;
+  font: 600 14px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+.app-toast__copy p {
+  margin: 0;
+  font: 400 13px/1.45 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #565b67;
+}
+
+.app-toast__close {
+  border: 0;
+  background: transparent;
+  color: #878d9a;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.app-toast__close:hover {
+  color: #0d0f15;
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.app-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app-confirm__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(13, 15, 21, 0.45);
+  cursor: pointer;
+}
+
+.app-confirm__panel {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 22px 22px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  box-shadow: 0 24px 60px rgba(13, 15, 21, 0.22);
+  animation: app-toast-in 0.22s ease both;
+}
+
+.app-confirm__panel h2 {
+  margin: 0 0 8px;
+  font: 600 1.15rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #0d0f15;
+}
+
+.app-confirm__panel p {
+  margin: 0;
+  font: 400 14px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+  color: #565b67;
+}
+
+.app-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.app-confirm__cancel,
+.app-confirm__ok {
+  border-radius: 11px;
+  padding: 11px 16px;
+  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.app-confirm__cancel {
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  background: #fff;
+  color: #565b67;
+}
+
+.app-confirm__cancel:hover {
+  color: #0d0f15;
+  border-color: rgba(13, 15, 21, 0.22);
+}
+
+.app-confirm__ok {
+  border: 0;
+  background: linear-gradient(135deg, #2b2fd9, #5256ff);
+  color: #fff;
+}
+
+.app-confirm__ok.is-danger {
+  background: linear-gradient(135deg, #d92d20, #f04438);
+}
+
+@media (max-width: 520px) {
+  .app-toast-stack {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}

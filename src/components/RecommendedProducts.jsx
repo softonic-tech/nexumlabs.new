@@ -5,6 +5,8 @@ import { isSimpleProduct } from '../lib/catalogue-kinds'
 import { groupMinUnitPrice, pickRecommendedGroups } from '../lib/recommended-products'
 import { money } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
+import { Skeleton } from './Skeleton'
+import ProductImage from './ProductImage'
 
 export default function RecommendedProducts({ slug, category, compound }) {
   const t = useT()
@@ -16,7 +18,7 @@ export default function RecommendedProducts({ slug, category, compound }) {
     return pickRecommendedGroups(groups, { slug, category }, 4)
   }, [products, groupProducts, slug, category])
 
-  if (loading || recommended.length === 0) return null
+  if (!loading && recommended.length === 0) return null
 
   return (
     <section className="pdp-rec" aria-labelledby="pdp-rec-title">
@@ -35,31 +37,53 @@ export default function RecommendedProducts({ slug, category, compound }) {
       </div>
 
       <div className="pdp-rec__scroller section-wrap">
-        <ul className="pdp-rec__list" role="list">
-          {recommended.map((group) => {
-            const href = `/products/${group.slug || group.dbId}`
-            const imageSrc = group.image || group.variants[0]?.image || '/assets/hero-banner.jpg'
-            const fromPrice = groupMinUnitPrice(group)
-            const categoryLabel = group.categoryLabel || group.category || ''
-
-            return (
-              <li key={group.slug || group.dbId} className="pdp-rec__item">
-                <Link className="pdp-rec-card" to={href}>
-                  <div className="pdp-rec-card__media">
-                    <img src={imageSrc} alt="" width="320" height="400" loading="lazy" decoding="async" />
+        {loading ? (
+          <ul className="pdp-rec__list" role="list" aria-busy="true" aria-label={t('shop.loading')}>
+            {Array.from({ length: 4 }, (_, i) => (
+              <li key={i} className="pdp-rec__item">
+                <div className="pdp-rec-card" aria-hidden="true">
+                  <Skeleton className="pdp-rec-card__media" style={{ borderRadius: 12, minHeight: 180 }} />
+                  <div className="pdp-rec-card__body" style={{ display: 'grid', gap: 8 }}>
+                    <Skeleton width="40%" height="10px" />
+                    <Skeleton width="70%" height="14px" />
+                    <Skeleton width="35%" height="12px" />
                   </div>
-                  <div className="pdp-rec-card__body">
-                    {categoryLabel ? <span className="pdp-rec-card__cat">{categoryLabel}</span> : null}
-                    <span className="pdp-rec-card__name">{group.compound}</span>
-                    <span className="pdp-rec-card__price">
-                      {t('shop.recommendedFrom', { price: money(fromPrice) })}
-                    </span>
-                  </div>
-                </Link>
+                </div>
               </li>
-            )
-          })}
-        </ul>
+            ))}
+          </ul>
+        ) : (
+          <ul className="pdp-rec__list" role="list">
+            {recommended.map((group) => {
+              const href = `/products/${group.slug || group.dbId}`
+              const fromPrice = groupMinUnitPrice(group)
+              const categoryLabel = group.categoryLabel || group.category || ''
+
+              return (
+                <li key={group.slug || group.dbId} className="pdp-rec__item">
+                  <Link className="pdp-rec-card" to={href}>
+                    <div className="pdp-rec-card__media">
+                      <ProductImage
+                        src={group.image || group.variants[0]?.image}
+                        alt=""
+                        width="320"
+                        height="400"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="pdp-rec-card__body">
+                      {categoryLabel ? <span className="pdp-rec-card__cat">{categoryLabel}</span> : null}
+                      <span className="pdp-rec-card__name">{group.compound}</span>
+                      <span className="pdp-rec-card__price">
+                        {t('shop.recommendedFrom', { price: money(fromPrice) })}
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
       </div>
     </section>
   )
