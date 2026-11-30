@@ -1,17 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/shipping-service-points.js": {
+      "includeFiles": "backend/src/**",
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     {
       "source": "/api/nexum/:path*",
       "destination": "https://api.nexumlabs.eu/:path*"
     },
     {
-      "source": "/api/payments/:path*",
-      "destination": "https://YOUR-BACKEND.vercel.app/api/payments/:path*"
+      "source": "/api/shipping/service-points",
+      "destination": "/api/shipping-service-points"
     },
     {
-      "source": "/api/shipping/:path*",
-      "destination": "https://YOUR-BACKEND.vercel.app/api/shipping/:path*"
+      "source": "/api/payments/stripe/payment-intent",
+      "destination": "/api/stripe-payment-intent"
     },
     {
       "source": "/((?!api/).*)",
