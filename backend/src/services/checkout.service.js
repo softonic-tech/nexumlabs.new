@@ -40,14 +40,26 @@ export async function createPaymentIntentOrder(body) {
     .join(' ')
     .trim()
 
+  const line1 =
+    body.shipping_line1 ||
+    String(body.shipping_address || '')
+      .split(',')[0]
+      ?.trim() ||
+    body.shipping_address
+
   const shipping = {
+    line1,
+    line2: body.shipping_line2 || '',
     address: body.shipping_address,
     suburb: body.shipping_suburb,
     state: body.shipping_state,
     postcode: body.shipping_postcode,
-    country: body.shipping_state,
+    country: body.shipping_country || body.shipping_state,
     method: body.shipping_method,
-    methodLabel: body.shipping_method,
+    methodLabel: body.shipping_method_label || body.shipping_method,
+    servicePointId: body.service_point_id || null,
+    servicePointName: body.service_point_name || null,
+    servicePointAddress: body.service_point_address || null,
   }
 
   const orderRow = {

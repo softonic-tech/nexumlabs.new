@@ -300,6 +300,13 @@ export default function Checkout() {
           totals,
           userId: user?.id || null,
           currency: 'eur',
+          servicePoint: servicePoint
+            ? {
+                id: servicePoint.id,
+                name: servicePoint.name,
+                formattedAddress: pointAddress,
+              }
+            : null,
         }),
       )
 

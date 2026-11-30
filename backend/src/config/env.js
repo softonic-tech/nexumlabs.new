@@ -35,6 +35,15 @@ const envSchema = z.object({
   SENDCLOUD_TIMEOUT_MS: z.coerce.number().positive().default(10000),
   SENDCLOUD_CARRIER_PICKUP: z.string().optional().default('inpost_es,mondial_relay'),
   SENDCLOUD_CARRIER_UPS: z.string().optional().default('ups'),
+
+  // After Stripe marks a Vite order paid, mirror it into Nest `order` tables
+  NEST_ORDER_SYNC_ENABLED: z
+    .string()
+    .optional()
+    .default('true')
+    .transform((v) => !['0', 'false', 'no', 'off'].includes(String(v).toLowerCase())),
+  // Optional shared secret for POST /api/payments/nest-sync (backfill)
+  NEST_SYNC_SECRET: z.string().optional().default(''),
 })
 
 const parsed = envSchema.safeParse(process.env)

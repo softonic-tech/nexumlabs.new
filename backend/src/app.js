@@ -4,6 +4,7 @@ import { env } from './config/env.js'
 import { AppError } from './lib/errors.js'
 import { stripeEnabled } from './payments/stripe-service.js'
 import { stripeCheckoutRouter, stripeWebhookRouter } from './payments/routes.js'
+import { nestSyncRouter } from './services/nest-sync-routes.js'
 import { shippingRouter } from './shipping/routes.js'
 import { sendcloudEnabled } from './shipping/sendcloud-client.js'
 
@@ -34,6 +35,8 @@ export function createApp() {
 
   // Pepnova-compatible path: POST /api/payments/stripe/payment-intent
   app.use('/api/payments', stripeCheckoutRouter)
+  // Backfill: POST /api/payments/nest-sync { order_id }
+  app.use('/api/payments', nestSyncRouter)
 
   // Nexum Labs SendCloud pickup points: POST /api/shipping/service-points
   app.use('/api/shipping', shippingRouter)

@@ -5,6 +5,17 @@
       "source": "/api/nexum/:path*",
       "destination": "https://api.nexumlabs.eu/:path*"
     },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/payments/:path*",
+      "destination": "https://YOUR-BACKEND.vercel.app/api/payments/:path*"
+    },
+    {
+      "source": "/api/shipping/:path*",
+      "destination": "https://YOUR-BACKEND.vercel.app/api/shipping/:path*"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

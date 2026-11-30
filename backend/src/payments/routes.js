@@ -37,10 +37,17 @@ const createSessionSchema = z.object({
   customer_last_name: z.string().min(1),
   customer_phone: z.string().optional().default(''),
   shipping_address: z.string().min(1),
+  shipping_line1: z.string().optional(),
+  shipping_line2: z.string().optional().default(''),
   shipping_suburb: z.string().min(1),
   shipping_state: z.string().min(1),
+  shipping_country: z.string().optional(),
   shipping_postcode: z.string().min(1),
   shipping_method: z.string().min(1),
+  shipping_method_label: z.string().optional(),
+  service_point_id: z.string().optional().nullable(),
+  service_point_name: z.string().optional().nullable(),
+  service_point_address: z.string().optional().nullable(),
   shipping_cost: z.number().nonnegative(),
   subtotal: z.number().nonnegative(),
   discount_amount: z.number().nonnegative().optional().default(0),
@@ -76,6 +83,8 @@ export const stripeWebhookRouter = express.Router()
 
 stripeWebhookRouter.post(
   '/stripe/webhook',
+  // Prefer raw bytes for Stripe signatures. On Vercel the platform may already
+  // provide a Buffer/string; express.raw still helps for local Express.
   express.raw({ type: 'application/json', limit: '1mb' }),
   async (req, res) => {
     if (!stripeEnabled()) {
@@ -86,7 +95,9 @@ stripeWebhookRouter.post(
 
     let event
     try {
-      event = verifyWebhook(req.body, signature)
+      // Vercel sometimes exposes the unparsed body as rawBody
+      const payload = req.rawBody ?? req.body
+      event = verifyWebhook(payload, signature)
     } catch (err) {
       logger.warn({ err: err.message }, 'Stripe webhook signature verification failed')
       return res.status(400).send(`Webhook Error: ${err.message}`)
