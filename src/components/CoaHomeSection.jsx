@@ -4,6 +4,8 @@ import PageIntroHero from './PageIntroHero'
 import { CertificateListSkeleton } from './Skeleton'
 import { usePublishedCertificates } from '../hooks/usePublishedCertificates'
 import { useT } from '../i18n/LocaleContext'
+import Reveal from './motion/Reveal'
+import { Stagger, StaggerItem } from './motion/Stagger'
 
 const HOME_LIMIT = 6
 
@@ -19,6 +21,7 @@ export default function CoaHomeSection() {
 
   return (
     <section className="home-coa-band" aria-labelledby="home-coa-title" data-testid="home-coa">
+      <Reveal as="div" className="home-coa-band__intro">
       <PageIntroHero
         className="home-coa-intro"
         variant="coa"
@@ -37,6 +40,7 @@ export default function CoaHomeSection() {
           </p>
         }
       />
+      </Reveal>
 
       <section
         className="subpage-body coa-register section-wrap"
@@ -53,13 +57,13 @@ export default function CoaHomeSection() {
         )}
         {!loading && teaser.length > 0 && (
           <>
-            <ul className="coa-list coa-list--register">
+            <Stagger as="ul" className="coa-list coa-list--register">
               {teaser.map((certificate) => (
-                <li key={certificate.id}>
+                <StaggerItem as="li" key={certificate.id}>
                   <CertificateCard certificate={certificate} variant="register" />
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
             {items.length > teaser.length ? (
               <p className="home-band__more">
                 <Link to="/coa">{home.ctaCertificates || coa.viewAll}</Link>

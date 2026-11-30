@@ -388,6 +388,117 @@ body.page-shop .compliance-points em {
   color: rgba(255, 255, 255, 0.58) !important;
 }
 
+@media (max-width: 640px) {
+  body.page-shop .compliance.section-wrap {
+    padding-inline: max(18px, 5vw) !important;
+    padding-block: 36px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.page-shop .compliance-panel {
+    gap: 22px;
+  }
+
+  body.page-shop .compliance-lead {
+    gap: 14px;
+  }
+
+  body.page-shop .compliance-eyebrow {
+    flex-wrap: wrap;
+    line-height: 1.45;
+    letter-spacing: 0.1em !important;
+  }
+
+  body.page-shop .compliance-lead h2 {
+    font-size: clamp(1.55rem, 6.8vw, 2rem) !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  body.page-shop .compliance-lead h2 em {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+    line-height: 1.12;
+  }
+
+  body.page-shop .compliance-lead > p {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+    color: rgba(255, 255, 255, 0.76) !important;
+    max-width: none !important;
+  }
+
+  body.page-shop .compliance-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  body.page-shop .compliance-link {
+    flex: none !important;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+    padding: 13px 16px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.07em !important;
+    line-height: 1.4 !important;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  body.page-shop .compliance-points {
+    gap: 8px;
+  }
+
+  body.page-shop .compliance-points li {
+    padding: 13px 14px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  body.page-shop .compliance-point-ico {
+    width: 32px;
+    height: 32px;
+    margin-top: 1px;
+  }
+
+  body.page-shop .compliance-points strong {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.page-shop .compliance-points em {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.68) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body.page-shop .storefront-trust-strip__grid {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+
+  body.page-shop .storefront-trust-strip__item {
+    padding: 12px 8px;
+    align-items: flex-start;
+  }
+
+  body.page-shop .storefront-trust-strip__text strong {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  body.page-shop .storefront-trust-strip__text em {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
 /* Content pages */
 body.page-content {
   background: var(--bg) !important;
@@ -966,15 +1077,35 @@ body.page-home .footer-vx--nexum .footer-brand:hover .brand-emblem img {
   box-shadow: 0 2px 8px rgba(43, 47, 217, 0.35) !important;
 }
 
-.floating-shop {
-  background: var(--gold) !important;
-  color: #fff !important;
-  box-shadow: 0 12px 32px rgba(43, 47, 217, 0.28) !important;
+/* Floating “Products” — hard-coded indigo (never legacy gold vars) */
+.site a.floating-shop--nexum,
+a.floating-shop.floating-shop--nexum {
+  background: #2b2fd9 !important;
+  background-image: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0) !important;
+  color: #ffffff !important;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 36px rgba(43, 47, 217, 0.38) !important;
+  filter: none !important;
 }
 
-.floating-shop:hover {
-  background: var(--accent-bright) !important;
+.site a.floating-shop--nexum:hover,
+.site a.floating-shop--nexum.is-visible:hover,
+a.floating-shop.floating-shop--nexum:hover,
+a.floating-shop.floating-shop--nexum.is-visible:hover {
+  background: #5256ff !important;
+  background-image: linear-gradient(120deg, #6366ff, #3b3fe0 50%, #2b2fd9) !important;
+  color: #ffffff !important;
   filter: none !important;
+  box-shadow: 0 14px 40px rgba(43, 47, 217, 0.45) !important;
+}
+
+.site a.floating-shop--nexum svg,
+a.floating-shop.floating-shop--nexum svg {
+  color: #ffffff !important;
+  stroke: currentColor;
 }
 
 .coa-badge {

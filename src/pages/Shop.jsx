@@ -16,6 +16,10 @@ import ProductImage from '../components/ProductImage'
 import { FREE_SHIPPING_THRESHOLD, money } from '../lib/pricing'
 import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
+import { motion, useReducedMotion } from 'framer-motion'
+import { EASE_SMOOTH, productCardDelay } from '../lib/motion-presets'
+import Reveal from '../components/motion/Reveal'
+import { Stagger, StaggerItem } from '../components/motion/Stagger'
 
 const FREE_BAC_THRESHOLD = 300
 
@@ -57,7 +61,19 @@ function VerifiedBadge({ label }) {
   )
 }
 
-function ProductCard({ group, t }) {
+function ProductCard({ group, t, animateIn = false, staggerIndex = 0 }) {
+  const reduceMotion = useReducedMotion()
+  const useMotion = animateIn && !reduceMotion
+  const Root = useMotion ? motion.article : 'article'
+  const motionProps = useMotion
+    ? {
+        initial: { opacity: 0, y: 22 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.15, margin: '-24px 0px -48px 0px' },
+        transition: { duration: 0.52, ease: EASE_SMOOTH, delay: productCardDelay(staggerIndex) },
+      }
+    : {}
+
   const { addItem, justAdded, openCart } = useCart()
   const { findProduct } = useCatalogue()
   const { hash } = useLocation()
@@ -85,7 +101,7 @@ function ProductCard({ group, t }) {
   const categoryLabel = product.categoryLabel || product.category || ''
 
   return (
-    <article className="product-card pcard" id={anchorId}>
+    <Root className="product-card pcard" id={anchorId} {...motionProps}>
       {variants.map((variant) =>
         variant.id !== anchorId ? (
           <span key={variant.id} id={variant.id} className="shop-anchor" />
@@ -175,7 +191,7 @@ function ProductCard({ group, t }) {
             </button>
         </div>
       </div>
-    </article>
+    </Root>
   )
 }
 
@@ -390,10 +406,14 @@ export function CataloguePage({
             <HomeHero />
             <section className="storefront-below" aria-label={t('home.trustLabel')}>
               {postHeroTrust.length > 0 && (
-                <div className="storefront-trust-strip section-wrap" aria-label={t('home.trustLabel')}>
-                  <ul className="storefront-trust-strip__grid">
+                <Reveal className="storefront-trust-strip section-wrap" aria-label={t('home.trustLabel')}>
+                  <Stagger
+                    as="ul"
+                    className="storefront-trust-strip__grid"
+                    viewport={{ once: true, amount: 0.25, margin: '-32px 0px' }}
+                  >
                     {postHeroTrust.map((item, index) => (
-                      <li key={item.title} className="storefront-trust-strip__item">
+                      <StaggerItem as="li" key={item.title} className="storefront-trust-strip__item">
                         <span className="storefront-trust-strip__icon">
                           {POST_HERO_TRUST_ICONS[index] ?? POST_HERO_TRUST_ICONS[0]}
                         </span>
@@ -401,10 +421,10 @@ export function CataloguePage({
                           <strong>{item.title}</strong>
                           <em>{item.body}</em>
                         </span>
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
-                </div>
+                  </Stagger>
+                </Reveal>
               )}
 
             </section>
@@ -461,9 +481,9 @@ export function CataloguePage({
           {!listingHero ? (
             <header className={`catalog-head${enhanced ? '' : ' catalog-head--tools-only'}`}>
               {enhanced ? (
-                <h2 id="all-products-title" className="catalog-head__title">
+                <Reveal as="h2" id="all-products-title" className="catalog-head__title" delay={0.05}>
                   {t('shop.researchCatalogue')}
-                </h2>
+                </Reveal>
               ) : null}
               <form
                 className="shop-toolbar shop-toolbar--unified catalog-head__toolbar"
@@ -503,8 +523,14 @@ export function CataloguePage({
             {loading && visible.length === 0 ? (
               <ProductGridSkeleton count={9} label={t('shop.loading')} />
             ) : (
-              visible.map((group) => (
-                <ProductCard key={group.dbId || group.compound} group={group} t={t} />
+              visible.map((group, index) => (
+                <ProductCard
+                  key={group.dbId || group.compound}
+                  group={group}
+                  t={t}
+                  animateIn={enhanced}
+                  staggerIndex={index}
+                />
               ))
             )}
           </div>
@@ -526,7 +552,7 @@ export function CataloguePage({
           </>
         )}
 
-        <section className="compliance section-wrap" id="research" aria-labelledby="research-title">
+        <Reveal as="section" className="compliance section-wrap" id="research" aria-labelledby="research-title">
           <div className="compliance-panel">
             <div className="compliance-panel-glow" aria-hidden="true" />
 
@@ -541,7 +567,7 @@ export function CataloguePage({
               <p>{t('shop.catalogueNote')}</p>
               <div className="compliance-links">
                 <Link className="compliance-link is-primary" to="/lab-standards">{t('common.nav.labStandards')}</Link>
-                <Link className="compliance-link" to="/coa">{t('coa.title')}</Link>
+                <Link className="compliance-link" to="/coa">{t('common.nav.coa')}</Link>
                 <Link className="compliance-link" to="/terms">{t('footer.terms')}</Link>
               </div>
             </div>
@@ -585,7 +611,7 @@ export function CataloguePage({
               </li>
             </ul>
           </div>
-        </section>
+        </Reveal>
       </main>
     </>
   )

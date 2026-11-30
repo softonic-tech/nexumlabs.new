@@ -199,7 +199,7 @@ html{scroll-padding-top:96px}
 .floating-shop{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:40;display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;background:linear-gradient(120deg,#5256ff,#2b2fd9 55%,#2326c0);color:#ffffff;font:700 12px/1 "DM Sans",Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 12px 40px #000a;opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s ease,filter .25s,opacity .3s ease,visibility .3s}
 .floating-shop.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .floating-shop svg{width:18px;height:18px}
-.floating-shop.is-visible:hover{filter:brightness(1.06);transform:translateX(-50%) translateY(-2px)}
+.floating-shop.is-visible:hover{filter:none;transform:translateX(-50%) translateY(-2px)}
 .floating-whatsapp{
   position:fixed;
   right:20px;
@@ -839,23 +839,20 @@ body.page-shop:has(.scroll-story--home){padding-top:0}
 .info-grid{grid-template-columns:1fr}
 }
 
-/* Gold / yellow CTAs: always black text */
+/* Legacy gold CTAs: dark text (Nexum floating-shop excluded — see nexum-theme.css) */
 .button,
 a.button,
 a.button:hover,
 .button:hover,
 .shop-pill,
 .shop-pill:hover,
-.floating-shop,
-.floating-shop:hover,
 .newsletter-form button,
 .drawer-cart{
   color:#100c07;
 }
 .button span,
 a.button span,
-.shop-pill span,
-.floating-shop svg{
+.shop-pill span{
   color:inherit;
 }
 .content-body a.whatsapp-cta,

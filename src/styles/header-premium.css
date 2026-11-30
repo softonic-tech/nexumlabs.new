@@ -813,3 +813,18 @@ html {
     transform: translateY(0);
   }
 }
+
+/* Floating products pill — wins over any legacy gold / brightness filters */
+a.floating-shop.floating-shop--nexum {
+  background-color: #2b2fd9 !important;
+  background-image: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0) !important;
+  color: #fff !important;
+}
+
+a.floating-shop.floating-shop--nexum:hover,
+a.floating-shop.floating-shop--nexum.is-visible:hover {
+  background-color: #5256ff !important;
+  background-image: linear-gradient(120deg, #6366ff, #3b3fe0 52%, #2b2fd9) !important;
+  color: #fff !important;
+  filter: none !important;
+}

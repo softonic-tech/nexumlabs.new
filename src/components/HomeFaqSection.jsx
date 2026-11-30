@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HiOutlineChevronDown } from 'react-icons/hi'
 import { useT } from '../i18n/LocaleContext'
+import Reveal from './motion/Reveal'
+import { Stagger, StaggerItem } from './motion/Stagger'
 
 export default function HomeFaqSection() {
   const t = useT()
@@ -13,7 +15,7 @@ export default function HomeFaqSection() {
 
   return (
     <section className="home-faq-band" id="faq" aria-labelledby="home-faq-title" data-testid="home-faq">
-      <header className="subpage-head subpage-head--section section-wrap">
+      <Reveal as="header" className="subpage-head subpage-head--section section-wrap">
         <p className="subpage-head__eyebrow">{faq.eyebrow}</p>
         <h2 id="home-faq-title" className="subpage-head__title">
           FAQ
@@ -26,19 +28,19 @@ export default function HomeFaqSection() {
             {home.faqViewAll || 'View all questions'}
           </Link>
         </p>
-      </header>
+      </Reveal>
 
       <section className="subpage-body faq-register section-wrap" aria-labelledby="home-faq-title">
         {preview.length === 0 ? (
           <p className="faq-page-empty">{faq.empty}</p>
         ) : (
-          <ul className="faq-list faq-list--register">
+          <Stagger as="ul" className="faq-list faq-list--register">
             {preview.map((item, index) => {
               const key = item.question
               const isOpen = openKey === key
               const panelId = `home-faq-answer-${index}`
               return (
-                <li key={key}>
+                <StaggerItem as="li" key={key}>
                   <div className={`faq-register-card${isOpen ? ' is-open' : ''}`}>
                     <button
                       type="button"
@@ -65,10 +67,10 @@ export default function HomeFaqSection() {
                       </div>
                     </div>
                   </div>
-                </li>
+                </StaggerItem>
               )
             })}
-          </ul>
+          </Stagger>
         )}
       </section>
     </section>

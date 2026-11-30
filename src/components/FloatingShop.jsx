@@ -15,7 +15,10 @@ export default function FloatingShop() {
   }, [location.pathname])
 
   return (
-    <Link className={`floating-shop${visible ? ' is-visible' : ''}`} to="/">
+    <Link
+      className={`floating-shop floating-shop--nexum${visible ? ' is-visible' : ''}`}
+      to="/#catalogue"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <path d="M6 7h15l-1.5 9H8L6 7Zm0 0L5 3H2" />
         <circle cx="9" cy="20" r="1" />

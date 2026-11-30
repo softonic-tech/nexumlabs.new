@@ -1,9 +1,29 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { EASE_SMOOTH } from '../lib/motion-presets'
 import { useT } from '../i18n/LocaleContext'
 
 const logo = '/assets/logo.png'
 
+const heroStagger = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.14 },
+  },
+}
+
+const heroLine = {
+  hidden: { opacity: 0, y: 32 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.72, ease: EASE_SMOOTH },
+  },
+}
+
 export default function HomeHero() {
   const t = useT()
+  const reduceMotion = useReducedMotion()
 
   return (
     <section
@@ -16,29 +36,74 @@ export default function HomeHero() {
         <div className="scene scene-tiger">
           <picture>
             <source media="(max-width: 768px)" srcSet="/assets/hero-banner-mobile.jpg" />
-            <img
-              className="tiger-visual"
-              src="/assets/hero-banner.jpg"
-              alt={t('home.bannerImageAlt')}
-              width="1672"
-              height="941"
-              fetchPriority="high"
-            />
+            {reduceMotion ? (
+              <img
+                className="tiger-visual"
+                src="/assets/hero-banner.jpg"
+                alt={t('home.bannerImageAlt')}
+                width="1672"
+                height="941"
+                fetchPriority="high"
+              />
+            ) : (
+              <motion.img
+                className="tiger-visual"
+                src="/assets/hero-banner.jpg"
+                alt={t('home.bannerImageAlt')}
+                width="1672"
+                height="941"
+                fetchPriority="high"
+                initial={{ scale: 1.04, opacity: 0.94 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 1.1, ease: EASE_SMOOTH }}
+              />
+            )}
           </picture>
           <div className="image-shade" aria-hidden="true" />
-          <div className="hero-copy">
-            <h1 id="home-banner-title">{t('home.bannerTitle')}</h1>
-            <p className="hero-description">{t('home.bannerLede')}</p>
-            <p className="hero-strong">{t('home.bannerStrong')}</p>
-            <a className="button" href="#catalogue">
-              {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="signature signature--nexum" aria-hidden="true">
-            <span className="brand-emblem">
-              <img src={logo} width="72" height="72" alt="" decoding="async" />
-            </span>
-          </div>
+          {reduceMotion ? (
+            <div className="hero-copy">
+              <h1 id="home-banner-title">{t('home.bannerTitle')}</h1>
+              <p className="hero-description">{t('home.bannerLede')}</p>
+              <p className="hero-strong">{t('home.bannerStrong')}</p>
+              <a className="button" href="#catalogue">
+                {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          ) : (
+            <motion.div className="hero-copy" variants={heroStagger} initial="hidden" animate="show">
+              <motion.h1 id="home-banner-title" variants={heroLine}>
+                {t('home.bannerTitle')}
+              </motion.h1>
+              <motion.p className="hero-description" variants={heroLine}>
+                {t('home.bannerLede')}
+              </motion.p>
+              <motion.p className="hero-strong" variants={heroLine}>
+                {t('home.bannerStrong')}
+              </motion.p>
+              <motion.a className="button" href="#catalogue" variants={heroLine}>
+                {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
+              </motion.a>
+            </motion.div>
+          )}
+          {!reduceMotion ? (
+            <motion.div
+              className="signature signature--nexum"
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.55, ease: EASE_SMOOTH }}
+            >
+              <span className="brand-emblem">
+                <img src={logo} width="72" height="72" alt="" decoding="async" />
+              </span>
+            </motion.div>
+          ) : (
+            <div className="signature signature--nexum" aria-hidden="true">
+              <span className="brand-emblem">
+                <img src={logo} width="72" height="72" alt="" decoding="async" />
+              </span>
+            </div>
+          )}
         </div>
         <div className="film-progress" aria-hidden="true">
           <span />

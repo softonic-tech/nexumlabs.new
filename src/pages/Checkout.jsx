@@ -142,7 +142,7 @@ export default function Checkout() {
   const [form, setForm] = useState(readForm)
   const [errors, setErrors] = useState({})
   const [shipMethodId, setShipMethodId] = useState(SHIP_METHODS[0]?.id || 'pickup')
-  const [legalAck, setLegalAck] = useState(false)
+  const [legalAck, setLegalAck] = useState(true)
   const [submitError, setSubmitError] = useState('')
   const [busy, setBusy] = useState(false)
   const [submitted, setSubmitted] = useState(false)
