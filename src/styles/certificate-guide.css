@@ -136,10 +136,34 @@ body.page-shop .home-coa-band .coa-register {
 body.page-coa .coa-list--register,
 body.page-shop .home-coa-band .coa-list--register {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+  align-items: stretch;
+}
+
+body.page-coa .coa-list--register > li {
+  min-width: 0;
+  display: flex;
+}
+
+body.page-coa .coa-list--register > li > .coa-card {
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  body.page-coa .coa-list--register {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  body.page-coa .coa-list--register {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 20px);
+  }
 }
 
 /* Register card — mockup row */

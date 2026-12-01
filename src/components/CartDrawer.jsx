@@ -7,7 +7,6 @@ import ProductImage from './ProductImage'
 import CartBacWaterUpsell from './CartBacWaterUpsell'
 import CartDrawerProgress from './CartDrawerProgress'
 import CartDrawerSuggestion from './CartDrawerSuggestion'
-import OrderDealsSummary from './OrderDealsSummary'
 
 export default function CartDrawer() {
   const t = useT()
@@ -201,7 +200,6 @@ export default function CartDrawer() {
                 ))}
               </ul>
 
-              <OrderDealsSummary items={items} totals={totals} className="order-deals--cart" />
               <CartDrawerSuggestion />
               <CartBacWaterUpsell className="bac-upsell--cart-drawer" showHeading={false} />
             </div>

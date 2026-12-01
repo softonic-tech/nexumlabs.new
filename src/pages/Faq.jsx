@@ -128,7 +128,7 @@ export default function Faq() {
         </section>
 
         <p className="faq-foot">
-          Need more help? <Link to="/contact">Contact us</Link>
+          {faq.needHelp} <Link to="/contact">{faq.contactUs}</Link>
         </p>
       </div>
     </main>

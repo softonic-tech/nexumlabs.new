@@ -21,6 +21,30 @@ const heroLine = {
   },
 }
 
+function titleLines(t) {
+  const lines = t('home.bannerTitleLines')
+  return Array.isArray(lines) && lines.length ? lines : [t('home.bannerTitle')]
+}
+
+function HeroLockup({ t }) {
+  return (
+    <>
+      <h1 id="home-banner-title">
+        {titleLines(t).map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </h1>
+      <div className="hero-rule" aria-hidden="true">
+        <span />
+        <i />
+        <span />
+      </div>
+      <p className="hero-description">{t('home.bannerLede')}</p>
+      <p className="hero-strong">{t('home.bannerStrong')}</p>
+    </>
+  )
+}
+
 export default function HomeHero() {
   const t = useT()
   const reduceMotion = useReducedMotion()
@@ -62,24 +86,16 @@ export default function HomeHero() {
           <div className="image-shade" aria-hidden="true" />
           {reduceMotion ? (
             <div className="hero-copy">
-              <h1 id="home-banner-title">{t('home.bannerTitle')}</h1>
-              <p className="hero-description">{t('home.bannerLede')}</p>
-              <p className="hero-strong">{t('home.bannerStrong')}</p>
+              <HeroLockup t={t} />
               <a className="button" href="#catalogue">
                 {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
               </a>
             </div>
           ) : (
             <motion.div className="hero-copy" variants={heroStagger} initial="hidden" animate="show">
-              <motion.h1 id="home-banner-title" variants={heroLine}>
-                {t('home.bannerTitle')}
-              </motion.h1>
-              <motion.p className="hero-description" variants={heroLine}>
-                {t('home.bannerLede')}
-              </motion.p>
-              <motion.p className="hero-strong" variants={heroLine}>
-                {t('home.bannerStrong')}
-              </motion.p>
+              <motion.div variants={heroLine}>
+                <HeroLockup t={t} />
+              </motion.div>
               <motion.a className="button" href="#catalogue" variants={heroLine}>
                 {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
               </motion.a>

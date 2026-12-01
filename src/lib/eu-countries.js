@@ -1,4 +1,4 @@
-/** EU member states served by Nexum Labs (labels are English; UI uses storefront legal copy for detail). */
+/** EU member states served by Nexum Labs. Labels fall back to English. */
 export const EU_COUNTRIES = [
   { value: 'BE', label: 'Belgium' },
   { value: 'FR', label: 'France' },
@@ -9,3 +9,19 @@ export const EU_COUNTRIES = [
   { value: 'PT', label: 'Portugal' },
   { value: 'ES', label: 'Spain' },
 ]
+
+export function localizeCountries(t) {
+  return EU_COUNTRIES.map((country) => {
+    const key = `common.countries.${country.value}`
+    const label = t(key)
+    return {
+      ...country,
+      label: label && label !== key ? label : country.label,
+    }
+  })
+}
+
+export function countryName(t, code) {
+  if (!code) return ''
+  return localizeCountries(t).find((country) => country.value === code)?.label ?? code
+}

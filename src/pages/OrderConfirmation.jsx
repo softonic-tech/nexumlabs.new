@@ -5,7 +5,7 @@ import { money } from '../lib/pricing'
 import { readStripeSession } from '../lib/stripe-checkout'
 import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
-import { EU_COUNTRIES } from '../lib/eu-countries'
+import { countryName } from '../lib/eu-countries'
 
 function CopyValue({ label, value, copyLabel, copiedLabel }) {
   const [copied, setCopied] = useState(false)
@@ -31,9 +31,8 @@ function CopyValue({ label, value, copyLabel, copiedLabel }) {
   )
 }
 
-function countryLabel(code) {
-  if (!code) return ''
-  return EU_COUNTRIES.find((entry) => entry.value === code)?.label ?? code
+function countryLabel(code, t) {
+  return countryName(t, code)
 }
 
 export default function OrderConfirmation() {
@@ -209,7 +208,7 @@ export default function OrderConfirmation() {
                 <br />
                 {[order.shipping.suburb, order.shipping.postcode].filter(Boolean).join(' ')}
                 <br />
-                {countryLabel(shipCountry)}
+                {countryLabel(shipCountry, t)}
               </p>
             </div>
           </aside>

@@ -20,22 +20,15 @@ export function Skeleton({ className, style, width, height, circle = false, ...r
 
 export function CertificateRegisterSkeleton() {
   return (
-    <div className="coa-skel-card" aria-hidden="true">
-      <Skeleton className="coa-skel-card__thumb" />
-      <div className="coa-skel-card__main">
-        <Skeleton className="nx-skel--title" />
-        <div className="coa-skel-card__metrics">
-          <Skeleton className="nx-skel--line" width="55%" />
-          <Skeleton className="nx-skel--line" width="40%" />
-          <Skeleton className="nx-skel--line" width="70%" />
-        </div>
-        <div className="coa-skel-card__actions">
-          <Skeleton className="coa-skel-card__btn" />
-          <Skeleton className="coa-skel-card__btn" width="120px" />
-        </div>
-      </div>
+    <article className="coa-card coa-card--compact coa-skel-card" aria-hidden="true">
+      <Skeleton className="coa-skel-card__preview" />
+      <Skeleton className="nx-skel--title" width="70%" />
+      <Skeleton className="nx-skel--line" width="46%" />
       <Skeleton className="coa-skel-card__purity" />
-    </div>
+      <Skeleton className="nx-skel--line" width="88%" />
+      <Skeleton className="coa-skel-card__btn" />
+      <Skeleton className="coa-skel-card__btn" />
+    </article>
   )
 }
 

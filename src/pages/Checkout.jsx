@@ -18,7 +18,7 @@ import ServicePointPicker from '../components/ServicePointPicker'
 import CartBacWaterUpsell from '../components/CartBacWaterUpsell'
 import CartDrawerSuggestion from '../components/CartDrawerSuggestion'
 import OrderDealsSummary from '../components/OrderDealsSummary'
-import { EU_COUNTRIES } from '../lib/eu-countries'
+import { localizeCountries } from '../lib/eu-countries'
 import { useT } from '../i18n/LocaleContext'
 
 const FORM_KEY = 'nexum.checkout.v1'
@@ -62,9 +62,11 @@ function validate(form, validation) {
 }
 
 function CountrySelect({ value, onChange, invalid, placeholder }) {
+  const t = useT()
+  const countries = localizeCountries(t)
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
-  const selected = EU_COUNTRIES.find((s) => s.value === value)
+  const selected = countries.find((s) => s.value === value)
 
   useEffect(() => {
     if (!open) return undefined
@@ -105,7 +107,7 @@ function CountrySelect({ value, onChange, invalid, placeholder }) {
       </button>
       {open && (
         <ul className="tlz-select-menu" role="listbox">
-          {EU_COUNTRIES.map((s) => (
+          {countries.map((s) => (
             <li key={s.value}>
               <button
                 type="button"

@@ -37,7 +37,83 @@
       "signIn": "Connexion",
       "signOut": "Déconnexion",
       "greeting": "Bonjour, {name}",
-      "dashboard": "Accéder au compte"
+      "dashboard": "Accéder au compte",
+      "mfaTipBody": "Vous voulez plus de protection ? Activez l’authentification à deux facteurs dans Sécurité. Vous pouvez ignorer cette étape : elle est facultative.",
+      "mfaTipDismiss": "Plus tard",
+      "mfaTipEnable": "Activer la 2FA",
+      "mfaTipTitle": "Protégez votre compte",
+      "securityLede": "Mot de passe et authentification à deux facteurs facultative.",
+      "securityTitle": "Sécurité",
+      "twoFactorCode": "Code de vérification",
+      "twoFactorConfirm": "Confirmer et activer",
+      "twoFactorConfirming": "Confirmation…",
+      "twoFactorDisable": "Désactiver la 2FA",
+      "twoFactorDisabledMsg": "L’authentification à deux facteurs est désactivée.",
+      "twoFactorEnable": "Activer l’authentificateur",
+      "twoFactorEnabledMsg": "L’authentification à deux facteurs est active. Un code vous sera demandé à la prochaine connexion.",
+      "twoFactorHelp": "Facultatif. Après la connexion par mot de passe, confirmez avec un code d’une application d’authentification (Google Authenticator, Authy, 1Password).",
+      "twoFactorOff": "Désactivée",
+      "twoFactorOn": "Activée",
+      "twoFactorPreparing": "Préparation…",
+      "twoFactorTitle": "Authentification à deux facteurs",
+      "kicker": "Votre compte",
+      "points": "Points",
+      "ordersStat": "Commandes",
+      "ordersLede": "Commandes passées pendant que vous étiez connecté.",
+      "continueShopping": "Continuer vos achats",
+      "loadingOrders": "Chargement des commandes",
+      "loadingAccount": "Chargement du compte",
+      "noOrders": "Aucune commande pour le moment",
+      "noOrdersBody": "Lorsque vous commandez en étant connecté, vos commandes apparaissent ici.",
+      "browseShop": "Voir la boutique",
+      "viewConfirmation": "Voir la confirmation",
+      "profileTitle": "Profil et livraison",
+      "profileLede": "Enregistré pour accélérer la prochaine commande.",
+      "fullName": "Nom complet",
+      "phone": "Téléphone",
+      "address1": "Adresse, ligne 1",
+      "address2": "Adresse, ligne 2",
+      "optional": "facultatif",
+      "city": "Ville",
+      "postcode": "Code postal",
+      "saving": "Enregistrement…",
+      "saveProfile": "Enregistrer le profil",
+      "profileSaved": "Profil enregistré",
+      "profileSavedDetail": "Vos informations sont à jour.",
+      "profileSaveFailed": "Impossible d’enregistrer le profil",
+      "password": "Mot de passe",
+      "passwordHelp": "Mettez à jour le mot de passe utilisé pour vous connecter.",
+      "changePassword": "Changer le mot de passe",
+      "signOutTitle": "Se déconnecter ?",
+      "signOutMessage": "Vous pourrez vous reconnecter à tout moment avec votre e-mail et votre mot de passe.",
+      "staySignedIn": "Rester connecté",
+      "signedOut": "Déconnecté",
+      "fallbackName": "Chercheur",
+      "accountSections": "Sections du compte",
+      "tabOrders": "Commandes",
+      "tabProfile": "Profil",
+      "tabSecurity": "Sécurité",
+      "secretLabel": "Secret",
+      "qrAlt": "QR code de l’authentificateur",
+      "authenticator": "Authentificateur",
+      "invalidCode": "Code invalide",
+      "twoFactorOffFailed": "Impossible de désactiver la 2FA",
+      "twoFactorOffTitle": "Désactiver l’authentification à deux facteurs ?",
+      "twoFactorOffMessage": "Votre compte ne demandera plus que l’e-mail et le mot de passe.",
+      "twoFactorOffConfirm": "Désactiver la 2FA",
+      "twoFactorKeep": "La conserver",
+      "twoFactorOffToast": "2FA désactivée",
+      "twoFactorOnToast": "2FA activée",
+      "twoFactorOnToastDetail": "Un code d’authentification vous sera demandé à la prochaine connexion.",
+      "ordersLoadFailed": "Impossible de charger les commandes.",
+      "mfaStartTitle": "Activer l’authentification à deux facteurs ?",
+      "mfaStartMessage": "Vous scannerez un QR code avec une application d’authentification. Ensuite, la connexion demandera un code à 6 chiffres.",
+      "continueLabel": "Continuer",
+      "cancelLabel": "Annuler",
+      "mfaPreparing": "Préparation de l’authentificateur…",
+      "mfaStartFailed": "Impossible de démarrer la 2FA",
+      "mfaScanTitle": "Scannez le QR code",
+      "mfaScanMessage": "Saisissez ensuite le code à 6 chiffres pour terminer l’activation de la 2FA."
     },
     "addToCart": "Ajouter au panier",
     "checkout": "Passer au paiement",
@@ -73,6 +149,16 @@
       "recovery": "Récupération",
       "stacks": "Lots",
       "skincare": "Soin de la peau"
+    },
+    "countries": {
+      "BE": "Belgique",
+      "FR": "France",
+      "DE": "Allemagne",
+      "IT": "Italie",
+      "LU": "Luxembourg",
+      "NL": "Pays-Bas",
+      "PT": "Portugal",
+      "ES": "Espagne"
     }
   },
   "footer": {
@@ -120,6 +206,11 @@
       }
     ],
     "bannerTitle": "Peptides premium partout en Europe",
+    "bannerTitleLines": [
+      "Peptides",
+      "premium partout",
+      "en Europe"
+    ],
     "bannerLede": "Précision, pureté et exigences sans compromis.",
     "bannerStrong": "Une qualité digne de confiance.",
     "bannerImageAlt": "Flacons MOTS-C et GHK-Cu de Nexum Labs sur un socle en verre",
@@ -143,6 +234,33 @@
         "title": "Concentration",
         "body": "Vérifiez si le rapport indique une quantité par flacon ou par volume."
       }
+    ],
+    "quality": {
+      "calculatorCta": "Ouvrir le calculateur complet",
+      "calculatorLead": "Planifiez le volume de diluant, la concentration et le volume à prélever pour les flacons lyophilisés, selon votre protocole de laboratoire.",
+      "calculatorTitle": "Calculateur de reconstitution",
+      "eyebrow": "Programme qualité",
+      "lead": "Peptides haute performance avec une pureté ≥99 %. Chaque lot testé, chaque résultat vérifié.",
+      "title": "Peptides vérifiés par HPLC",
+      "pillars": [
+        {
+          "kicker": "Pureté et qualité",
+          "body": "Conçus purs pour la recherche. Chaque lot est lyophilisé pour la stabilité et testé pour l’identité et la pureté, afin que votre recherche parte d’une base propre."
+        },
+        {
+          "kicker": "Normes et analyses",
+          "body": "Identité vérifiée par HPLC. Teneur nette en peptide précise. Dossiers de lot consultables. Synthèse propre. Stockage stable. Analyses fiables, pour que vos données tiennent."
+        },
+        {
+          "kicker": "Fiabilité",
+          "body": "Matériel de qualité laboratoire. Orienté recherche. Spécifications transparentes. Qualité constante. Un support qui comprend votre flux de travail."
+        }
+      ]
+    },
+    "trustBar": [
+      "Rapports de lot",
+      "Livraison UE",
+      "Paiement sécurisé"
     ]
   },
   "landing": {
@@ -345,7 +463,53 @@
     "assureCoaTitle": "COA par lot",
     "assureCoaEm": "Chaque rapport publié se lit avec le nom de l’échantillon, son lot et la méthode",
     "assurePayTitle": "Paiement sécurisé",
-    "assurePayEm": "Paiement Whop"
+    "assurePayEm": "Paiement Whop",
+    "pdpAlcoholWipes": "Lingettes à base d’alcool",
+    "pdpBacNoThanks": "Non, merci",
+    "pdpBacWaterTitle": "Eau bactériostatique",
+    "pdpBestPrice": "Meilleur prix",
+    "pdpCompleteOrder": "Complétez votre commande",
+    "pdpCompleteOrderOptional": "Facultatif",
+    "pdpExtraDiscount": "Réduction supplémentaire",
+    "pdpExtraDiscountHint": "Touchez pour choisir",
+    "pdpExtraOff": "{pct}% de réduction en plus",
+    "pdpPerUnit": "/ unité",
+    "pdpPromoBanner": "",
+    "pdpUnits1": "1 unité",
+    "pdpUnits2": "2 unités",
+    "pdpUnits3": "3 unités",
+    "promoBlackMonth": "🎁 Black Month 2×1 — 1 acheté, 2 reçus. L’unité offerte est ajoutée automatiquement au panier.",
+    "reviews": {
+      "heading": "Avis clients",
+      "basedOn": "Basé sur {count} avis",
+      "empty": "Pas encore d’avis — soyez le premier à partager votre expérience.",
+      "readLink": "Lire les avis",
+      "writeTitle": "Écrire un avis",
+      "updateTitle": "Mettre à jour votre avis",
+      "ratingLabel": "Votre note",
+      "bodyLabel": "Votre avis",
+      "bodyPlaceholder": "Qu’est-ce qui vous a marqué : qualité, emballage ou flux de recherche ?",
+      "bodyRequired": "Ajoutez quelques mots avant d’envoyer.",
+      "submit": "Publier l’avis",
+      "submitUpdate": "Enregistrer",
+      "submitting": "Enregistrement…",
+      "submitThanks": "Merci — votre avis est en ligne.",
+      "submitFailed": "Impossible d’enregistrer l’avis. Réessayez dans un instant.",
+      "signInPrompt": "Connectez-vous pour laisser un avis vérifié.",
+      "signInLink": "Se connecter",
+      "anonymous": "Client vérifié",
+      "showMore": "Voir plus d'avis ({count} restants)",
+      "showing": "Affichage de {shown} sur {total}"
+    },
+    "promoBlackMonthHome": {
+      "enabled": true,
+      "limitedOffer": "OFFRE LIMITÉE",
+      "headline": "Un acheté. Un offert.",
+      "subtitle": "Sur tous les produits",
+      "ratio": "2×1",
+      "cta": "Voir l’offre →",
+      "until": "Jusqu’au 17 décembre · 23:59"
+    }
   },
   "blog": {
     "homeEyebrow": "Blog",
@@ -405,7 +569,9 @@
         "question": "Livrez-vous dans toute l’Union européenne ?",
         "answer": "Oui. Les commandes partent depuis l’UE vers les 27 États membres avec suivi, généralement sous 24–48 heures après paiement pour les commandes passées avant 14 h CET."
       }
-    ]
+    ],
+    "needHelp": "Besoin d’aide ?",
+    "contactUs": "Contactez-nous"
   },
   "contact": {
     "title": "Contact",
@@ -418,7 +584,17 @@
     "send": "Envoyer le message",
     "sending": "Envoi en cours…",
     "sent": "Message envoyé. Nous vous répondrons rapidement.",
-    "error": "Impossible d’envoyer votre message. Veuillez réessayer."
+    "error": "Impossible d’envoyer votre message. Veuillez réessayer.",
+    "chat": "Chat",
+    "replyNote": "Nous répondons sous un jour ouvré",
+    "formSubmitted": "Formulaire envoyé",
+    "formThanks": "Merci. Nous avons bien reçu votre message et notre équipe vous recontactera bientôt.",
+    "sendAnother": "Envoyer un autre message",
+    "sendHeading": "Envoyer un message",
+    "sendLede": "Parlez-nous d’une commande, d’un COA ou d’un composé. Nous répondons par e-mail.",
+    "namePlaceholder": "Votre nom",
+    "emailPlaceholder": "vous@email.com",
+    "messagePlaceholder": "Comment pouvons-nous vous aider ?"
   },
   "about": {
     "meta": {
@@ -493,6 +669,29 @@
     "freeShipping": {
       "remaining": "Il vous manque {amount} pour bénéficier de la livraison offerte",
       "qualified": "Livraison offerte"
+    },
+    "checkoutShort": "Payer",
+    "promoBlackMonth": "Black Month 2×1 — 1 acheté, 2 reçus sur les produits éligibles",
+    "saving": "Économie de {amount}",
+    "shippingTaxNote": "Livraison et taxes calculées au paiement",
+    "subtotal": "Sous-total",
+    "suggestSave": "Économisez {pct}% ({amount})",
+    "suggestTitle": "Vous pourriez aussi avoir besoin de :",
+    "yourCart": "Votre panier",
+    "deals": {
+      "appliedBadge": "Appliqué",
+      "heading": "Offres sur votre commande",
+      "hintBadge": "Débloquer",
+      "lineActive": "{label} : {pct}% de réduction en plus",
+      "lineHint": "{label} : encore {count} pour {pct}% de réduction",
+      "promoLabel": "Réduction"
+    },
+    "progress": {
+      "freeBacQualified": "Eau bactériostatique offerte débloquée",
+      "freeBacRemaining": "Plus que {amount} pour l’eau bactériostatique offerte",
+      "freeBacWater": "Eau bactériostatique offerte",
+      "freeShipping": "Livraison offerte",
+      "label": "Avantages de la commande"
     }
   },
   "checkout": {
@@ -621,6 +820,91 @@
       },
       "transitRange": "{min}–{max} jours",
       "transitSingle": "{days, plural, one {# jour} other {# jours}}"
+    },
+    "flow": {
+      "ackLabel": "Je confirme avoir 18 ans ou plus et que cette commande est destinée uniquement à la recherche en laboratoire, et non à la consommation humaine.",
+      "ackRequired": "Confirmez que vous avez 18 ans ou plus et que la commande est destinée uniquement à la recherche en laboratoire.",
+      "back": "Retour",
+      "cancelled": "Le paiement a été annulé. Vos informations sont toujours là.",
+      "cardDetails": "Coordonnées de la carte",
+      "cardError": "Vérifiez les informations de la carte et réessayez.",
+      "cardHeading": "Payer par carte",
+      "cartHeading": "Votre panier",
+      "continueDetails": "Continuer vers les informations",
+      "continuePayment": "Continuer vers le paiement",
+      "continueToCard": "Continuer vers la carte · {total}",
+      "deliveryHeading": "Mode de livraison",
+      "deliveryNotes": "Notes de livraison",
+      "deliveryNotesPlaceholder": "Accès à l’immeuble, code de porte ou dépôt à la réception",
+      "elementsNote": "Le paiement par carte reste sur cette page via Stripe. Nous ne voyons ni ne stockons votre numéro de carte.",
+      "eyebrow": "Paiement sécurisé",
+      "freeShippingOnOrder": "Livraison offerte débloquée pour cette commande.",
+      "freeShippingRemaining": "Ajoutez encore {amount} pour la livraison offerte.",
+      "freeShippingUnlocked": "Livraison express offerte débloquée.",
+      "fullName": "Nom complet",
+      "keepBrowsing": "Continuer vos achats",
+      "lead": "Vos informations et la livraison, puis le paiement par carte. La livraison est déjà choisie — ne la changez que si vous le souhaitez.",
+      "legalBody": "Ces matériaux sont fournis strictement pour la recherche en laboratoire. Ce ne sont pas des médicaments, ils ne sont pas destinés à un usage humain ou vétérinaire, et aucune allégation de dosage ou thérapeutique n’est faite.",
+      "legalHeading": "18+ · Usage recherche uniquement",
+      "loyaltyPoints": "Vous gagnerez {points} points de fidélité.",
+      "orderFailed": "Impossible de passer la commande. Veuillez réessayer.",
+      "orderReady": "La commande {orderId} est prête — saisissez votre carte pour payer.",
+      "payNow": "Payer {amount}",
+      "paymentBody": "Passez la commande, puis virez le total avec la référence de commande. Nous préparons l’envoi une fois le paiement confirmé, en général sous un jour ouvré.",
+      "paymentFailed": "Le paiement a échoué. Veuillez réessayer.",
+      "paymentHeading": "Virement bancaire",
+      "paymentMethod": "Virement bancaire",
+      "placeOrder": "Payer {total}",
+      "preparingCard": "Préparation du paiement sécurisé par carte…",
+      "processingPayment": "Traitement du paiement…",
+      "reviewHeading": "Livraison à",
+      "steps": {
+        "cart": "Panier",
+        "details": "Informations",
+        "payment": "Paiement"
+      },
+      "stripeMissing": "Le paiement par carte n’est pas encore configuré. Ajoutez VITE_STRIPE_PUBLISHABLE_KEY et lancez le backend Stripe.",
+      "stripeNote": "Saisissez votre carte sur cette page. Nous ne stockons jamais votre numéro de carte.",
+      "submitting": "Préparation du paiement sécurisé par carte…",
+      "summaryCompact": "Total",
+      "title": "Paiement",
+      "validation": {
+        "country": "Sélectionnez un pays.",
+        "email": "Saisissez un e-mail valide.",
+        "line1": "Saisissez une adresse.",
+        "name": "Saisissez le nom du destinataire.",
+        "phone": "Saisissez un numéro de contact.",
+        "postcode": "Saisissez un code postal.",
+        "suburb": "Saisissez une ville."
+      }
+    },
+    "confirm": {
+      "backCatalogue": "Retour au catalogue",
+      "copied": "Copié",
+      "copy": "Copier",
+      "emailFailed": " Enregistrez cette page — nous n’avons pas pu envoyer l’e-mail de confirmation. Les détails sont ci-dessous.",
+      "emailFailedDetail": " Enregistrez cette page — nous n’avons pas pu envoyer l’e-mail de confirmation ({detail}). Les détails sont ci-dessous.",
+      "emailSent": " Nous avons envoyé les informations de paiement à {email}.",
+      "eyebrow": "Commande reçue",
+      "labels": {
+        "accountName": "Nom du compte",
+        "accountNumber": "Numéro de compte",
+        "amount": "Montant",
+        "bsb": "BSB",
+        "payId": "PayID / e-mail de référence",
+        "reference": "Référence"
+      },
+      "loadingPayment": "Chargement des informations de paiement…",
+      "nextHeading": "Et ensuite",
+      "payHeading": "Payer par virement",
+      "payIntro": "Nous n’avons pas encore confirmé le paiement par carte. Si vous avez fermé Stripe avant de payer, revenez au paiement et réessayez. Ne payez pas deux fois la même commande.",
+      "referenceLead": "La référence de votre commande est {orderId}. ",
+      "savePage": " Enregistrez cette page pour vos informations de paiement.",
+      "shippingTo": "Livraison à",
+      "step1": "Nous confirmons le virement, en général sous un jour ouvré.",
+      "step2": "Votre commande passe en préparation et est emballée discrètement.",
+      "title": "Merci",
+      "titleWithName": "Merci, {name}."
     }
   },
   "coa": {
@@ -749,8 +1033,10 @@
       "validation": "Vérifiez les informations du formulaire et réessayez.",
       "captcha": "Nous n’avons pas pu vérifier que vous êtes une personne. Rechargez la page et réessayez.",
       "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
-      "generic": "Impossible de créer votre compte. Veuillez réessayer."
-    }
+      "generic": "Impossible de créer votre compte. Veuillez réessayer.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas."
+    },
+    "successNext": "Après confirmation, connectez-vous pour ouvrir votre profil et vos commandes."
   },
   "legal": {
     "terms": {
@@ -862,7 +1148,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Not for human or veterinary consumption."
+              "text": "Non destiné à la consommation humaine ou vétérinaire."
             },
             {
               "type": "paragraph",
@@ -886,7 +1172,7 @@
             },
             {
               "type": "paragraph",
-              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+              "text": "Ces déclarations n’ont pas été évaluées par la Food and Drug Administration (FDA)."
             }
           ]
         },
@@ -987,7 +1273,7 @@
             },
             {
               "type": "paragraph",
-              "text": "IN NO EVENT SHALL NEXUM LABS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+              "text": "EN AUCUN CAS NEXUM LABS NE POURRA ÊTRE TENU RESPONSABLE DE DOMMAGES INDIRECTS, ACCESSOIRES, SPÉCIAUX, CONSÉCUTIFS OU PUNITIFS, DANS LA MESURE PERMISE PAR LE DROIT APPLICABLE."
             },
             {
               "type": "paragraph",
@@ -1013,7 +1299,7 @@
             },
             {
               "type": "paragraph",
-              "text": "NEXUM LABS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+              "text": "NEXUM LABS EXCLUT TOUTE GARANTIE, EXPRESSE OU IMPLICITE, Y COMPRIS, SANS S’Y LIMITER, LES GARANTIES IMPLICITES DE QUALITÉ MARCHANDE ET D’ADÉQUATION À UN USAGE PARTICULIER, DANS LA MESURE PERMISE PAR LE DROIT APPLICABLE."
             },
             {
               "type": "paragraph",
@@ -1086,7 +1372,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The parties may agree to resolve an eligible dispute through binding arbitration, subject to applicable mandatory law."
+              "text": "Les parties peuvent convenir de résoudre un litige éligible par arbitrage contraignant, sous réserve du droit impératif applicable."
             }
           ]
         },
@@ -1593,7 +1879,7 @@
               "type": "callout",
               "variant": "note",
               "title": "Mention réglementaire · États-Unis",
-              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+              "text": "Ces déclarations n’ont pas été évaluées par la Food and Drug Administration (FDA)."
             },
             {
               "type": "paragraph",
@@ -2117,5 +2403,50 @@
     "order": "Bonjour Nexum Labs, j’ai une question sur ma commande.",
     "shipment": "Bonjour Nexum Labs, j’ai une question sur mon envoi.",
     "coa": "Bonjour Nexum Labs, je souhaite le COA pour"
+  },
+  "calculator": {
+    "bacLink": "eau bactériostatique",
+    "bacWater": "Eau BAC",
+    "cardSubtitle": "Calculez facilement votre dosage",
+    "cardTitle": "Calculateur de reconstitution",
+    "concMg": "Concentration",
+    "desiredDose": "Dose souhaitée",
+    "disclaimer": "Uniquement pour la planification de laboratoire — pas un avis médical, ni un conseil de dosage, ni une instruction d’usage humain ou animal.",
+    "dosesUnit": "doses",
+    "drawVolume": "Volume à prélever",
+    "eyebrow": "Outils de laboratoire",
+    "footerNote": "À associer à",
+    "footerNoteAfter": " et vérifiez toujours le résultat avec votre protocole de laboratoire et le COA publié.",
+    "lead": "Estimez la concentration, le volume à prélever et les unités de seringue lors de la reconstitution de peptides lyophilisés avec de l’eau bactériostatique.",
+    "metaDescription": "Estimez la concentration, le volume à prélever et les unités de seringue U-100 lors de la reconstitution de peptides de recherche lyophilisés.",
+    "metaTitle": "Calculateur de reconstitution de peptides",
+    "onSyringe": "Sur la seringue",
+    "peptideAmount": "Quantité de peptide",
+    "quickPresets": "Préréglages",
+    "skip": "Aller au calculateur",
+    "title": "Calculateur de reconstitution",
+    "totalDoses": "Doses totales",
+    "unitsLabel": "unités",
+    "guide": {
+      "eyebrow": "Guide de reconstitution",
+      "titleLead": "Comment",
+      "titleAccent": "reconstituer",
+      "lead": "Suivez ces étapes simples pour préparer correctement vos peptides pour la recherche.",
+      "step": "Étape",
+      "steps": [
+        {
+          "title": "Désinfectez le flacon",
+          "body": "Essuyez le bouchon avec de l'alcool."
+        },
+        {
+          "title": "Prélevez l'eau BAC",
+          "body": "Aspirez 1–2 mL lentement."
+        },
+        {
+          "title": "Injectez et tournez",
+          "body": "Ajoutez au peptide ; ne secouez pas."
+        }
+      ]
+    }
   }
 }

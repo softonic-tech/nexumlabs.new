@@ -55,7 +55,65 @@
       "mfaTipTitle": "Protect your account",
       "mfaTipBody": "Want extra protection? Enable two-factor authentication in Security. You can skip this — it’s optional.",
       "mfaTipEnable": "Enable 2FA",
-      "mfaTipDismiss": "Not now"
+      "mfaTipDismiss": "Not now",
+      "kicker": "Your account",
+      "points": "Points",
+      "ordersStat": "Orders",
+      "ordersLede": "Orders placed while you were signed in.",
+      "continueShopping": "Continue shopping",
+      "loadingOrders": "Loading orders",
+      "loadingAccount": "Loading account",
+      "noOrders": "No orders yet",
+      "noOrdersBody": "When you check out while signed in, your orders show up here.",
+      "browseShop": "Browse the shop",
+      "viewConfirmation": "View confirmation",
+      "profileTitle": "Profile & shipping",
+      "profileLede": "Saved for faster checkout next time.",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "address1": "Address line 1",
+      "address2": "Address line 2",
+      "optional": "optional",
+      "city": "City / suburb",
+      "postcode": "Postcode",
+      "saving": "Saving…",
+      "saveProfile": "Save profile",
+      "profileSaved": "Profile saved",
+      "profileSavedDetail": "Your details are up to date.",
+      "profileSaveFailed": "Could not save profile",
+      "password": "Password",
+      "passwordHelp": "Update the password you use to sign in.",
+      "changePassword": "Change password",
+      "signOutTitle": "Sign out?",
+      "signOutMessage": "You can sign back in anytime with your email and password.",
+      "staySignedIn": "Stay signed in",
+      "signedOut": "Signed out",
+      "fallbackName": "Researcher",
+      "accountSections": "Account sections",
+      "tabOrders": "Orders",
+      "tabProfile": "Profile",
+      "tabSecurity": "Security",
+      "secretLabel": "Secret",
+      "qrAlt": "Authenticator QR code",
+      "authenticator": "Authenticator",
+      "invalidCode": "Invalid code",
+      "twoFactorOffFailed": "Could not turn off 2FA",
+      "twoFactorOffTitle": "Turn off two-factor authentication?",
+      "twoFactorOffMessage": "Your account will only need email and password to sign in.",
+      "twoFactorOffConfirm": "Turn off 2FA",
+      "twoFactorKeep": "Keep it on",
+      "twoFactorOffToast": "2FA turned off",
+      "twoFactorOnToast": "2FA enabled",
+      "twoFactorOnToastDetail": "You’ll be asked for an authenticator code on your next sign-in.",
+      "ordersLoadFailed": "Could not load orders.",
+      "mfaStartTitle": "Enable two-factor authentication?",
+      "mfaStartMessage": "You’ll scan a QR code with an authenticator app. After that, sign-in will ask for a 6-digit code.",
+      "continueLabel": "Continue",
+      "cancelLabel": "Cancel",
+      "mfaPreparing": "Preparing authenticator…",
+      "mfaStartFailed": "Could not start 2FA",
+      "mfaScanTitle": "Scan the QR code",
+      "mfaScanMessage": "Then enter the 6-digit code to finish enabling 2FA."
     },
     "addToCart": "Add to cart",
     "checkout": "Proceed to checkout",
@@ -91,6 +149,16 @@
       "recovery": "Recovery",
       "stacks": "Bundles",
       "skincare": "Skin care"
+    },
+    "countries": {
+      "BE": "Belgium",
+      "FR": "France",
+      "DE": "Germany",
+      "IT": "Italy",
+      "LU": "Luxembourg",
+      "NL": "Netherlands",
+      "PT": "Portugal",
+      "ES": "Spain"
     }
   },
   "footer": {
@@ -143,6 +211,11 @@
       }
     ],
     "bannerTitle": "Premium peptides across Europe",
+    "bannerTitleLines": [
+      "Premium",
+      "Peptides across",
+      "Europe"
+    ],
     "bannerLede": "Precision, purity and uncompromising standards.",
     "bannerStrong": "Quality you can trust.",
     "bannerImageAlt": "Nexum Labs MOTS-C and GHK-Cu vials on a glass stand",
@@ -212,7 +285,28 @@
     "disclaimer": "For laboratory planning only—not medical advice, dosing guidance, or instructions for human or animal use.",
     "footerNote": "Pair with",
     "bacLink": "bacteriostatic water",
-    "footerNoteAfter": " and always cross-check with your laboratory protocol and published COA."
+    "footerNoteAfter": " and always cross-check with your laboratory protocol and published COA.",
+    "guide": {
+      "eyebrow": "Reconstitution guide",
+      "titleLead": "How to",
+      "titleAccent": "Reconstitute",
+      "lead": "Follow these simple steps to properly prepare your peptides for research.",
+      "step": "Step",
+      "steps": [
+        {
+          "title": "Swab the vial",
+          "body": "Wipe the stopper with alcohol."
+        },
+        {
+          "title": "Draw BAC water",
+          "body": "Pull 1–2 mL slowly."
+        },
+        {
+          "title": "Inject & swirl",
+          "body": "Add to peptide; do not shake."
+        }
+      ]
+    }
   },
   "landing": {
     "skipCategories": "Skip to categories",
@@ -402,7 +496,9 @@
       "submitFailed": "Could not save your review. Try again in a moment.",
       "signInPrompt": "Sign in to leave a verified review.",
       "signInLink": "Sign in",
-      "anonymous": "Verified customer"
+      "anonymous": "Verified customer",
+      "showMore": "Show more reviews ({count} left)",
+      "showing": "Showing {shown} of {total}"
     },
     "specHeading": "Product information",
     "productAbout": "About this compound",
@@ -518,7 +614,9 @@
         "question": "Do you ship across the European Union?",
         "answer": "Yes. Orders ship from within the EU to all 27 member states with tracked delivery, usually within 24–48 hours of a paid order placed before 2 pm CET."
       }
-    ]
+    ],
+    "needHelp": "Need more help?",
+    "contactUs": "Contact us"
   },
   "contact": {
     "title": "Contact",
@@ -531,7 +629,17 @@
     "send": "Send message",
     "sending": "Sending…",
     "sent": "Message sent. We'll get back to you shortly.",
-    "error": "Could not send your message. Please try again."
+    "error": "Could not send your message. Please try again.",
+    "chat": "Chat",
+    "replyNote": "We reply within one business day",
+    "formSubmitted": "Form submitted",
+    "formThanks": "Thanks — we received your enquiry. Our team will get in touch with you soon.",
+    "sendAnother": "Send another message",
+    "sendHeading": "Send a message",
+    "sendLede": "Tell us about an order, COA, or compound — we’ll reply by email.",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@email.com",
+    "messagePlaceholder": "How can we help?"
   },
   "about": {
     "meta": {

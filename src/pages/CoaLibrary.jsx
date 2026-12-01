@@ -119,7 +119,7 @@ export default function CoaLibrary() {
           <ul className="coa-list coa-list--register">
             {visible.map((certificate) => (
               <li key={certificate.id}>
-                <CertificateCard certificate={certificate} variant="register" />
+                <CertificateCard certificate={certificate} variant="compact" />
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, supabase, supabasePublic } from './supabase'
+import { REVIEW_LOAD_TEST_COUNT, loadTestReviews } from './review-load-test'
 
 /** Only show catalogue / header ratings when average is above this (e.g. 4.7). */
 export const MIN_PUBLIC_REVIEW_AVG = 4.7
@@ -43,6 +44,10 @@ export async function fetchReviewSummaries() {
 
 /** @returns {Promise<Array<{ id: string, user_name: string, rating: number, body: string, created_at: string, user_id: string }>>} */
 export async function fetchProductReviews(productId) {
+  if (REVIEW_LOAD_TEST_COUNT && productId) {
+    await new Promise((resolve) => setTimeout(resolve, 350))
+    return loadTestReviews(productId)
+  }
   if (!productId || !isSupabaseConfigured || !supabasePublic) return []
 
   const { data, error } = await supabasePublic

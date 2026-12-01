@@ -61,7 +61,8 @@
 
   .home-quality__lead,
   .home-quality__grid,
-  .home-quality__calc {
+  .home-quality__calc,
+  .home-quality__guide {
     width: 100%;
     max-width: 1040px;
     margin-inline: auto;

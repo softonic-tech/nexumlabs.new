@@ -2,9 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useReviews } from '../context/ReviewsContext'
-import { fetchProductReviews, upsertProductReview, publicReviewSummary } from '../lib/reviews'
+import { fetchProductReviews, upsertProductReview } from '../lib/reviews'
+import { PREVIEW_REVIEWS } from '../lib/preview-reviews'
 import { useLocale, useT } from '../i18n/LocaleContext'
 import StarRating from './StarRating'
+
+const REVIEWS_PAGE_SIZE = 10
 
 function formatReviewDate(iso, locale) {
   if (!iso) return ''
@@ -37,17 +40,26 @@ export default function ProductReviews({ productId, compound = '', className = '
   const [rating, setRating] = useState(5)
   const [body, setBody] = useState('')
 
+  const [shown, setShown] = useState(REVIEWS_PAGE_SIZE)
+
+  const visibleRows = !loading && rows.length === 0 ? PREVIEW_REVIEWS : rows
+  const pageRows = visibleRows.slice(0, shown)
+  const remaining = visibleRows.length - pageRows.length
+
+  useEffect(() => {
+    setShown(REVIEWS_PAGE_SIZE)
+  }, [productId])
+
   const summary = useMemo(() => {
-    const fromCtx = getSummary(productId)
+    const fromCtx = rows.length ? getSummary(productId) : null
     if (fromCtx?.count) return fromCtx
-    if (!rows.length) return null
-    const sum = rows.reduce((s, r) => s + (Number(r.rating) || 0), 0)
-    const raw = {
-      count: rows.length,
-      avg: Math.round((sum / rows.length) * 10) / 10,
+    if (!visibleRows.length) return null
+    const sum = visibleRows.reduce((s, r) => s + (Number(r.rating) || 0), 0)
+    return {
+      count: visibleRows.length,
+      avg: Math.round((sum / visibleRows.length) * 10) / 10,
     }
-    return publicReviewSummary(raw)
-  }, [getSummary, productId, rows])
+  }, [getSummary, productId, rows.length, visibleRows])
 
   const displayAvg = summary?.avg ?? 0
   const displayCount = summary?.count ?? 0
@@ -111,7 +123,7 @@ export default function ProductReviews({ productId, compound = '', className = '
     await Promise.all([loadReviews(), reloadSummaries()])
   }
 
-  if (!configured || !productId) return null
+  if (!productId) return null
 
   return (
     <section
@@ -139,18 +151,41 @@ export default function ProductReviews({ productId, compound = '', className = '
       {loading ? (
         <p className="product-reviews__loading">{t('shop.loading')}</p>
       ) : (
-        <ul className="product-reviews__list">
-          {rows.map((r) => (
-            <li key={r.id} className="product-reviews__item">
-              <div className="product-reviews__meta">
-                <StarRating value={r.rating} showValue={false} size="sm" />
-                <strong>{r.user_name || copy.anonymous}</strong>
-                <time dateTime={r.created_at}>{formatReviewDate(r.created_at, locale)}</time>
-              </div>
-              <p className="product-reviews__body">{r.body}</p>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="product-reviews__list">
+            {pageRows.map((r) => (
+              <li key={r.id} className="product-reviews__item">
+                <div className="product-reviews__meta">
+                  <StarRating value={r.rating} showValue={false} size="sm" />
+                  <strong>{r.user_name || copy.anonymous}</strong>
+                  <time dateTime={r.created_at}>{formatReviewDate(r.created_at, locale)}</time>
+                </div>
+                <p className="product-reviews__body">{r.body}</p>
+              </li>
+            ))}
+          </ul>
+          {visibleRows.length > REVIEWS_PAGE_SIZE ? (
+            <div className="product-reviews__more">
+              <p className="product-reviews__more-count">
+                {(copy.showing || 'Showing {shown} of {total}')
+                  .replace('{shown}', String(pageRows.length))
+                  .replace('{total}', String(visibleRows.length))}
+              </p>
+              {remaining > 0 ? (
+                <button
+                  type="button"
+                  className="product-reviews__more-btn"
+                  onClick={() => setShown((n) => n + REVIEWS_PAGE_SIZE)}
+                >
+                  {(copy.showMore || 'Show more reviews ({count} left)').replace(
+                    '{count}',
+                    String(remaining),
+                  )}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </>
       )}
 
       <div className="product-reviews__form-wrap">

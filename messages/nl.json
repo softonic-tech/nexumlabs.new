@@ -37,7 +37,83 @@
       "signIn": "Inloggen",
       "signOut": "Uitloggen",
       "greeting": "Hoi {name}",
-      "dashboard": "Naar dashboard"
+      "dashboard": "Naar dashboard",
+      "mfaTipBody": "Extra bescherming? Zet tweestapsverificatie aan bij Beveiliging. Je kunt dit overslaan: het is optioneel.",
+      "mfaTipDismiss": "Niet nu",
+      "mfaTipEnable": "2FA inschakelen",
+      "mfaTipTitle": "Bescherm je account",
+      "securityLede": "Wachtwoord en optionele tweestapsverificatie.",
+      "securityTitle": "Beveiliging",
+      "twoFactorCode": "Verificatiecode",
+      "twoFactorConfirm": "Bevestigen en inschakelen",
+      "twoFactorConfirming": "Bevestigen…",
+      "twoFactorDisable": "2FA uitzetten",
+      "twoFactorDisabledMsg": "Tweestapsverificatie is uitgezet.",
+      "twoFactorEnable": "Authenticator inschakelen",
+      "twoFactorEnabledMsg": "Tweestapsverificatie staat aan. Bij de volgende aanmelding vragen we om een code.",
+      "twoFactorHelp": "Optioneel. Na het inloggen met je wachtwoord bevestig je met een code uit een authenticator-app (Google Authenticator, Authy, 1Password).",
+      "twoFactorOff": "Uit",
+      "twoFactorOn": "Aan",
+      "twoFactorPreparing": "Voorbereiden…",
+      "twoFactorTitle": "Tweestapsverificatie",
+      "kicker": "Je account",
+      "points": "Punten",
+      "ordersStat": "Bestellingen",
+      "ordersLede": "Bestellingen geplaatst terwijl je was ingelogd.",
+      "continueShopping": "Verder winkelen",
+      "loadingOrders": "Bestellingen laden",
+      "loadingAccount": "Account laden",
+      "noOrders": "Nog geen bestellingen",
+      "noOrdersBody": "Als je afrekent terwijl je bent ingelogd, verschijnen je bestellingen hier.",
+      "browseShop": "Naar de shop",
+      "viewConfirmation": "Bevestiging bekijken",
+      "profileTitle": "Profiel en verzending",
+      "profileLede": "Opgeslagen zodat de volgende checkout sneller gaat.",
+      "fullName": "Volledige naam",
+      "phone": "Telefoon",
+      "address1": "Adresregel 1",
+      "address2": "Adresregel 2",
+      "optional": "optioneel",
+      "city": "Plaats",
+      "postcode": "Postcode",
+      "saving": "Opslaan…",
+      "saveProfile": "Profiel opslaan",
+      "profileSaved": "Profiel opgeslagen",
+      "profileSavedDetail": "Je gegevens zijn bijgewerkt.",
+      "profileSaveFailed": "Profiel kon niet worden opgeslagen",
+      "password": "Wachtwoord",
+      "passwordHelp": "Werk het wachtwoord bij waarmee je inlogt.",
+      "changePassword": "Wachtwoord wijzigen",
+      "signOutTitle": "Uitloggen?",
+      "signOutMessage": "Je kunt altijd opnieuw inloggen met je e-mail en wachtwoord.",
+      "staySignedIn": "Ingelogd blijven",
+      "signedOut": "Uitgelogd",
+      "fallbackName": "Onderzoeker",
+      "accountSections": "Accountsecties",
+      "tabOrders": "Bestellingen",
+      "tabProfile": "Profiel",
+      "tabSecurity": "Beveiliging",
+      "secretLabel": "Geheim",
+      "qrAlt": "QR-code van de authenticator",
+      "authenticator": "Authenticator",
+      "invalidCode": "Ongeldige code",
+      "twoFactorOffFailed": "2FA kon niet worden uitgezet",
+      "twoFactorOffTitle": "Tweestapsverificatie uitzetten?",
+      "twoFactorOffMessage": "Je account vraagt dan alleen nog om e-mail en wachtwoord.",
+      "twoFactorOffConfirm": "2FA uitzetten",
+      "twoFactorKeep": "Aan laten",
+      "twoFactorOffToast": "2FA uitgezet",
+      "twoFactorOnToast": "2FA ingeschakeld",
+      "twoFactorOnToastDetail": "Bij de volgende aanmelding vragen we om een authenticatorcode.",
+      "ordersLoadFailed": "Bestellingen konden niet worden geladen.",
+      "mfaStartTitle": "Tweestapsverificatie inschakelen?",
+      "mfaStartMessage": "Je scant een QR-code met een authenticator-app. Daarna vraagt het inloggen om een code van 6 cijfers.",
+      "continueLabel": "Doorgaan",
+      "cancelLabel": "Annuleren",
+      "mfaPreparing": "Authenticator voorbereiden…",
+      "mfaStartFailed": "2FA kon niet worden gestart",
+      "mfaScanTitle": "Scan de QR-code",
+      "mfaScanMessage": "Vul daarna de 6-cijferige code in om 2FA af te ronden."
     },
     "addToCart": "In winkelwagen",
     "checkout": "Verder naar afrekenen",
@@ -56,7 +132,7 @@
       "about": "Over ons",
       "labStandards": "Labstandaarden",
       "coa": "Certificaten",
-      "calculator": "Calculator",
+      "calculator": "Rekenmachine",
       "shipping": "Verzending en levering",
       "allProducts": "Alle producten",
       "signIn": "Inloggen",
@@ -69,10 +145,20 @@
       "cognitive": "Cognitief",
       "glp": "GLP-onderzoek",
       "supplies": "Labbenodigdheden",
-      "longevity": "Longevity",
+      "longevity": "Levensduur",
       "recovery": "Herstel",
       "stacks": "Bundels",
       "skincare": "Huidverzorging"
+    },
+    "countries": {
+      "BE": "België",
+      "FR": "Frankrijk",
+      "DE": "Duitsland",
+      "IT": "Italië",
+      "LU": "Luxemburg",
+      "NL": "Nederland",
+      "PT": "Portugal",
+      "ES": "Spanje"
     }
   },
   "footer": {
@@ -86,7 +172,7 @@
     "bestSellers": "Bestsellers",
     "contact": "Contact",
     "faq": "FAQ",
-    "calculator": "Calculator",
+    "calculator": "Rekenmachine",
     "shipping": "Verzending en levering",
     "returns": "Retourneren",
     "privacy": "Privacy",
@@ -120,6 +206,11 @@
       }
     ],
     "bannerTitle": "Premium peptiden in heel Europa",
+    "bannerTitleLines": [
+      "Premium",
+      "peptiden in",
+      "heel Europa"
+    ],
     "bannerLede": "Precisie, zuiverheid en compromisloze normen.",
     "bannerStrong": "Kwaliteit waarop je kunt vertrouwen.",
     "bannerImageAlt": "Nexum Labs-flacons MOTS-C en GHK-Cu op een glazen voet",
@@ -143,6 +234,33 @@
         "title": "Concentratie",
         "body": "Controleer of het rapport een hoeveelheid per vial of per volume vermeldt."
       }
+    ],
+    "quality": {
+      "calculatorCta": "Volledige calculator openen",
+      "calculatorLead": "Plan verdunningsvolume, concentratie en af te nemen volume voor gevriesdroogde vials, afgestemd op je labprotocol.",
+      "calculatorTitle": "Reconstitutiecalculator",
+      "eyebrow": "Kwaliteitsprogramma",
+      "lead": "Hoogwaardige peptiden met ≥99% zuiverheid. Elke batch getest, elk resultaat geverifieerd.",
+      "title": "HPLC-geverifieerde peptiden",
+      "pillars": [
+        {
+          "kicker": "Zuiverheid en kwaliteit",
+          "body": "Zuiver gemaakt voor onderzoek. Elke batch wordt gevriesdroogd voor stabiliteit en getest op identiteit en zuiverheid, zodat je onderzoek met een schone basis start."
+        },
+        {
+          "kicker": "Normen en tests",
+          "body": "HPLC-geverifieerde identiteit. Nauwkeurig netto peptidegehalte. Batchdossiers die je kunt raadplegen. Schone synthese. Stabiele opslag. Betrouwbare assays, zodat je data standhoudt."
+        },
+        {
+          "kicker": "Betrouwbaarheid",
+          "body": "Materialen van laboratoriumkwaliteit. Gericht op onderzoek. Transparante specificaties. Constante kwaliteit. Support die je onderzoeksworkflow begrijpt."
+        }
+      ]
+    },
+    "trustBar": [
+      "Batchrapporten",
+      "EU-verzending",
+      "Veilig afrekenen"
     ]
   },
   "landing": {
@@ -203,7 +321,7 @@
       },
       {
         "key": "longevity",
-        "title": "Longevity",
+        "title": "Levensduur",
         "body": "Celenergie, NAD-pad en mitochondriaal onderzoek."
       },
       {
@@ -255,9 +373,9 @@
     "fullCatalogue": "Volledige catalogus",
     "researchCatalogue": "Onderzoekscatalogus",
     "lowStock": "Lage voorraad",
-    "volumeBar2Units": "2 units ·",
+    "volumeBar2Units": "2 stuks ·",
     "volumeBar2Save": "5% korting",
-    "volumeBar3Units": "3 units ·",
+    "volumeBar3Units": "3 stuks ·",
     "volumeBar3Save": "10% korting",
     "allProducts": "Alle producten",
     "pageHeading": "Onderzoekspeptiden",
@@ -280,7 +398,7 @@
     "complianceTitle": "Voor het lab.",
     "complianceEm": "Niet voor menselijk gebruik.",
     "sortFeatured": "Uitgelicht",
-    "sortBestsellers": "Bestsellers",
+    "sortBestsellers": "Bestverkocht",
     "sortPriceAsc": "Prijs ↑",
     "sortPriceDesc": "Prijs ↓",
     "sortName": "Naam A–Z",
@@ -296,7 +414,7 @@
     "researchUseOnly": "Alleen voor onderzoek",
     "viewCoaShort": "Bekijk COA",
     "viewCertificateCoa": "Certificaat van analyse bekijken",
-    "perVial": "per vial",
+    "perVial": "per flacon",
     "labVerified": "Lab geverifieerd",
     "hplcTested": "HPLC getest",
     "bundleSave": "Bundel & bespaar",
@@ -345,7 +463,53 @@
     "assureCoaTitle": "COA per batch",
     "assureCoaEm": "Lees elk gepubliceerd rapport samen met de monsternaam, het partijnummer en de l",
     "assurePayTitle": "Veilig afrekenen",
-    "assurePayEm": "Whop-checkout"
+    "assurePayEm": "Whop-checkout",
+    "pdpAlcoholWipes": "Alcoholdoekjes",
+    "pdpBacNoThanks": "Nee, bedankt",
+    "pdpBacWaterTitle": "Bacteriostatisch water",
+    "pdpBestPrice": "Beste prijs",
+    "pdpCompleteOrder": "Maak je bestelling compleet",
+    "pdpCompleteOrderOptional": "Optioneel",
+    "pdpExtraDiscount": "Extra korting",
+    "pdpExtraDiscountHint": "Tik om te kiezen",
+    "pdpExtraOff": "Extra {pct}% korting",
+    "pdpPerUnit": "/ stuk",
+    "pdpPromoBanner": "",
+    "pdpUnits1": "1 stuk",
+    "pdpUnits2": "2 stuks",
+    "pdpUnits3": "3 stuks",
+    "promoBlackMonth": "🎁 Black Month 2×1 — koop 1, krijg 2. Het gratis stuk gaat automatisch in je winkelwagen.",
+    "reviews": {
+      "heading": "Klantbeoordelingen",
+      "basedOn": "Gebaseerd op {count} beoordelingen",
+      "empty": "Nog geen beoordelingen — deel als eerste je ervaring.",
+      "readLink": "Beoordelingen lezen",
+      "writeTitle": "Schrijf een beoordeling",
+      "updateTitle": "Werk je beoordeling bij",
+      "ratingLabel": "Je score",
+      "bodyLabel": "Je beoordeling",
+      "bodyPlaceholder": "Wat viel op aan kwaliteit, verpakking of je onderzoeksworkflow?",
+      "bodyRequired": "Voeg een paar woorden toe voordat je verstuurt.",
+      "submit": "Beoordeling plaatsen",
+      "submitUpdate": "Wijzigingen opslaan",
+      "submitting": "Opslaan…",
+      "submitThanks": "Bedankt — je beoordeling staat live.",
+      "submitFailed": "Je beoordeling kon niet worden opgeslagen. Probeer het zo opnieuw.",
+      "signInPrompt": "Log in om een geverifieerde beoordeling achter te laten.",
+      "signInLink": "Inloggen",
+      "anonymous": "Geverifieerde klant",
+      "showMore": "Meer beoordelingen tonen (nog {count})",
+      "showing": "{shown} van {total} getoond"
+    },
+    "promoBlackMonthHome": {
+      "enabled": true,
+      "limitedOffer": "BEPERKTE AANBIEDING",
+      "headline": "Eén kopen. Eén gratis.",
+      "subtitle": "Op alle producten",
+      "ratio": "2×1",
+      "cta": "Bekijk de aanbieding →",
+      "until": "Tot 17 december · 23:59"
+    }
   },
   "blog": {
     "homeEyebrow": "Blog",
@@ -405,11 +569,13 @@
         "question": "Verzenden jullie naar de hele Europese Unie?",
         "answer": "Ja. Bestellingen worden vanuit de EU verzonden naar alle 27 lidstaten met tracking, meestal binnen 24–48 uur na betaling voor bestellingen geplaatst vóór 14:00 CET."
       }
-    ]
+    ],
+    "needHelp": "Meer hulp nodig?",
+    "contactUs": "Neem contact op"
   },
   "contact": {
     "title": "Contact",
-    "eyebrow": "Support",
+    "eyebrow": "Ondersteuning",
     "heading": "Neem contact met ons op",
     "intro": "Vragen over een verbinding, een bestelling of een COA? We reageren snel.",
     "name": "Naam",
@@ -418,7 +584,17 @@
     "send": "Bericht versturen",
     "sending": "Versturen…",
     "sent": "Bericht verstuurd. We nemen snel contact met je op.",
-    "error": "Je bericht kon niet worden verstuurd. Probeer het opnieuw."
+    "error": "Je bericht kon niet worden verstuurd. Probeer het opnieuw.",
+    "chat": "Chat",
+    "replyNote": "We antwoorden binnen één werkdag",
+    "formSubmitted": "Formulier verzonden",
+    "formThanks": "Bedankt. We hebben je bericht ontvangen en nemen snel contact op.",
+    "sendAnother": "Nog een bericht sturen",
+    "sendHeading": "Stuur een bericht",
+    "sendLede": "Vertel ons over een bestelling, een COA of een verbinding. We antwoorden per e-mail.",
+    "namePlaceholder": "Je naam",
+    "emailPlaceholder": "jij@email.com",
+    "messagePlaceholder": "Hoe kunnen we helpen?"
   },
   "about": {
     "meta": {
@@ -493,6 +669,29 @@
     "freeShipping": {
       "remaining": "Nog {amount} tot gratis verzending",
       "qualified": "Gratis verzending"
+    },
+    "checkoutShort": "Afrekenen",
+    "promoBlackMonth": "Black Month 2×1 — koop 1, krijg 2 op geldige producten",
+    "saving": "Je bespaart {amount}",
+    "shippingTaxNote": "Verzending en belastingen worden bij het afrekenen berekend",
+    "subtotal": "Subtotaal",
+    "suggestSave": "Bespaar {pct}% ({amount})",
+    "suggestTitle": "Misschien heb je ook nodig:",
+    "yourCart": "Je winkelwagen",
+    "deals": {
+      "appliedBadge": "Toegepast",
+      "heading": "Aanbiedingen op je bestelling",
+      "hintBadge": "Ontgrendel",
+      "lineActive": "{label}: {pct}% extra korting",
+      "lineHint": "{label}: koop er nog {count} voor {pct}% korting",
+      "promoLabel": "Korting"
+    },
+    "progress": {
+      "freeBacQualified": "Gratis BAC-water ontgrendeld",
+      "freeBacRemaining": "Nog {amount} tot gratis BAC-water",
+      "freeBacWater": "Gratis BAC-water",
+      "freeShipping": "Gratis verzending",
+      "label": "Bestelvoordelen"
     }
   },
   "checkout": {
@@ -621,12 +820,97 @@
       },
       "transitRange": "{min}–{max} dagen",
       "transitSingle": "{days, plural, one {# dag} other {# dagen}}"
+    },
+    "flow": {
+      "ackLabel": "Ik bevestig dat ik 18 jaar of ouder ben en dat deze bestelling alleen voor laboratoriumonderzoek is, niet voor menselijke consumptie.",
+      "ackRequired": "Bevestig dat je 18+ bent en dat de bestelling alleen voor laboratoriumonderzoek is.",
+      "back": "Terug",
+      "cancelled": "De betaling is geannuleerd. Je gegevens staan er nog.",
+      "cardDetails": "Kaartgegevens",
+      "cardError": "Controleer je kaartgegevens en probeer het opnieuw.",
+      "cardHeading": "Betalen met kaart",
+      "cartHeading": "Je winkelwagen",
+      "continueDetails": "Verder naar gegevens",
+      "continuePayment": "Verder naar betaling",
+      "continueToCard": "Verder naar kaart · {total}",
+      "deliveryHeading": "Bezorgmethode",
+      "deliveryNotes": "Bezorgnotities",
+      "deliveryNotesPlaceholder": "Toegang tot het gebouw, deurcode of achterlaten bij de receptie",
+      "elementsNote": "Kaartbetaling blijft op deze pagina via Stripe. We zien of bewaren je kaartnummer nooit.",
+      "eyebrow": "Veilig afrekenen",
+      "freeShippingOnOrder": "Gratis verzending ontgrendeld voor deze bestelling.",
+      "freeShippingRemaining": "Voeg nog {amount} toe voor gratis verzending.",
+      "freeShippingUnlocked": "Gratis expresverzending ontgrendeld.",
+      "fullName": "Volledige naam",
+      "keepBrowsing": "Verder winkelen",
+      "lead": "Je gegevens en verzending, daarna betalen met kaart. Verzending is al gekozen — wijzig die alleen als je dat wilt.",
+      "legalBody": "Deze materialen zijn uitsluitend voor laboratoriumonderzoek. Het zijn geen geneesmiddelen, niet voor menselijk of diergeneeskundig gebruik, en er worden geen doseer- of therapeutische claims gedaan.",
+      "legalHeading": "18+ · Alleen onderzoeksgebruik",
+      "loyaltyPoints": "Je verdient {points} loyaliteitspunten.",
+      "orderFailed": "De bestelling kon niet worden geplaatst. Probeer het opnieuw.",
+      "orderReady": "Bestelling {orderId} is klaar — vul je kaart in om te betalen.",
+      "payNow": "Betaal {amount}",
+      "paymentBody": "Plaats je bestelling en maak het totaal over met je bestelreferentie. We pakken in zodra de betaling binnen is, meestal binnen één werkdag.",
+      "paymentFailed": "Betaling mislukt. Probeer het opnieuw.",
+      "paymentHeading": "Bankoverschrijving",
+      "paymentMethod": "Bankoverschrijving",
+      "placeOrder": "Betaal {total}",
+      "preparingCard": "Veilige kaartbetaling voorbereiden…",
+      "processingPayment": "Betaling verwerken…",
+      "reviewHeading": "Verzenden naar",
+      "steps": {
+        "cart": "Winkelwagen",
+        "details": "Gegevens",
+        "payment": "Betaling"
+      },
+      "stripeMissing": "Kaartbetaling is nog niet ingesteld. Voeg VITE_STRIPE_PUBLISHABLE_KEY toe en start de Stripe-backend.",
+      "stripeNote": "Vul je kaart op deze pagina in. We slaan je kaartnummer nooit op.",
+      "submitting": "Veilige kaartbetaling voorbereiden…",
+      "summaryCompact": "Totaal",
+      "title": "Afrekenen",
+      "validation": {
+        "country": "Kies een land.",
+        "email": "Vul een geldig e-mailadres in.",
+        "line1": "Vul een straatadres in.",
+        "name": "Vul de naam van de ontvanger in.",
+        "phone": "Vul een telefoonnummer in.",
+        "postcode": "Vul een postcode in.",
+        "suburb": "Vul een plaats in."
+      }
+    },
+    "confirm": {
+      "backCatalogue": "Terug naar de catalogus",
+      "copied": "Gekopieerd",
+      "copy": "Kopiëren",
+      "emailFailed": " Bewaar deze pagina — we konden de bevestigingsmail niet versturen. De gegevens staan hieronder.",
+      "emailFailedDetail": " Bewaar deze pagina — we konden de bevestigingsmail niet versturen ({detail}). De gegevens staan hieronder.",
+      "emailSent": " We hebben de betaalgegevens gemaild naar {email}.",
+      "eyebrow": "Bestelling ontvangen",
+      "labels": {
+        "accountName": "Rekeningnaam",
+        "accountNumber": "Rekeningnummer",
+        "amount": "Bedrag",
+        "bsb": "BSB",
+        "payId": "PayID / referentie-e-mail",
+        "reference": "Referentie"
+      },
+      "loadingPayment": "Betaalgegevens laden…",
+      "nextHeading": "Wat er nu gebeurt",
+      "payHeading": "Betalen via overschrijving",
+      "payIntro": "We hebben de kaartbetaling nog niet bevestigd. Als je Stripe sloot voordat je betaalde, ga terug naar de checkout en probeer het opnieuw. Betaal dezelfde bestelling niet twee keer.",
+      "referenceLead": "Je bestelreferentie is {orderId}. ",
+      "savePage": " Bewaar deze pagina voor je betaalgegevens.",
+      "shippingTo": "Verzenden naar",
+      "step1": "We bevestigen de overschrijving, meestal binnen één werkdag.",
+      "step2": "Je bestelling gaat naar verwerking en wordt discreet verpakt.",
+      "title": "Bedankt",
+      "titleWithName": "Bedankt, {name}."
     }
   },
   "coa": {
     "eyebrow": "Kwaliteitscontrole en analyse",
     "title": "Analysecertificaten per batch",
-    "pageTitle": "Certificates of Analysis",
+    "pageTitle": "Analysecertificaten",
     "heroLede": "Vind uw batchrapport en verifieer het rechtstreeks bij het testlaboratorium.",
     "searchPlaceholder": "Zoek op product of batchnummer",
     "viewPdf": "PDF bekijken",
@@ -639,7 +923,7 @@
     "productLabel": "Product",
     "fields": {
       "sample": "Monster",
-      "lot": "Batch",
+      "lot": "Partij",
       "purity": "Gemeten zuiverheid",
       "laboratory": "Laboratorium",
       "verificationKey": "Verificatiecode"
@@ -749,8 +1033,10 @@
       "validation": "Controleer de gegevens in het formulier en probeer het opnieuw.",
       "captcha": "We konden niet verifiëren dat je een mens bent. Herlaad de pagina en probeer het opnieuw.",
       "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
-      "generic": "We konden je registratie niet afronden. Probeer het opnieuw."
-    }
+      "generic": "We konden je registratie niet afronden. Probeer het opnieuw.",
+      "passwordMismatch": "De wachtwoorden komen niet overeen."
+    },
+    "successNext": "Na bevestiging log je in om je profiel en bestellingen te openen."
   },
   "legal": {
     "terms": {
@@ -945,7 +1231,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Not for human or veterinary consumption."
+              "text": "Niet voor menselijke of diergeneeskundige consumptie."
             },
             {
               "type": "paragraph",
@@ -969,7 +1255,7 @@
             },
             {
               "type": "paragraph",
-              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+              "text": "Deze uitspraken zijn niet beoordeeld door de Food and Drug Administration (FDA)."
             }
           ]
         },
@@ -1070,7 +1356,7 @@
             },
             {
               "type": "paragraph",
-              "text": "IN NO EVENT SHALL NEXUM LABS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+              "text": "NEXUM LABS IS IN GEEN GEVAL AANSPRAKELIJK VOOR INDIRECTE, INCIDENTELE, BIJZONDERE, GEVOLG- OF PUNITIEVE SCHADE, VOOR ZOVER TOEGESTAAN DOOR HET TOEPASSELIJKE RECHT."
             },
             {
               "type": "paragraph",
@@ -1096,7 +1382,7 @@
             },
             {
               "type": "paragraph",
-              "text": "NEXUM LABS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, TO THE EXTENT PERMITTED BY APPLICABLE LAW."
+              "text": "NEXUM LABS WIJST ALLE GARANTIES AF, UITDRUKKELIJK OF STILZWIJGEND, WAARONDER GARANTIES VAN VERKOOPBAARHEID EN GESCHIKTHEID VOOR EEN BEPAALD DOEL, VOOR ZOVER TOEGESTAAN DOOR HET TOEPASSELIJKE RECHT."
             },
             {
               "type": "paragraph",
@@ -1169,7 +1455,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The parties may agree to resolve an eligible dispute through binding arbitration, subject to applicable mandatory law."
+              "text": "Partijen kunnen overeenkomen een geschil te beslechten via bindende arbitrage, met inachtneming van dwingend recht."
             }
           ]
         },
@@ -1593,7 +1879,7 @@
               "type": "callout",
               "variant": "note",
               "title": "Wettelijke mededeling · Verenigde Staten",
-              "text": "These statements have not been evaluated by the Food and Drug Administration (FDA)."
+              "text": "Deze uitspraken zijn niet beoordeeld door de Food and Drug Administration (FDA)."
             },
             {
               "type": "paragraph",
@@ -2117,5 +2403,50 @@
     "order": "Hoi Nexum Labs, ik heb een vraag over mijn bestelling.",
     "shipment": "Hoi Nexum Labs, ik heb een vraag over mijn zending.",
     "coa": "Hoi Nexum Labs, ik wil het COA voor"
+  },
+  "calculator": {
+    "bacLink": "bacteriostatisch water",
+    "bacWater": "BAC-water",
+    "cardSubtitle": "Bereken je dosering eenvoudig",
+    "cardTitle": "Reconstitutiecalculator",
+    "concMg": "Concentratie",
+    "desiredDose": "Gewenste dosis",
+    "disclaimer": "Alleen voor laboratoriumplanning — geen medisch advies, doseerbegeleiding of instructie voor menselijk of dierlijk gebruik.",
+    "dosesUnit": "doses",
+    "drawVolume": "Af te nemen volume",
+    "eyebrow": "Laboratoriumtools",
+    "footerNote": "Gebruik samen met",
+    "footerNoteAfter": " en controleer altijd met je labprotocol en het gepubliceerde COA.",
+    "lead": "Schat concentratie, af te nemen volume en spuiteenheden bij het reconstitueren van gevriesdroogde peptiden met bacteriostatisch water.",
+    "metaDescription": "Schat concentratie, af te nemen volume en U-100-spuiteenheden bij het reconstitueren van gevriesdroogde onderzoekspeptiden.",
+    "metaTitle": "Peptide-reconstitutiecalculator",
+    "onSyringe": "Op de spuit",
+    "peptideAmount": "Peptidehoeveelheid",
+    "quickPresets": "Snelle voorinstellingen",
+    "skip": "Naar de calculator",
+    "title": "Reconstitutiecalculator",
+    "totalDoses": "Totaal aantal doses",
+    "unitsLabel": "eenheden",
+    "guide": {
+      "eyebrow": "Reconstitutiegids",
+      "titleLead": "Hoe te",
+      "titleAccent": "reconstitueren",
+      "lead": "Volg deze eenvoudige stappen om je peptiden correct voor onderzoek voor te bereiden.",
+      "step": "Stap",
+      "steps": [
+        {
+          "title": "Reinig de vial",
+          "body": "Veeg de stop af met alcohol."
+        },
+        {
+          "title": "Trek BAC-water op",
+          "body": "Trek langzaam 1–2 mL op."
+        },
+        {
+          "title": "Injecteer en zwenk",
+          "body": "Voeg toe aan het peptide; niet schudden."
+        }
+      ]
+    }
   }
 }

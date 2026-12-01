@@ -3,6 +3,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useT } from '../i18n/LocaleContext'
 import { tDefault } from '../i18n/translate'
 import PeptideCalculatorWidget from '../components/PeptideCalculatorWidget'
+import ReconstitutionGuide from '../components/ReconstitutionGuide'
 
 export default function PeptideCalculator() {
   const t = useT()
@@ -26,6 +27,7 @@ export default function PeptideCalculator() {
           <span aria-current="page">{ts('title', 'Reconstitution calculator')}</span>
         </nav>
         <PeptideCalculatorWidget idPrefix="calc-page" showHeader />
+        <ReconstitutionGuide />
         <p className="calculator-page__footer-note">
           {ts('footerNote', 'Pair with')}{' '}
           <Link to="/products/bac-water">{ts('bacLink', 'bacteriostatic water')}</Link>

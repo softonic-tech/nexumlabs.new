@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext'
 import { useFeedback } from '../context/FeedbackContext'
 import { fetchMyOrders } from '../lib/account'
 import { money } from '../lib/pricing'
-import { useT } from '../i18n/LocaleContext'
-import { EU_COUNTRIES } from '../lib/eu-countries'
+import { useLocale, useT } from '../i18n/LocaleContext'
+import { localizeCountries } from '../lib/eu-countries'
 import { AccountOrdersSkeleton, AccountPageSkeleton } from '../components/Skeleton'
 
 const TABS = ['orders', 'profile', 'security']
@@ -40,6 +40,7 @@ function initials(name, email) {
 
 export default function Account() {
   const t = useT()
+  const { locale } = useLocale()
   const acct = t('common.account')
 
   useDocumentMeta({
@@ -115,7 +116,7 @@ export default function Account() {
         }
       })
       .catch((err) => {
-        if (!cancelled) setOrdersError(err.message || 'Could not load orders.')
+        if (!cancelled) setOrdersError(err.message || acct.ordersLoadFailed)
       })
       .finally(() => {
         if (!cancelled) setOrdersLoading(false)
@@ -152,23 +153,22 @@ export default function Account() {
 
   const onStartMfa = async () => {
     const ok = await confirm({
-      title: 'Enable two-factor authentication?',
-      message:
-        'You’ll scan a QR code with an authenticator app. After that, sign-in will ask for a 6-digit code.',
-      confirmLabel: 'Continue',
-      cancelLabel: 'Cancel',
+      title: acct.mfaStartTitle,
+      message: acct.mfaStartMessage,
+      confirmLabel: acct.continueLabel,
+      cancelLabel: acct.cancelLabel,
     })
     if (!ok) return
 
     setMfaError('')
     setMfaMsg('')
     setMfaBusy(true)
-    toast({ type: 'info', title: 'Preparing authenticator…', duration: 2500 })
+    toast({ type: 'info', title: acct.mfaPreparing, duration: 2500 })
     const result = await enrollTotp()
     setMfaBusy(false)
     if (!result.ok) {
       setMfaError(result.error)
-      toast({ type: 'error', title: 'Could not start 2FA', message: result.error })
+      toast({ type: 'error', title: acct.mfaStartFailed, message: result.error })
       return
     }
     setEnrollFactorId(result.factorId)
@@ -177,8 +177,8 @@ export default function Account() {
     setEnrollCode('')
     toast({
       type: 'success',
-      title: 'Scan the QR code',
-      message: 'Then enter the 6-digit code to finish enabling 2FA.',
+      title: acct.mfaScanTitle,
+      message: acct.mfaScanMessage,
     })
   }
 
@@ -202,7 +202,7 @@ export default function Account() {
     setMfaBusy(false)
     if (!result.ok) {
       setMfaError(result.error)
-      toast({ type: 'error', title: 'Invalid code', message: result.error })
+      toast({ type: 'error', title: acct.invalidCode, message: result.error })
       return
     }
     setEnrollFactorId('')
@@ -217,18 +217,18 @@ export default function Account() {
     await refreshMfa()
     toast({
       type: 'success',
-      title: '2FA enabled',
-      message: 'You’ll be asked for an authenticator code on your next sign-in.',
+      title: acct.twoFactorOnToast,
+      message: acct.twoFactorOnToastDetail,
     })
   }
 
   const onDisableMfa = async () => {
     if (!verifiedFactor) return
     const ok = await confirm({
-      title: 'Turn off two-factor authentication?',
-      message: 'Your account will only need email and password to sign in.',
-      confirmLabel: 'Turn off 2FA',
-      cancelLabel: 'Keep it on',
+      title: acct.twoFactorOffTitle,
+      message: acct.twoFactorOffMessage,
+      confirmLabel: acct.twoFactorOffConfirm,
+      cancelLabel: acct.twoFactorKeep,
       danger: true,
     })
     if (!ok) return
@@ -240,18 +240,18 @@ export default function Account() {
     setMfaBusy(false)
     if (!result.ok) {
       setMfaError(result.error)
-      toast({ type: 'error', title: 'Could not turn off 2FA', message: result.error })
+      toast({ type: 'error', title: acct.twoFactorOffFailed, message: result.error })
       return
     }
     setMfaMsg(acct.twoFactorDisabledMsg)
     await refreshMfa()
-    toast({ type: 'success', title: '2FA turned off' })
+    toast({ type: 'success', title: acct.twoFactorOffToast })
   }
 
   if (loading) {
     return (
       <main id="content" className="content-page section-wrap account-page">
-        <AccountPageSkeleton label="Loading account" />
+        <AccountPageSkeleton label={acct.loadingAccount} />
       </main>
     )
   }
@@ -282,28 +282,29 @@ export default function Account() {
     setSaving(false)
     if (!result.ok) {
       setSaveError(result.error)
-      toast({ type: 'error', title: 'Could not save profile', message: result.error })
+      toast({ type: 'error', title: acct.profileSaveFailed, message: result.error })
       return
     }
-    setSaveMsg('Profile saved.')
-    toast({ type: 'success', title: 'Profile saved', message: 'Your details are up to date.' })
+    setSaveMsg(acct.profileSaved)
+    toast({ type: 'success', title: acct.profileSaved, message: acct.profileSavedDetail })
   }
 
   const onSignOut = async () => {
     const ok = await confirm({
-      title: 'Sign out?',
-      message: 'You can sign back in anytime with your email and password.',
-      confirmLabel: 'Sign out',
-      cancelLabel: 'Stay signed in',
+      title: acct.signOutTitle,
+      message: acct.signOutMessage,
+      confirmLabel: acct.signOut,
+      cancelLabel: acct.staySignedIn,
       danger: true,
     })
     if (!ok) return
     await signOut()
-    toast({ type: 'success', title: 'Signed out' })
+    toast({ type: 'success', title: acct.signedOut })
     navigate('/', { replace: true })
   }
 
-  const displayName = profile?.full_name || user.email?.split('@')[0] || 'Researcher'
+  const displayName = profile?.full_name || user.email?.split('@')[0] || acct.fallbackName
+  const countries = localizeCountries(t)
   const avatar = initials(profile?.full_name, user.email)
 
   return (
@@ -314,7 +315,7 @@ export default function Account() {
             {avatar}
           </div>
           <div className="account-identity__text">
-            <p className="account-kicker">Your account</p>
+            <p className="account-kicker">{acct.kicker}</p>
             <h1 className="account-name">{displayName}</h1>
             <p className="account-email">{user.email}</p>
           </div>
@@ -322,11 +323,11 @@ export default function Account() {
 
         <div className="account-top__aside">
           <div className="account-stat">
-            <span>Points</span>
+            <span>{acct.points}</span>
             <strong>{profile?.points ?? 0}</strong>
           </div>
           <div className="account-stat">
-            <span>Orders</span>
+            <span>{acct.ordersStat}</span>
             <strong>{ordersLoading ? '—' : orders.length}</strong>
           </div>
           <button className="account-signout" type="button" onClick={onSignOut}>
@@ -352,14 +353,14 @@ export default function Account() {
         </aside>
       )}
 
-      <nav className="account-tabs" aria-label="Account sections">
+      <nav className="account-tabs" aria-label={acct.accountSections}>
         <button
           type="button"
           className={activeTab === 'orders' ? 'is-active' : undefined}
           aria-current={activeTab === 'orders' ? 'page' : undefined}
           onClick={() => setTab('orders')}
         >
-          Orders
+          {acct.tabOrders}
           {!ordersLoading && orders.length > 0 ? <em>{orders.length}</em> : null}
         </button>
         <button
@@ -368,7 +369,7 @@ export default function Account() {
           aria-current={activeTab === 'profile' ? 'page' : undefined}
           onClick={() => setTab('profile')}
         >
-          Profile
+          {acct.tabProfile}
         </button>
         <button
           type="button"
@@ -376,8 +377,8 @@ export default function Account() {
           aria-current={activeTab === 'security' ? 'page' : undefined}
           onClick={() => setTab('security')}
         >
-          Security
-          {verifiedFactor ? <em className="is-on">On</em> : null}
+          {acct.tabSecurity}
+          {verifiedFactor ? <em className="is-on">{acct.twoFactorOn}</em> : null}
         </button>
       </nav>
 
@@ -385,15 +386,15 @@ export default function Account() {
         <section className="account-panel account-panel--solo" aria-labelledby="account-orders-title">
           <div className="account-panel__head">
             <div>
-              <h2 id="account-orders-title">Orders</h2>
-              <p className="account-panel__lede">Orders placed while you were signed in.</p>
+              <h2 id="account-orders-title">{acct.tabOrders}</h2>
+              <p className="account-panel__lede">{acct.ordersLede}</p>
             </div>
             <Link className="account-btn-secondary" to="/shop">
-              Continue shopping
+              {acct.continueShopping}
             </Link>
           </div>
 
-          {ordersLoading ? <AccountOrdersSkeleton count={3} label="Loading orders" /> : null}
+          {ordersLoading ? <AccountOrdersSkeleton count={3} label={acct.loadingOrders} /> : null}
           {ordersError && (
             <p className="auth-error" role="alert">
               {ordersError}
@@ -401,10 +402,10 @@ export default function Account() {
           )}
           {!ordersLoading && !ordersError && orders.length === 0 && (
             <div className="account-empty">
-              <strong>No orders yet</strong>
-              <p>When you check out while signed in, your orders show up here.</p>
+              <strong>{acct.noOrders}</strong>
+              <p>{acct.noOrdersBody}</p>
               <Link className="account-btn-primary" to="/shop">
-                Browse the shop
+                {acct.browseShop}
               </Link>
             </div>
           )}
@@ -416,7 +417,7 @@ export default function Account() {
                   <div className="account-order-head">
                     <div>
                       <strong>{order.id}</strong>
-                      <span>{new Date(order.created_at).toLocaleDateString('en-GB')}</span>
+                      <span>{new Date(order.created_at).toLocaleDateString(locale)}</span>
                     </div>
                     <div className="account-order-meta">
                       <em>{order.status}</em>
@@ -437,7 +438,7 @@ export default function Account() {
                     </ul>
                   )}
                   <Link className="account-link" to={`/order/${order.id}`}>
-                    View confirmation
+                    {acct.viewConfirmation}
                   </Link>
                 </li>
               ))}
@@ -450,23 +451,23 @@ export default function Account() {
         <section className="account-panel account-panel--solo" aria-labelledby="account-profile-title">
           <div className="account-panel__head">
             <div>
-              <h2 id="account-profile-title">Profile &amp; shipping</h2>
-              <p className="account-panel__lede">Saved for faster checkout next time.</p>
+              <h2 id="account-profile-title">{acct.profileTitle}</h2>
+              <p className="account-panel__lede">{acct.profileLede}</p>
             </div>
           </div>
 
           <form className="account-form" onSubmit={onSave}>
             <div className="account-form__grid">
               <label className="field">
-                <span>Full name</span>
+                <span>{acct.fullName}</span>
                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
               </label>
               <label className="field">
-                <span>Phone</span>
+                <span>{acct.phone}</span>
                 <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
               </label>
               <label className="field account-form__full">
-                <span>Address line 1</span>
+                <span>{acct.address1}</span>
                 <input
                   type="text"
                   value={shipping.line1}
@@ -475,7 +476,7 @@ export default function Account() {
               </label>
               <label className="field account-form__full">
                 <span>
-                  Address line 2 <i>(optional)</i>
+                  {acct.address2} <i>({acct.optional})</i>
                 </span>
                 <input
                   type="text"
@@ -484,7 +485,7 @@ export default function Account() {
                 />
               </label>
               <label className="field">
-                <span>City / suburb</span>
+                <span>{acct.city}</span>
                 <input
                   type="text"
                   value={shipping.suburb}
@@ -500,7 +501,7 @@ export default function Account() {
                   }
                 >
                   <option value="">{t('checkout.form.countryPlaceholder')}</option>
-                  {EU_COUNTRIES.map((st) => (
+                  {countries.map((st) => (
                     <option key={st.value} value={st.value}>
                       {st.label}
                     </option>
@@ -508,7 +509,7 @@ export default function Account() {
                 </select>
               </label>
               <label className="field">
-                <span>Postcode</span>
+                <span>{acct.postcode}</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -528,7 +529,7 @@ export default function Account() {
 
             <div className="account-form__footer">
               <button className="account-btn-primary" type="submit" disabled={saving}>
-                {saving ? 'Saving…' : 'Save profile'}
+                {saving ? acct.saving : acct.saveProfile}
               </button>
             </div>
           </form>
@@ -552,11 +553,11 @@ export default function Account() {
           <div className="account-security-list">
             <article className="account-security-card">
               <div className="account-security-card__text">
-                <h3>Password</h3>
-                <p>Update the password you use to sign in.</p>
+                <h3>{acct.password}</h3>
+                <p>{acct.passwordHelp}</p>
               </div>
               <Link className="account-btn-secondary" to="/update-password">
-                Change password
+                {acct.changePassword}
               </Link>
             </article>
 
@@ -574,16 +575,16 @@ export default function Account() {
               <div className="account-security-card__body">
                 {verifiedFactor && !enrollFactorId && (
                   <p className="auth-banner">
-                    {acct.twoFactorOn} · {verifiedFactor.friendly_name || 'Authenticator'}
+                    {acct.twoFactorOn} · {verifiedFactor.friendly_name || acct.authenticator}
                   </p>
                 )}
 
                 {enrollQr && (
                   <div className="account-mfa-enroll">
-                    <img src={enrollQr} alt="Authenticator QR code" width={180} height={180} />
+                    <img src={enrollQr} alt={acct.qrAlt} width={180} height={180} />
                     {enrollSecret && (
                       <p className="account-muted">
-                        Secret: <code>{enrollSecret}</code>
+                        {acct.secretLabel}: <code>{enrollSecret}</code>
                       </p>
                     )}
                     <form className="account-mfa-form" onSubmit={onConfirmMfa}>

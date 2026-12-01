@@ -135,6 +135,35 @@ body.page-shop .pc-rating-row .star-rating__value {
   color: #21242e;
 }
 
+.product-reviews__more {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: -8px 0 24px;
+}
+
+.product-reviews__more-count {
+  margin: 0;
+  font-size: 13px;
+  color: #878d9a;
+}
+
+.product-reviews__more-btn {
+  padding: 11px 20px;
+  border: 1px solid rgba(43, 47, 217, 0.25);
+  border-radius: 999px;
+  background: #fff;
+  color: #2b2fd9;
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.product-reviews__more-btn:hover {
+  background: #f3f4ff;
+  border-color: rgba(43, 47, 217, 0.45);
+}
+
 .product-reviews__form-wrap {
   padding: 18px;
   border: 1px solid rgba(245, 179, 1, 0.35);

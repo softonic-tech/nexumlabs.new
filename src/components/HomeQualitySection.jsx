@@ -2,6 +2,7 @@ import { useT } from '../i18n/LocaleContext'
 import { tDefault } from '../i18n/translate'
 import Reveal from './motion/Reveal'
 import PeptideCalculatorWidget from './PeptideCalculatorWidget'
+import ReconstitutionGuide from './ReconstitutionGuide'
 
 const PILLAR_ICONS = [
   (
@@ -64,6 +65,8 @@ export default function HomeQualitySection() {
       <div className="home-quality__calc" id="calculator">
         <PeptideCalculatorWidget idPrefix="calc-home" showHeader />
       </div>
+
+      <ReconstitutionGuide id="home-reconstitution-guide" className="home-quality__guide" />
     </section>
   )
 }

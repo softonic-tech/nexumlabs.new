@@ -27,6 +27,7 @@ import './styles/peplab-product-card.css'
 import './styles/product-card-nexum-brand.css'
 import './styles/home-quality.css'
 import './styles/peptide-calculator.css'
+import './styles/reconstitution-guide.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

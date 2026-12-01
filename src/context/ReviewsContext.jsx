@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { fetchReviewSummaries, publicReviewSummary } from '../lib/reviews'
 import { isSupabaseConfigured } from '../lib/supabase'
+import { REVIEW_LOAD_TEST_COUNT, loadTestSummary } from '../lib/review-load-test'
 
 const ReviewsContext = createContext(null)
 
@@ -42,6 +43,7 @@ export function ReviewsProvider({ children }) {
   const getSummary = useCallback(
     (productId) => {
       if (!productId) return null
+      if (REVIEW_LOAD_TEST_COUNT) return publicReviewSummary(loadTestSummary(productId))
       return publicReviewSummary(summaries[productId])
     },
     [summaries],

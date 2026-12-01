@@ -75,7 +75,7 @@ export default function Contact() {
         <div className="contact-layout">
           <aside className="contact-meta">
             <div className="contact-meta__card">
-              <h2>Chat</h2>
+              <h2>{contact.chat}</h2>
               <a className="contact-channel contact-channel--wa" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
                 <span className="contact-channel__icon">
                   <FaWhatsapp size={18} aria-hidden />
@@ -104,7 +104,7 @@ export default function Contact() {
                 </span>
                 <span>
                   <strong>{BUSINESS_EMAIL}</strong>
-                  <small>We reply within one business day</small>
+                  <small>{contact.replyNote}</small>
                 </span>
               </a>
               <p className="contact-meta__note">{t('footer.ships')}</p>
@@ -116,19 +116,17 @@ export default function Contact() {
               <span className="contact-success-mark" aria-hidden="true">
                 ✓
               </span>
-              <h2>Form submitted</h2>
-              <p>
-                Thanks — we received your enquiry. Our team will get in touch with you soon.
-              </p>
+              <h2>{contact.formSubmitted}</h2>
+              <p>{contact.formThanks}</p>
               <button className="contact-submit" type="button" onClick={() => setSent(false)}>
-                Send another message
+                {contact.sendAnother}
               </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={onSubmit}>
               <div className="contact-form__head">
-                <h2>Send a message</h2>
-                <p>Tell us about an order, COA, or compound — we’ll reply by email.</p>
+                <h2>{contact.sendHeading}</h2>
+                <p>{contact.sendLede}</p>
               </div>
 
               <div className="contact-form__grid">
@@ -139,7 +137,7 @@ export default function Contact() {
                     name="name"
                     autoComplete="name"
                     required
-                    placeholder="Your name"
+                    placeholder={contact.namePlaceholder}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                   />
@@ -151,7 +149,7 @@ export default function Contact() {
                     name="email"
                     autoComplete="email"
                     required
-                    placeholder="you@email.com"
+                    placeholder={contact.emailPlaceholder}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -162,7 +160,7 @@ export default function Contact() {
                     name="message"
                     rows={6}
                     required
-                    placeholder="How can we help?"
+                    placeholder={contact.messagePlaceholder}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                   />

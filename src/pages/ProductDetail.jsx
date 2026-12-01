@@ -26,7 +26,7 @@ import ProductReviews from '../components/ProductReviews'
 import PdpCommerceHead from '../components/PdpCommerceHead'
 import PdpBundleSave from '../components/PdpBundleSave'
 import PdpCertificateCta from '../components/PdpCertificateCta'
-import { isSupabaseConfigured } from '../lib/supabase'
+import { PREVIEW_REVIEW_SUMMARY } from '../lib/preview-reviews'
 
 export default function ProductDetail() {
   const { slug } = useParams()
@@ -34,7 +34,7 @@ export default function ProductDetail() {
   const { locale } = useLocale()
   const { addItem, justAdded, openCart } = useCart()
   const { products, loading: catalogueLoading, findProduct } = useCatalogue()
-  const { getSummary } = useReviews()
+  const { getSummary, summaries, loading: reviewsLoading } = useReviews()
 
   const [fromDb, setFromDb] = useState(null)
   const [dbLoading, setDbLoading] = useState(true)
@@ -218,8 +218,11 @@ export default function ProductDetail() {
   )
   const showProductFaq = productFaqs.length > 0 || faqLoading
   const reviewProductId = product?.dbId || detail.slug
-  const reviewSummary = getSummary(reviewProductId)
-  const showLiveReviews = isSupabaseConfigured && Boolean(reviewProductId)
+  const storedSummary = reviewProductId ? summaries[reviewProductId] : null
+  const reviewSummary =
+    getSummary(reviewProductId) ||
+    (!reviewsLoading && !storedSummary ? PREVIEW_REVIEW_SUMMARY : null)
+  const showLiveReviews = Boolean(reviewProductId)
   const showSheet =
     hasSpecsPanel ||
     hasRichDoc ||
@@ -417,7 +420,7 @@ export default function ProductDetail() {
                   <div className="qty-stepper pc-qty">
                     <button
                       type="button"
-                      aria-label="Decrease quantity"
+                      aria-label={t('cart.decrease')}
                       disabled={qty <= 1}
                       onClick={() => setQty((n) => Math.max(1, n - 1))}
                     >
@@ -426,7 +429,7 @@ export default function ProductDetail() {
                     <span aria-live="polite">{qty}</span>
                     <button
                       type="button"
-                      aria-label="Increase quantity"
+                      aria-label={t('cart.increase')}
                       onClick={() => setQty((n) => Math.min(99, n + 1))}
                     >
                       +
