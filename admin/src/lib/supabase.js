@@ -34,20 +34,29 @@ export function statusShort(status) {
   return STATUS_SHORT[status] || status
 }
 
-/** CSS modifier for status pills / chips */
+/** CSS modifier for status pills / chips. Accepts a stored value or a dashboard code. */
 export function statusTone(status) {
   switch (status) {
     case 'Awaiting payment':
+    case 'AWAITING_PAYMENT':
+    case 'PENDING':
+    case 'PARTIALLY_REFUNDED':
       return 'warn'
     case 'Payment received':
-      return 'info'
+    case 'PAID':
     case 'Processing':
+    case 'FULFILLING':
       return 'info'
     case 'Shipped':
-      return 'ok'
+    case 'SHIPPED':
     case 'Delivered':
+    case 'DELIVERED':
       return 'ok'
     case 'Cancelled':
+    case 'CANCELLED':
+    case 'PAYMENT_MISMATCH':
+    case 'REFUNDED':
+    case 'FAILED':
       return 'danger'
     default:
       return ''
@@ -87,11 +96,21 @@ export function formatRelative(iso) {
   return formatDate(iso)
 }
 
+/** Matches live `products.cat` / `category_label` values used by the storefront. */
 export const PRODUCT_CATEGORIES = [
-  { value: 'metabolic', label: 'Metabolic' },
-  { value: 'recovery', label: 'Recovery' },
-  { value: 'growth', label: 'Growth' },
-  { value: 'repair', label: 'Repair' },
+  { value: 'essentials', label: 'Essentials' },
+  { value: 'nootropicos', label: 'Nootropics' },
+  { value: 'longevidad', label: 'Longevity' },
+  { value: 'cienciadelapiel', label: 'Skin Science' },
+  { value: 'investigaciondetejidos', label: 'Tissue research' },
+  { value: 'bundles', label: 'Bundles' },
+  { value: 'lab', label: 'Lab Supplies' },
+]
+
+export const PRODUCT_TAGS = [
+  { value: '', label: 'None' },
+  { value: 'Best seller', label: 'Best seller' },
+  { value: 'PACK', label: 'PACK (bundle)' },
 ]
 
 export function fmtMoney(n) {

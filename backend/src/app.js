@@ -6,6 +6,7 @@ import { stripeEnabled } from './payments/stripe-service.js'
 import { stripeCheckoutRouter, stripeWebhookRouter } from './payments/routes.js'
 import { nestSyncRouter } from './services/nest-sync-routes.js'
 import { shippingRouter } from './shipping/routes.js'
+import { adminRouter } from './admin/routes.js'
 import { sendcloudEnabled } from './shipping/sendcloud-client.js'
 
 export function createApp() {
@@ -16,9 +17,21 @@ export function createApp() {
   // Stripe webhook MUST use the raw body (before express.json).
   app.use('/payments', stripeWebhookRouter)
 
+  const allowedOrigins = env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true)
+        // Admin Vite often lands on 5174–5176. Those requests must reach this API
+        // directly — proxying them through Vite rejects the Supabase bearer token.
+        if (
+          env.NODE_ENV !== 'production' &&
+          /^https?:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
+        ) {
+          return callback(null, true)
+        }
+        return callback(null, false)
+      },
       credentials: true,
     }),
   )
@@ -54,6 +67,8 @@ export function createApp() {
   // Nexum Labs SendCloud pickup points: POST /api/shipping/service-points
   app.use('/api/shipping', shippingRouter)
 
+  // Admin label creation: POST /api/admin/orders/:id/labels
+  app.use('/api/admin', adminRouter)
 
   app.use((err, _req, res, _next) => {
     const status = err instanceof AppError ? err.status : 500

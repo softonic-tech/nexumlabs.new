@@ -13,7 +13,7 @@ export const POINTS_PER_DOLLAR = 2
 export const SHIP_METHODS = [
   {
     id: 'pickup',
-    name: 'Pickup point · Mondial Relay / InPost',
+    name: 'InPost pickup point',
     eta: '3–5 days after dispatch',
     price: 8.95,
     deliveryType: 'SERVICE_POINT',

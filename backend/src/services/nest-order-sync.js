@@ -12,6 +12,11 @@ import { randomUUID } from 'node:crypto'
 import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
 import { getSupabase } from '../lib/supabase.js'
+import {
+  LABEL_PARCEL_WEIGHT_GRAMS,
+  optionCodeForMethod,
+  splitHouseNumber,
+} from '../shipping/sendcloud-options.js'
 
 const VITE_PREFIX = 'vite:'
 
@@ -295,6 +300,17 @@ export async function syncPaidOrderToNest({ orderId, paymentIntentId = null }) {
     servicePointAddress: ship.servicePointAddress
       ? String(ship.servicePointAddress).slice(0, 255)
       : null,
+    servicePointCarrierId: ship.servicePointCarrierId
+      ? String(ship.servicePointCarrierId).slice(0, 64)
+      : null,
+    sendcloudOptionCode:
+      (ship.shippingOptionCode && String(ship.shippingOptionCode).slice(0, 128)) ||
+      optionCodeForMethod(ship.method, country) ||
+      null,
+    shipHouseNumber:
+      String(ship.houseNumber || splitHouseNumber(line1).houseNumber || '').slice(0, 16) ||
+      null,
+    parcelWeightGrams: LABEL_PARCEL_WEIGHT_GRAMS,
     providerCheckoutId,
     placedAt: viteOrder.created_at || now,
     paidAt: now,

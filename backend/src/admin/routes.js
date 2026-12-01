@@ -1,0 +1,47 @@
+import express from 'express'
+import { z } from 'zod'
+import { wrap, badRequest } from '../lib/errors.js'
+import { requireAdmin } from '../middleware/require-admin.js'
+import { createOrderLabel, labelPdfForShipment } from './labels.js'
+import { syncViteProductToNest } from '../services/nest-product-sync.js'
+
+const labelBody = z.object({
+  weightGrams: z.coerce.number().int().positive().max(30000).optional(),
+  shippingOptionCode: z.string().trim().max(120).optional(),
+})
+
+export const adminRouter = express.Router()
+adminRouter.use(requireAdmin)
+
+adminRouter.post(
+  '/orders/:id/labels',
+  wrap(async (req, res) => {
+    const parsed = labelBody.safeParse(req.body || {})
+    if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message || 'Invalid label request')
+    const result = await createOrderLabel(req.params.id, parsed.data)
+    res.status(result.failed ? 422 : result.reused ? 200 : 201).json(result)
+  }),
+)
+
+/** Push a Vite admin product into Nest tables used by nexumlabs.eu. */
+adminRouter.post(
+  '/products/:id/nest-sync',
+  wrap(async (req, res) => {
+    const result = await syncViteProductToNest(req.params.id)
+    if (!result.synced) {
+      res.status(422).json(result)
+      return
+    }
+    res.status(result.created ? 201 : 200).json(result)
+  }),
+)
+
+adminRouter.get(
+  '/shipments/:id/label',
+  wrap(async (req, res) => {
+    const pdf = await labelPdfForShipment(req.params.id)
+    res.setHeader('Content-Type', 'application/pdf')
+    res.setHeader('Content-Disposition', `inline; filename="label-${req.params.id}.pdf"`)
+    res.send(Buffer.from(pdf))
+  }),
+)

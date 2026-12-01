@@ -2,13 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import StatusLabel from '../components/StatusLabel'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
+import { DASHBOARD_ORDER_STATUSES, dashboardStatus } from '../lib/order-status'
 import {
-  ORDER_STATUSES,
   fmtMoney,
   formatDate,
   formatRelative,
   paymentLabel,
-  statusShort,
   statusTone,
   supabase,
 } from '../lib/supabase'
@@ -24,12 +23,18 @@ export default function Orders() {
   const load = async () => {
     setLoading(true)
     setError('')
-    const { data, error: err } = await supabase
+    const columns =
+      'id, customer_name, customer_email, customer_phone, status, total, created_at, payment_method, shipping_fee, discount'
+    let { data, error: err } = await supabase
       .from('orders')
-      .select(
-        'id, customer_name, customer_email, customer_phone, status, total, created_at, payment_method, shipping_fee, discount',
-      )
+      .select(`${columns}, shipments(id, status, sendcloud_shipment_id, tracking_number)`)
       .order('created_at', { ascending: false })
+
+    if (err) {
+      const fallback = await supabase.from('orders').select(columns).order('created_at', { ascending: false })
+      data = fallback.data
+      err = fallback.error
+    }
 
     if (err) setError(err.message)
     setOrders(data || [])
@@ -42,11 +47,12 @@ export default function Orders() {
 
   const counts = useMemo(() => {
     const map = { all: orders.length }
-    ORDER_STATUSES.forEach((s) => {
-      map[s] = 0
+    DASHBOARD_ORDER_STATUSES.forEach((s) => {
+      map[s.code] = 0
     })
     orders.forEach((o) => {
-      map[o.status] = (map[o.status] || 0) + 1
+      const code = dashboardStatus(o.status).code
+      map[code] = (map[code] || 0) + 1
     })
     return map
   }, [orders])
@@ -54,7 +60,7 @@ export default function Orders() {
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase()
     return orders.filter((o) => {
-      if (status !== 'all' && o.status !== status) return false
+      if (status !== 'all' && dashboardStatus(o.status).code !== status) return false
       if (!term) return true
       return (
         o.id.toLowerCase().includes(term) ||
@@ -65,7 +71,7 @@ export default function Orders() {
     })
   }, [orders, q, status])
 
-  const awaiting = counts['Awaiting payment'] || 0
+  const awaiting = counts.AWAITING_PAYMENT || 0
 
   return (
     <div className="page">
@@ -115,20 +121,20 @@ export default function Orders() {
           >
             All <em>{counts.all}</em>
           </button>
-          {ORDER_STATUSES.map((s) => (
+          {DASHBOARD_ORDER_STATUSES.map((s) => (
             <button
-              key={s}
+              key={s.code}
               type="button"
               role="tab"
-              aria-selected={status === s}
-              aria-label={`${s} (${counts[s] || 0})`}
-              title={s}
-              className={`status-chip tone-${statusTone(s)}${status === s ? ' active' : ''}`}
-              onClick={() => setStatus(s)}
+              aria-selected={status === s.code}
+              aria-label={`${s.label} (${counts[s.code] || 0})`}
+              title={s.label}
+              className={`status-chip tone-${s.tone}${status === s.code ? ' active' : ''}`}
+              onClick={() => setStatus(s.code)}
             >
-              <span className="lbl-full">{s}</span>
-              <span className="lbl-short">{statusShort(s)}</span>
-              <em>{counts[s] || 0}</em>
+              <span className="lbl-full">{s.label}</span>
+              <span className="lbl-short">{s.short}</span>
+              <em>{counts[s.code] || 0}</em>
             </button>
           ))}
         </div>
@@ -197,6 +203,11 @@ export default function Orders() {
                 </div>
                 <div className="order-row-meta">
                   <span className="order-pay-tag">{paymentLabel(o.payment_method)}</span>
+                  {(o.shipments || []).find((s) => s.sendcloud_shipment_id) && (
+                    <span className="order-pay-tag" title="Sendcloud shipment">
+                      {(o.shipments || []).find((s) => s.sendcloud_shipment_id).sendcloud_shipment_id}
+                    </span>
+                  )}
                   <span className={`status-pill tone-${statusTone(o.status)}`}>
                     <StatusLabel status={o.status} />
                   </span>

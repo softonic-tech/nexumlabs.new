@@ -6,9 +6,9 @@
   "description": "Stripe PaymentIntent + webhook API (ported from Pepnova)",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "start": "node src/server.js",
-    "vercel-build": "echo 'Express serverless — no build step'"
+    "dev": "node init && node --max-http-header-size=131072 --watch src/server.js",
+    "start": "node init && node --max-http-header-size=131072 src/server.js",
+    "vercel-build": "echo 'Express serverless \u2014 no build step'"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

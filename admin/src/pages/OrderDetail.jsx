@@ -2,17 +2,38 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
 import StatusLabel from '../components/StatusLabel'
+import { useAuth } from '../context/AuthContext'
+import { adminFetch } from '../lib/admin-api'
 import { sendOrderStatusEmail } from '../lib/email'
-import { productImageUrl } from '../lib/storage'
 import {
-  ORDER_STATUSES,
-  fmtMoney,
-  formatDate,
-  nextOrderStatus,
-  paymentLabel,
-  statusTone,
-  supabase,
-} from '../lib/supabase'
+  DASHBOARD_ORDER_STATUSES,
+  canCreateLabel,
+  dashboardStatus,
+  nextDashboardStatus,
+} from '../lib/order-status'
+import { productImageUrl } from '../lib/storage'
+import { fmtMoney, formatDate, paymentLabel, statusTone, supabase } from '../lib/supabase'
+
+const COUNTRY_NAMES = {
+  ES: 'Spain',
+  FR: 'France',
+  DE: 'Germany',
+  PT: 'Portugal',
+  IT: 'Italy',
+  NL: 'Netherlands',
+  BE: 'Belgium',
+  IE: 'Ireland',
+  LU: 'Luxembourg',
+  AU: 'Australia',
+}
+
+function countryLabel(raw) {
+  const value = String(raw || '').trim()
+  if (!value) return ''
+  const code = value.toUpperCase()
+  if (COUNTRY_NAMES[code]) return COUNTRY_NAMES[code]
+  return /^[A-Za-z]{2}$/.test(value) ? code : value
+}
 
 function CopyButton({ value, label = 'Copy' }) {
   const [done, setDone] = useState(false)
@@ -40,8 +61,12 @@ function CopyButton({ value, label = 'Copy' }) {
 export default function OrderDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { session } = useAuth()
   const [order, setOrder] = useState(null)
   const [items, setItems] = useState([])
+  const [shipments, setShipments] = useState([])
+  const [creatingLabel, setCreatingLabel] = useState(false)
+  const [labelFlash, setLabelFlash] = useState('')
   const [adminNotes, setAdminNotes] = useState('')
   const [loading, setLoading] = useState(true)
   const [savingStatus, setSavingStatus] = useState(false)
@@ -56,10 +81,15 @@ export default function OrderDetail() {
     let alive = true
     ;(async () => {
       setLoading(true)
-      const [{ data: ord, error: oErr }, { data: lines, error: iErr }] =
+      const [{ data: ord, error: oErr }, { data: lines, error: iErr }, ships] =
         await Promise.all([
           supabase.from('orders').select('*').eq('id', id).maybeSingle(),
           supabase.from('order_items').select('*').eq('order_id', id),
+          supabase
+            .from('shipments')
+            .select('*')
+            .eq('order_id', id)
+            .order('created_at', { ascending: false }),
         ])
 
       if (!alive) return
@@ -76,6 +106,7 @@ export default function OrderDetail() {
       setOrder(ord)
       setAdminNotes(ord.admin_notes || '')
       setItems(lines || [])
+      setShipments(ships.error ? [] : ships.data || [])
       setLoading(false)
     })()
     return () => {
@@ -83,15 +114,16 @@ export default function OrderDetail() {
     }
   }, [id])
 
-  const setOrderStatus = async (nextStatus) => {
-    if (!order || nextStatus === order.status || savingStatus) return
+  const setOrderStatus = async (nextCode) => {
+    const nextStatus = dashboardStatus(nextCode)
+    if (!order || nextStatus.db === order.status || savingStatus) return
     setSavingStatus(true)
     setError('')
     setStatusFlash('')
 
     const { error: err } = await supabase
       .from('orders')
-      .update({ status: nextStatus })
+      .update({ status: nextStatus.db })
       .eq('id', id)
     if (err) {
       setSavingStatus(false)
@@ -99,14 +131,14 @@ export default function OrderDetail() {
       return
     }
 
-    const updatedOrder = { ...order, status: nextStatus }
+    const updatedOrder = { ...order, status: nextStatus.db }
     setOrder(updatedOrder)
 
     let emailed = false
     let emailError = ''
-    if (nextStatus !== 'Awaiting payment') {
+    if (nextStatus.code !== 'AWAITING_PAYMENT') {
       try {
-        const result = await sendOrderStatusEmail(updatedOrder, nextStatus)
+        const result = await sendOrderStatusEmail(updatedOrder, nextStatus.db)
         emailed = Boolean(result.success && !result.skipped)
         emailError = result.error || ''
         if (!result.success && !result.skipped) {
@@ -119,13 +151,13 @@ export default function OrderDetail() {
     }
 
     setSavingStatus(false)
-    if (nextStatus === 'Awaiting payment') {
-      setStatusFlash(`Status set to ${nextStatus}`)
+    if (nextStatus.code === 'AWAITING_PAYMENT') {
+      setStatusFlash(`Status set to ${nextStatus.label}`)
     } else if (emailed) {
-      setStatusFlash(`Status set to ${nextStatus} — customer emailed`)
+      setStatusFlash(`Status set to ${nextStatus.label} — customer emailed`)
     } else {
       setStatusFlash(
-        `Status set to ${nextStatus} — email could not be sent${emailError ? ` (${emailError})` : ''}`,
+        `Status set to ${nextStatus.label} — email could not be sent${emailError ? ` (${emailError})` : ''}`,
       )
     }
     setTimeout(() => setStatusFlash(''), 4200)
@@ -165,26 +197,81 @@ export default function OrderDetail() {
     navigate('/orders')
   }
 
+  const createLabel = async () => {
+    if (!order || creatingLabel) return
+    setCreatingLabel(true)
+    setError('')
+    setLabelFlash('')
+    try {
+      const token = session?.access_token
+      if (!token) throw new Error('Sign in again to create a label')
+      const response = await adminFetch(`/api/admin/orders/${encodeURIComponent(id)}/labels`, {
+        method: 'POST',
+        token,
+        body: JSON.stringify({}),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (payload.shipment) {
+        setShipments((prev) => [
+          payload.shipment,
+          ...prev.filter((row) => row.id !== payload.shipment.id),
+        ])
+      }
+      if (!response.ok) throw new Error(payload.error || 'Label creation failed')
+      if (dashboardStatus(order.status).code === 'PAID') {
+        setOrder((prev) => ({ ...prev, status: 'Processing' }))
+      }
+      setLabelFlash(
+        payload.reused
+          ? `Shipment ${payload.shipment?.sendcloud_shipment_id || ''} already exists`
+          : `Label created · shipment ${payload.shipment?.sendcloud_shipment_id || ''}`,
+      )
+    } catch (err) {
+      setError(err.message || 'Label creation failed')
+    } finally {
+      setCreatingLabel(false)
+    }
+  }
+
+  const downloadLabel = async (shipmentId) => {
+    const token = session?.access_token
+    if (!token) {
+      setError('Sign in again to download the label')
+      return
+    }
+    const response = await adminFetch(`/api/admin/shipments/${shipmentId}/label`, { token })
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({}))
+      setError(payload.error || 'Could not download the label')
+      return
+    }
+    const blob = await response.blob()
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  }
+
   const notesDirty = order && adminNotes !== (order.admin_notes || '')
-  const next = order ? nextOrderStatus(order.status) : null
+  const next = order ? nextDashboardStatus(order.status) : null
   const ship = order?.shipping || {}
   const phone = order?.customer_phone || ship.phone || ''
+  const cityLine = [ship.postcode, ship.suburb || ship.city].filter(Boolean).join(' ')
+  const countryName = countryLabel(ship.country || ship.countryCode || ship.state)
+  const current = order ? dashboardStatus(order.status) : null
+  const hasActiveLabel = shipments.some((row) =>
+    ['pending', 'labelled', 'in_transit'].includes(String(row.status || '').toLowerCase()),
+  )
+  const showCreateLabel = Boolean(order && canCreateLabel(order.status) && !hasActiveLabel)
 
   const ACTION_LABELS = {
-    'Payment received': 'Mark payment received',
-    Processing: 'Start processing',
-    Shipped: 'Mark as shipped',
-    Delivered: 'Mark as delivered',
+    PAID: 'Mark paid',
+    FULFILLING: 'Start fulfilling',
+    SHIPPED: 'Mark as shipped',
+    DELIVERED: 'Mark as delivered',
   }
 
   const pipeline = useMemo(
-    () => [
-      'Awaiting payment',
-      'Payment received',
-      'Processing',
-      'Shipped',
-      'Delivered',
-    ],
+    () => ['AWAITING_PAYMENT', 'PAID', 'FULFILLING', 'SHIPPED', 'DELIVERED'],
     [],
   )
 
@@ -211,8 +298,8 @@ export default function OrderDetail() {
     )
   }
 
-  const activeIdx = pipeline.indexOf(order.status)
-  const isCancelled = order.status === 'Cancelled'
+  const activeIdx = pipeline.indexOf(current.code)
+  const isCancelled = current.code === 'CANCELLED'
 
   return (
     <div className="page order-detail-page">
@@ -273,7 +360,9 @@ export default function OrderDetail() {
                     {item.img ? (
                       <img src={productImageUrl(item.img)} alt="" />
                     ) : (
-                      <span>No img</span>
+                      <span className="order-item-fallback" aria-hidden="true">
+                        {(item.name || '?').charAt(0).toUpperCase()}
+                      </span>
                     )}
                   </div>
                   <div className="order-item-copy">
@@ -324,6 +413,92 @@ export default function OrderDetail() {
               )}
             </div>
           </section>
+
+          <section className="panel">
+            <div className="panel-head">
+              <h2>Shipment &amp; label</h2>
+              {creatingLabel && <span className="muted">Creating…</span>}
+            </div>
+            {showCreateLabel && (
+              <div className="label-form">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={creatingLabel}
+                  onClick={createLabel}
+                >
+                  {creatingLabel ? 'Creating label…' : 'Create label'}
+                </button>
+                <p className="muted label-note">
+                  {order.shipping?.shippingOptionCode
+                    ? `Option ${order.shipping.shippingOptionCode}. `
+                    : 'Option comes from the shipping method. '}
+                  The pickup point must be that same carrier.
+                </p>
+              </div>
+            )}
+            {!canCreateLabel(order.status) && !hasActiveLabel && (
+              <p className="muted">Mark the order paid before creating a label.</p>
+            )}
+            {labelFlash && <p className="form-ok">{labelFlash}</p>}
+            {shipments.length > 0 && (
+              <ul className="shipment-list">
+                {shipments.map((row) => (
+                  <li key={row.id}>
+                    <div>
+                      <strong>{row.status}</strong>
+                      <span>Shipment {row.sendcloud_shipment_id || '—'}</span>
+                      {row.sendcloud_parcel_id && <span>Parcel {row.sendcloud_parcel_id}</span>}
+                      {row.tracking_number && <span>Tracking {row.tracking_number}</span>}
+                      {row.failure_reason && <span className="form-error">{row.failure_reason}</span>}
+                    </div>
+                    <div className="shipment-actions">
+                      {row.tracking_url && (
+                        <a href={row.tracking_url} target="_blank" rel="noreferrer">
+                          Track
+                        </a>
+                      )}
+                      {row.sendcloud_parcel_id && row.status !== 'failed' && (
+                        <button type="button" className="btn-ghost" onClick={() => downloadLabel(row.id)}>
+                          Label PDF
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="panel notes-panel">
+            <h2>Internal notes</h2>
+            <p className="panel-help">
+              Private — payment refs, tracking, pack notes. Not shown to the customer.
+            </p>
+            <form className="stack-form" onSubmit={saveNotes}>
+              <textarea
+                rows={4}
+                value={adminNotes}
+                onChange={(e) => setAdminNotes(e.target.value)}
+                placeholder="Pack notes, carrier reference, payment ref…"
+              />
+              {(notesDirty || savingNotes) && (
+                <div className="order-save-row">
+                  <button className="btn-primary" type="submit" disabled={savingNotes}>
+                    {savingNotes ? 'Saving…' : 'Save notes'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => setAdminNotes(order.admin_notes || '')}
+                  >
+                    Discard
+                  </button>
+                </div>
+              )}
+              {notesFlash && <p className="form-ok">{notesFlash}</p>}
+            </form>
+          </section>
         </div>
 
         <div className="stack">
@@ -360,17 +535,62 @@ export default function OrderDetail() {
               <span className="ship-block-label">Ship to</span>
               <p>
                 {[ship.line1, ship.line2].filter(Boolean).join(', ') || '—'}
-                <br />
-                {[ship.suburb, ship.state, ship.postcode]
-                  .filter(Boolean)
-                  .join(' ')}
-                {(ship.suburb || ship.state || ship.postcode) && <br />}
-                Australia
+                {cityLine && (
+                  <>
+                    <br />
+                    {cityLine}
+                  </>
+                )}
+                {countryName && (
+                  <>
+                    <br />
+                    {countryName}
+                  </>
+                )}
               </p>
-              {ship.method && (
-                <p className="muted ship-method">Method: {ship.method}</p>
+              {(ship.method || ship.servicePointName) && (
+                <dl className="ship-meta">
+                  {ship.method && (
+                    <div>
+                      <dt>Method</dt>
+                      <dd>{ship.methodLabel || ship.method}</dd>
+                    </div>
+                  )}
+                  {ship.servicePointName && (
+                    <div>
+                      <dt>Pickup</dt>
+                      <dd>{ship.servicePointName}</dd>
+                    </div>
+                  )}
+                </dl>
               )}
             </div>
+
+            <dl className="order-facts">
+              <div>
+                <dt>Payment</dt>
+                <dd>{paymentLabel(order.payment_method)}</dd>
+              </div>
+              <div>
+                <dt>Refunded</dt>
+                <dd>{fmtMoney(order.refunded_total)}</dd>
+              </div>
+              {order.stripe_payment_intent_id && (
+                <div className="span-2">
+                  <dt>Stripe</dt>
+                  <dd>
+                    {order.stripe_payment_intent_id}
+                    <CopyButton value={order.stripe_payment_intent_id} />
+                  </dd>
+                </div>
+              )}
+              {order.notes && (
+                <div className="span-2">
+                  <dt>Customer note</dt>
+                  <dd>{order.notes}</dd>
+                </div>
+              )}
+            </dl>
           </section>
 
           <section className="panel status-panel">
@@ -384,74 +604,56 @@ export default function OrderDetail() {
                 type="button"
                 className="btn-primary status-next-btn"
                 disabled={savingStatus}
-                onClick={() => setOrderStatus(next)}
+                onClick={() => setOrderStatus(next.code)}
               >
-                {ACTION_LABELS[next] || `Mark as ${next}`}
+                {ACTION_LABELS[next.code] || `Mark as ${next.label}`}
               </button>
             )}
 
             <div className="status-picker" role="radiogroup" aria-label="Order status">
-              {ORDER_STATUSES.map((s) => {
-                const active = order.status === s
-                const inFlow = pipeline.includes(s)
-                const stepIdx = pipeline.indexOf(s)
-                const reached =
-                  !isCancelled && inFlow && activeIdx >= 0 && stepIdx <= activeIdx
+              {pipeline.map((code) => {
+                const s = DASHBOARD_ORDER_STATUSES.find((item) => item.code === code)
+                if (!s) return null
+                const active = current.code === s.code
+                const stepIdx = pipeline.indexOf(s.code)
+                const reached = !isCancelled && activeIdx >= 0 && stepIdx <= activeIdx
                 return (
                   <button
-                    key={s}
+                    key={s.code}
                     type="button"
                     role="radio"
                     aria-checked={active}
                     disabled={savingStatus || active}
-                    className={`status-option tone-${statusTone(s)}${active ? ' active' : ''}${reached && !active ? ' reached' : ''}`}
-                    onClick={() => setOrderStatus(s)}
+                    className={`status-option tone-${s.tone}${active ? ' active' : ''}${reached && !active ? ' reached' : ''}`}
+                    onClick={() => setOrderStatus(s.code)}
                   >
-                    <span className="status-option-check" aria-hidden="true">
-                      {active ? '●' : reached ? '○' : ''}
-                    </span>
-                    <span className="status-option-label">{s}</span>
+                    <span className="status-option-check" aria-hidden="true" />
+                    <span className="status-option-label">{s.label}</span>
                   </button>
                 )
               })}
             </div>
 
+            <label className="status-other">
+              <span>Other status</span>
+              <select
+                value={pipeline.includes(current.code) ? '' : current.code}
+                onChange={(e) => {
+                  if (e.target.value) setOrderStatus(e.target.value)
+                }}
+                disabled={savingStatus}
+              >
+                <option value="">Choose…</option>
+                {DASHBOARD_ORDER_STATUSES.filter((s) => !pipeline.includes(s.code)).map((s) => (
+                  <option key={s.code} value={s.code}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             {statusFlash && <p className="form-ok status-flash">{statusFlash}</p>}
             {error && <p className="form-error">{error}</p>}
-          </section>
-
-          <section className="panel notes-panel">
-            <h2>Internal notes</h2>
-            <p className="panel-help">
-              Private — payment refs, tracking, pack notes. Not shown to the customer.
-            </p>
-            <form className="stack-form" onSubmit={saveNotes}>
-              <textarea
-                rows={4}
-                value={adminNotes}
-                onChange={(e) => setAdminNotes(e.target.value)}
-                placeholder="e.g. Paid — ref 1234 · AusPost tracking…"
-              />
-              <div className="order-save-row">
-                <button
-                  className="btn-primary"
-                  type="submit"
-                  disabled={savingNotes || !notesDirty}
-                >
-                  {savingNotes ? 'Saving…' : notesDirty ? 'Save notes' : 'Notes saved'}
-                </button>
-                {notesDirty && (
-                  <button
-                    type="button"
-                    className="btn-ghost"
-                    onClick={() => setAdminNotes(order.admin_notes || '')}
-                  >
-                    Discard
-                  </button>
-                )}
-              </div>
-              {notesFlash && <p className="form-ok">{notesFlash}</p>}
-            </form>
           </section>
         </div>
       </div>

@@ -1,13 +1,13 @@
-import { statusShort } from '../lib/supabase'
+import { dashboardStatus } from '../lib/order-status'
 
-/** Full label on desktop, short one-line label on mobile */
+/** Dashboard label on desktop, short label on mobile. */
 export default function StatusLabel({ status }) {
-  const short = statusShort(status)
-  if (short === status) return status
+  const known = dashboardStatus(status)
+  if (known.short === known.label) return known.label
   return (
     <>
-      <span className="lbl-full">{status}</span>
-      <span className="lbl-short">{short}</span>
+      <span className="lbl-full">{known.label}</span>
+      <span className="lbl-short">{known.short}</span>
     </>
   )
 }
