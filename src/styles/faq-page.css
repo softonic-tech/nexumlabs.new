@@ -29,7 +29,7 @@ body.page-faq .site {
   align-items: center;
   gap: 8px;
   margin: 0 0 18px;
-  font: 500 12px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 500 12px/1 var(--font-sans);
   color: #878d9a;
 }
 
@@ -49,7 +49,7 @@ body.page-faq .site {
 
 .faq-hero h1 {
   margin: 0 0 10px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-weight: 400;
   font-size: clamp(2.5rem, 6vw, 3.25rem);
   line-height: 1;
@@ -60,7 +60,7 @@ body.page-faq .site {
 .faq-hero p {
   margin: 0 auto;
   max-width: 34ch;
-  font: 400 15px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 15px/1.55 var(--font-sans);
   color: #565b67;
 }
 
@@ -86,7 +86,7 @@ body.page-faq .site {
   border: 1px solid rgba(13, 15, 21, 0.1);
   border-radius: 14px;
   background: #fff;
-  font: 400 15px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 15px/1.4 var(--font-sans);
   color: #0d0f15;
   outline: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -132,7 +132,7 @@ body.page-faq .site {
   margin: 0;
   text-align: left;
   cursor: pointer;
-  font: 600 15px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 15px/1.4 var(--font-sans);
   letter-spacing: -0.01em;
   color: #0d0f15;
   transition: background 0.18s ease;
@@ -172,7 +172,7 @@ body.page-faq .site {
 
 .faq-a p {
   margin: 0;
-  font: 400 14.5px/1.65 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 500 14.5px/1.65 var(--font-sans);
   color: #565b67;
 }
 
@@ -183,7 +183,7 @@ body.page-faq .site {
 
 .faq-empty p {
   margin: 0 0 14px;
-  font: 400 15px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 15px/1.5 var(--font-sans);
   color: #565b67;
 }
 
@@ -193,7 +193,7 @@ body.page-faq .site {
   border-radius: 999px;
   background: #2b2fd9;
   color: #fff;
-  font: 600 13px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1 var(--font-sans);
   padding: 11px 16px;
   cursor: pointer;
 }
@@ -201,7 +201,7 @@ body.page-faq .site {
 .faq-foot {
   margin: 20px 0 0;
   text-align: center;
-  font: 400 14px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 500 14px/1.5 var(--font-sans);
   color: #878d9a;
 }
 
@@ -275,7 +275,7 @@ body.page-shop .home-faq-band .faq-list--register {
   gap: 14px;
   margin: 0;
   padding: 17px 18px;
-  font: 600 15px/1.35 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 650 15px/1.35 var(--font-sans);
   color: #0d0f15;
 }
 
@@ -322,7 +322,7 @@ body.page-shop .home-faq-band .faq-list--register {
 .faq-register-card__answer {
   margin: 0;
   padding: 0 18px 18px;
-  font: 400 14.5px/1.65 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 500 14.5px/1.65 var(--font-sans);
   color: #565b67;
 }
 

@@ -17,7 +17,7 @@
 .home-band__more {
   margin: clamp(20px, 3vw, 28px) 0 0;
   text-align: center;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
 }
@@ -58,6 +58,49 @@
   padding-bottom: clamp(48px, 6vw, 72px);
 }
 
+.home-faq-band--compact {
+  padding-top: clamp(20px, 3vw, 32px);
+  padding-bottom: clamp(40px, 6vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-faq-band__title {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #0d0f15;
+}
+
+.home-faq-band--compact .home-faq-band__list {
+  padding-top: 0;
+  padding-bottom: 0;
+  width: 100%;
+  max-width: 1040px;
+}
+
+.home-faq-band--compact .home-faq-band__list.faq-register .faq-list--register,
+.home-faq-band--compact .home-faq-band__list.faq-register .faq-page-empty {
+  max-width: 1040px;
+}
+
+.home-faq-band__actions {
+  width: 100%;
+  max-width: 1040px;
+  margin: clamp(24px, 4vw, 32px) 0 0;
+  justify-content: center;
+}
+
+.home-faq-band--compact .subpage-body {
+  padding-bottom: 0;
+}
+
 .home-faq-band .faq-register .faq-list--register,
 .home-faq-band .faq-register .faq-page-empty {
   width: 100%;
@@ -80,7 +123,7 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 14px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   color: #878d9a;
@@ -116,7 +159,7 @@
 
 .subpage-head__title {
   margin: 0 0 12px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-size: clamp(2rem, 4.5vw, 2.5rem);
   font-weight: 400;
   line-height: 1.1;

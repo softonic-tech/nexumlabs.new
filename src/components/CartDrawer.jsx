@@ -1,32 +1,18 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { useCatalogue } from '../context/CatalogueContext'
-import { money, quantityVolumePercent, unitPriceWithVolume } from '../lib/pricing'
+import { money, unitPriceWithVolume } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
 import ProductImage from './ProductImage'
-
-function VolumeProgress({ items, totals, t }) {
-  const hasVolume = totals.appliedSource === 'volume' && totals.discount > 0
-  if (!hasVolume) {
-    return <p className="cart-tier-hint">{t('shop.volumeHint')}</p>
-  }
-  const linesWithTier = items.filter((item) => quantityVolumePercent(item.qty) > 0)
-  return (
-    <p className="cart-tier-hint is-active">
-      <strong>{t('shop.volumeSavings')}</strong>
-      {' — '}
-      {money(totals.discount)}
-      {linesWithTier.length > 1 ? ` · ${linesWithTier.length} ${t('shop.volumeLines')}` : ''}
-    </p>
-  )
-}
+import CartBacWaterUpsell from './CartBacWaterUpsell'
+import CartDrawerProgress from './CartDrawerProgress'
+import CartDrawerSuggestion from './CartDrawerSuggestion'
+import OrderDealsSummary from './OrderDealsSummary'
 
 export default function CartDrawer() {
   const t = useT()
   const cart = t('cart')
   const navigate = useNavigate()
-  const { categoryLabels, findProduct, bacWaterId } = useCatalogue()
   const {
     items,
     totals,
@@ -35,15 +21,16 @@ export default function CartDrawer() {
     closeCart,
     setQty,
     removeItem,
-    addItem,
     applyPromo,
     removePromo,
   } = useCart()
 
-  const bacWater = bacWaterId ? findProduct(bacWaterId) : null
-
   const [codeInput, setCodeInput] = useState('')
   const [codeError, setCodeError] = useState('')
+
+  const promoStrip = t('shop.promoBlackMonth')
+  const showPromoStrip =
+    typeof promoStrip === 'string' && promoStrip.trim().length > 0
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -78,6 +65,11 @@ export default function CartDrawer() {
     navigate('/checkout')
   }
 
+  const lineTotal = (item) =>
+    money(
+      promoCode ? item.price * item.qty : unitPriceWithVolume(item.price, item.qty) * item.qty,
+    )
+
   return (
     <>
       <button
@@ -88,25 +80,53 @@ export default function CartDrawer() {
         onClick={closeCart}
       />
       <aside
-        className={`cart-drawer${isOpen ? ' is-open' : ''}`}
+        className={`cart-drawer cart-drawer--nexum${isOpen ? ' is-open' : ''}`}
         aria-label={cart.heading}
         aria-hidden={!isOpen}
       >
-        <header className="cart-head">
-          <div>
-            <span className="cart-eyebrow">{cart.heading}</span>
-            <h2>
-              {cart.heading} {totals.itemCount > 0 && <span>({totals.itemCount})</span>}
-            </h2>
-          </div>
-          <button className="cart-close" type="button" aria-label={cart.close} onClick={closeCart}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <header className="cart-drawer__header">
+          <h2 className="cart-drawer__title">
+            {cart.yourCart}
+            {totals.itemCount > 0 ? (
+              <span className="cart-drawer__badge" aria-label={String(totals.itemCount)}>
+                {totals.itemCount}
+              </span>
+            ) : null}
+          </h2>
+          <button
+            className="cart-close cart-drawer__close"
+            type="button"
+            aria-label={cart.close}
+            onClick={closeCart}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
           </button>
         </header>
 
         {items.length === 0 ? (
           <div className="cart-empty">
-            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6" /><circle cx="9" cy="21" r="1" /><circle cx="18" cy="21" r="1" /></svg>
+            <svg
+              viewBox="0 0 24 24"
+              width="40"
+              height="40"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              aria-hidden="true"
+            >
+              <path d="M2 3h3l3 13h11l3-10H6" />
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="18" cy="21" r="1" />
+            </svg>
             <p>{cart.empty}</p>
             <button className="cart-secondary" type="button" onClick={closeCart}>
               {cart.browse}
@@ -114,124 +134,115 @@ export default function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="cart-scroll">
-              <ul className="cart-lines">
+            <div className="cart-scroll cart-drawer__scroll">
+              {showPromoStrip ? (
+                <p className="cart-drawer__promo" role="note">
+                  <span className="cart-drawer__promo-gift" aria-hidden="true">
+                    🎁
+                  </span>
+                  {cart.promoBlackMonth ?? promoStrip}
+                </p>
+              ) : null}
+
+              <CartDrawerProgress totals={totals} />
+
+              <ul className="cart-drawer__lines">
                 {items.map((item) => (
-                  <li className="cart-line" key={item.id}>
-                    <div className="cart-line-media">
-                      <ProductImage src={item.image} alt="" width="80" height="120" loading="lazy" />
+                  <li className="cart-drawer-card" key={item.id}>
+                    <button
+                      type="button"
+                      className="cart-drawer-card__remove"
+                      aria-label={cart.remove}
+                      onClick={() => removeItem(item.id)}
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path
+                          d="M6 6l12 12M18 6 6 18"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </button>
+                    <div className="cart-drawer-card__media">
+                      <ProductImage
+                        src={item.image}
+                        alt=""
+                        width="80"
+                        height="110"
+                        loading="lazy"
+                      />
                     </div>
-                    <div className="cart-line-body">
-                      <span className="cart-line-cat">{categoryLabels[item.category]}</span>
-                      <strong>{item.compound}</strong>
-                      <span className="cart-line-size">{item.size}</span>
-                      <div className="cart-line-controls">
-                        <div className="qty-stepper">
-                          <button
-                            type="button"
-                            aria-label={cart.decrease}
-                            disabled={item.qty <= 1}
-                            onClick={() => setQty(item.id, item.qty - 1)}
-                          >
-                            −
-                          </button>
-                          <span aria-live="polite">{item.qty}</span>
-                          <button
-                            type="button"
-                            aria-label={cart.increase}
-                            onClick={() => setQty(item.id, item.qty + 1)}
-                          >
-                            +
-                          </button>
-                        </div>
-                        <button className="cart-remove" type="button" onClick={() => removeItem(item.id)}>
-                          {cart.remove}
+                    <div className="cart-drawer-card__body">
+                      <strong className="cart-drawer-card__name">{item.compound}</strong>
+                      <span className="cart-drawer-card__size">{item.size}</span>
+                      <div className="qty-stepper cart-drawer-card__qty">
+                        <button
+                          type="button"
+                          aria-label={cart.decrease}
+                          disabled={item.qty <= 1}
+                          onClick={() => setQty(item.id, item.qty - 1)}
+                        >
+                          −
+                        </button>
+                        <span aria-live="polite">{item.qty}</span>
+                        <button
+                          type="button"
+                          aria-label={cart.increase}
+                          onClick={() => setQty(item.id, item.qty + 1)}
+                        >
+                          +
                         </button>
                       </div>
                     </div>
-                    <div className="cart-line-price">
-                      {money(
-                        promoCode
-                          ? item.price * item.qty
-                          : unitPriceWithVolume(item.price, item.qty) * item.qty,
-                      )}
-                    </div>
+                    <div className="cart-drawer-card__price">{lineTotal(item)}</div>
                   </li>
                 ))}
               </ul>
 
-              {bacWater &&
-                items.some((item) => item.id !== bacWaterId) &&
-                !items.some((item) => item.id === bacWaterId) && (
-                  <div className="cart-upsell">
-                    <p>{cart.browse}</p>
-                    <button type="button" onClick={() => addItem(bacWaterId)}>
-                      {t('common.addToCart')} {bacWater.name} · {money(bacWater.price)}
+              <OrderDealsSummary items={items} totals={totals} className="order-deals--cart" />
+              <CartDrawerSuggestion />
+              <CartBacWaterUpsell className="bac-upsell--cart-drawer" showHeading={false} />
+            </div>
+
+            <footer className="cart-foot cart-drawer__footer">
+
+              <details className="cart-drawer__promo-details">
+                <summary>{cart.discount?.label}</summary>
+                {promoCode ? (
+                  <div className="cart-promo-applied">
+                    <span>{cart.discount?.applied?.replace('{code}', promoCode)}</span>
+                    <button type="button" onClick={removePromo}>
+                      {cart.discount?.remove}
                     </button>
                   </div>
+                ) : (
+                  <form className="cart-promo" onSubmit={onApplyPromo}>
+                    <input
+                      type="text"
+                      value={codeInput}
+                      onChange={(e) => setCodeInput(e.target.value)}
+                      placeholder={cart.discount?.placeholder}
+                      aria-label={cart.discount?.label}
+                    />
+                    <button type="submit">{cart.discount?.apply}</button>
+                  </form>
                 )}
-            </div>
+                {codeError ? <p className="cart-error">{codeError}</p> : null}
+              </details>
 
-            <div className="cart-foot">
-              <VolumeProgress items={items} totals={totals} t={t} />
+              <div className="cart-drawer__subtotal">
+                <span>{cart.subtotal}</span>
+                <strong>{money(totals.goods)}</strong>
+              </div>
 
-              {totals.freeShipping ? (
-                <p className="cart-ship-hint is-active">{cart.freeShipping?.qualified}</p>
-              ) : (
-                <p className="cart-ship-hint">
-                  {cart.freeShipping?.remaining?.replace('{amount}', money(totals.freeShippingRemaining))}
-                </p>
-              )}
-
-              {promoCode ? (
-                <div className="cart-promo-applied">
-                  <span>
-                    {cart.discount?.applied?.replace('{code}', promoCode)}
-                  </span>
-                  <button type="button" onClick={removePromo}>
-                    {cart.discount?.remove}
-                  </button>
-                </div>
-              ) : (
-                <form className="cart-promo" onSubmit={onApplyPromo}>
-                  <input
-                    type="text"
-                    value={codeInput}
-                    onChange={(e) => setCodeInput(e.target.value)}
-                    placeholder={cart.discount?.placeholder}
-                    aria-label={cart.discount?.label}
-                  />
-                  <button type="submit">{cart.discount?.apply}</button>
-                </form>
-              )}
-              {codeError && <p className="cart-error">{codeError}</p>}
-
-              <dl className="cart-totals">
-                <div>
-                  <dt>{cart.total}</dt>
-                  <dd>{money(totals.subtotal)}</dd>
-                </div>
-                {totals.discount > 0 && (
-                  <div className="is-discount">
-                    <dt>{totals.discountPercent}%</dt>
-                    <dd>−{money(totals.discount)}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>{t('checkout.form.shipping')}</dt>
-                  <dd>{totals.shippingFee === 0 ? t('checkout.form.shippingFree') : money(totals.shippingFee)}</dd>
-                </div>
-                <div className="cart-grand">
-                  <dt>{cart.total}</dt>
-                  <dd>{money(totals.total)}</dd>
-                </div>
-              </dl>
-
-              <button className="cart-checkout" type="button" onClick={goToCheckout}>
-                {cart.checkout} · {money(totals.total)}
+              <button className="cart-checkout cart-drawer__checkout" type="button" onClick={goToCheckout}>
+                <span>{cart.checkoutShort}</span>
+                <strong>{money(totals.total)}</strong>
               </button>
-              <p className="cart-note">{cart.secureNote}</p>
-            </div>
+              <p className="cart-note cart-drawer__note">{cart.shippingTaxNote}</p>
+            </footer>
           </>
         )}
       </aside>

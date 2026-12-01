@@ -1,3 +1,5 @@
+@import url('../../src/styles/nexum-typography.css');
+
 :root{
   --bg:#ffffff;
   --panel:#ffffff;
@@ -11,8 +13,8 @@
   --danger:#d9756a;
   --radius:14px;
   --sidebar:260px;
-  --display:'Schibsted Grotesk',system-ui,sans-serif;
-  font-family:'Schibsted Grotesk',system-ui,sans-serif;
+  --display:var(--font-sans);
+  font-family:var(--font-sans);
   color:var(--text);
   background:var(--bg);
   color-scheme:light;
@@ -79,7 +81,7 @@ img{display:block;max-width:100%}
   margin-bottom:24px;flex-wrap:wrap;
 }
 .page-head h1{
-  margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,2.75rem);letter-spacing:-.03em;
+  margin:0;font-family:var(--font-sans);font-weight:700;font-size:clamp(2rem,4vw,2.75rem);letter-spacing:-.03em;
 }
 .kicker{
   margin:0 0 6px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);
@@ -556,7 +558,7 @@ a.btn-primary,a.btn-ghost{text-decoration:none}
 }
 .login-brand{text-align:center;margin-bottom:8px}
 .login-brand img{width:72px;height:72px;margin:0 auto 14px;object-fit:contain}
-.login-brand h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2.5rem;letter-spacing:-.03em}
+.login-brand h1{margin:0;font-family:var(--font-sans);font-weight:700;font-size:2.5rem;letter-spacing:-.03em}
 .login-brand p{margin:8px 0 0;color:var(--mute)}
 
 .detail-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:16px;align-items:start}

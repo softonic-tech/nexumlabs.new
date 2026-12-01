@@ -1,4 +1,5 @@
 -- COA documents bucket + products.coa_url
+-- After this, run coa-verification.sql for Janoshik keys / verify URLs.
 -- Run in Supabase SQL Editor after schema.sql
 -- One COA is stored per product. product_variants.coa_url is kept for older rows.
 
@@ -25,7 +26,7 @@ values (
 on conflict (id) do update set
   public = excluded.public,
   file_size_limit = excluded.file_size_limit,
-  allowed_mime_types = excluded.allowed_mime_types;
+  allowed_mime_types = array['application/pdf', 'image/webp', 'image/jpeg', 'image/png'];
 
 drop policy if exists "Public read COA documents" on storage.objects;
 create policy "Public read COA documents"

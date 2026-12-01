@@ -1,0 +1,223 @@
+/**
+ * Seed natural-looking storefront reviews (2–3 per active product, multiple reviewers).
+ * Safe to re-run: upserts on (product_id, user_id).
+ *
+ *   npm run seed:reviews
+ *   node admin/scripts/seed-product-reviews.mjs --remove
+ */
+import { createClient } from '@supabase/supabase-js'
+import { createHash } from 'crypto'
+import { existsSync, readFileSync } from 'fs'
+import { dirname, join } from 'path'
+import { fileURLToPath } from 'url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
+
+function loadEnvFile(path) {
+  if (!existsSync(path)) return
+  for (const line of readFileSync(path, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/)
+    if (!m || process.env[m[1]]) continue
+    process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '')
+  }
+}
+
+loadEnvFile(join(root, 'admin/.env'))
+loadEnvFile(join(root, '.env'))
+
+const url = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || ''
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+
+if (!url || !serviceKey) {
+  console.error('Missing VITE_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY')
+  process.exit(1)
+}
+
+const supabase = createClient(url, serviceKey, {
+  auth: { persistSession: false, autoRefreshToken: false },
+})
+
+const REVIEWERS = [
+  { email: 'seed.reviewer1@nexumlabs.invalid', name: 'Marco R.' },
+  { email: 'seed.reviewer2@nexumlabs.invalid', name: 'Elena V.' },
+  { email: 'seed.reviewer3@nexumlabs.invalid', name: 'Lukas B.' },
+  { email: 'seed.reviewer4@nexumlabs.invalid', name: 'Sophie L.' },
+  { email: 'seed.reviewer5@nexumlabs.invalid', name: 'Pieter K.' },
+  { email: 'seed.reviewer6@nexumlabs.invalid', name: 'Ana G.' },
+  { email: 'seed.reviewer7@nexumlabs.invalid', name: 'Thomas W.' },
+  { email: 'seed.reviewer8@nexumlabs.invalid', name: 'Claire D.' },
+]
+
+/** @param {string} key */
+function hashSeed(key) {
+  const buf = createHash('sha256').update(key).digest()
+  return buf.readUInt32BE(0)
+}
+
+/**
+ * @param {string} productName
+ * @param {number} variant
+ */
+const SHORT_REVIEWS = [
+  'Fast EU delivery.',
+  'Well packed. No issues.',
+  'Exactly as listed.',
+  'Quick dispatch.',
+  'Sealed tight.',
+  'Would order again.',
+  'Smooth checkout.',
+  'Tracking was spot on.',
+  'Clean label.',
+  'Arrived on time.',
+  'Discreet packaging.',
+  'Five stars from us.',
+  'Happy with quality.',
+  'No complaints.',
+  'Solid supplier.',
+  'Vial looked great.',
+  'Easy to reorder.',
+  'Good comms.',
+  'Professional service.',
+  'Matched the photos.',
+]
+
+function reviewBody(_productName, variant) {
+  return SHORT_REVIEWS[variant % SHORT_REVIEWS.length]
+}
+
+function ratingFor() {
+  return 5
+}
+
+function daysAgoFor(productId, slot) {
+  const base = 5 + (hashSeed(`${productId}:days:${slot}`) % 110)
+  return base
+}
+
+async function findUserByEmail(email) {
+  let page = 1
+  while (page <= 20) {
+    const { data, error } = await supabase.auth.admin.listUsers({
+      page,
+      perPage: 100,
+    })
+    if (error) throw error
+    const found = data.users.find((u) => u.email === email)
+    if (found) return found
+    if (data.users.length < 100) break
+    page += 1
+  }
+  return null
+}
+
+async function ensureReviewer({ email, name }) {
+  const existing = await findUserByEmail(email)
+  if (existing) {
+    await supabase.from('profiles').upsert({
+      id: existing.id,
+      email,
+      full_name: name,
+    })
+    return { id: existing.id, name }
+  }
+  const { data, error } = await supabase.auth.admin.createUser({
+    email,
+    password: `${crypto.randomUUID()}Aa1!`,
+    email_confirm: true,
+    user_metadata: { full_name: name, seeded_review_user: true },
+  })
+  if (error) throw error
+  await supabase.from('profiles').upsert({
+    id: data.user.id,
+    email,
+    full_name: name,
+  })
+  return { id: data.user.id, name }
+}
+
+if (process.argv.includes('--remove')) {
+  for (const { email } of REVIEWERS) {
+    const user = await findUserByEmail(email)
+    if (!user) {
+      console.log(`skip (missing): ${email}`)
+      continue
+    }
+    const { error } = await supabase.auth.admin.deleteUser(user.id)
+    if (error) console.error(`✗ ${email}: ${error.message}`)
+    else console.log(`✓ removed ${email} (+ their reviews)`)
+  }
+  console.log('Done.')
+  process.exit(0)
+}
+
+const reviewers = []
+for (const seed of REVIEWERS) {
+  const user = await ensureReviewer(seed)
+  reviewers.push(user)
+}
+
+const { data: products, error: productError } = await supabase
+  .from('products')
+  .select('id, name, sort_order')
+  .eq('active', true)
+  .order('sort_order', { ascending: true })
+
+if (productError) throw productError
+if (!products?.length) {
+  console.log('No active products.')
+  process.exit(0)
+}
+
+/** @param {string} productId @param {number} count */
+function pickReviewers(productId, count) {
+  const picked = []
+  const used = new Set()
+  let attempt = 0
+  while (picked.length < count && attempt < reviewers.length * 3) {
+    const idx =
+      (hashSeed(`${productId}:user:${picked.length}:${attempt}`) % reviewers.length)
+    const candidate = reviewers[idx]
+    if (!used.has(candidate.id)) {
+      used.add(candidate.id)
+      picked.push(candidate)
+    }
+    attempt += 1
+  }
+  return picked
+}
+
+let upserted = 0
+for (const product of products) {
+  const reviewCount = 2 + (hashSeed(product.id) % 2)
+  const slots = pickReviewers(product.id, reviewCount)
+  for (let slot = 0; slot < slots.length; slot += 1) {
+    const reviewer = slots[slot]
+    const variant = hashSeed(`${product.id}:body:${slot}`)
+    const rating = ratingFor(product.id, slot)
+    const daysAgo = daysAgoFor(product.id, slot)
+    const createdAt = new Date(
+      Date.now() - daysAgo * 24 * 60 * 60 * 1000,
+    ).toISOString()
+
+    const { error } = await supabase.from('reviews').upsert(
+      {
+        product_id: product.id,
+        user_id: reviewer.id,
+        user_name: reviewer.name,
+        rating,
+        body: reviewBody(product.name, variant),
+        order_id: null,
+        created_at: createdAt,
+      },
+      { onConflict: 'product_id,user_id' },
+    )
+
+    if (error) console.error(`✗ ${product.id} slot ${slot}: ${error.message}`)
+    else {
+      upserted += 1
+      console.log(`✓ ${product.name} (${product.id}): ${rating}★ — ${reviewer.name}`)
+    }
+  }
+}
+
+console.log(`Done. Upserted ${upserted} reviews across ${products.length} products.`)

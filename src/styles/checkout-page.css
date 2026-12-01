@@ -23,7 +23,7 @@ body.page-content.page-checkout .content-eyebrow {
 
 body.page-content.page-checkout .content-title {
   margin: 0 0 10px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-size: clamp(1.85rem, 4vw, 2.35rem);
   font-weight: 400;
   line-height: 1.1;
@@ -50,7 +50,7 @@ body.page-content.page-checkout .confirm-block {
 body.page-content.page-checkout .checkout-block h2,
 body.page-content.page-checkout .confirm-block h2 {
   margin: 0 0 16px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -69,7 +69,7 @@ body.page-content.page-checkout .field > span i {
 
 body.page-content.page-checkout .field > span {
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -82,7 +82,7 @@ body.page-content.page-checkout .field textarea {
   border-radius: 12px;
   background: #fff;
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-content.page-checkout .field input:focus,
@@ -109,7 +109,7 @@ body.page-content.page-checkout .confirm-summary {
 
 body.page-content.page-checkout .checkout-summary h2,
 body.page-content.page-checkout .confirm-summary h2 {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -123,7 +123,7 @@ body.page-content.page-checkout .summary-cat {
 
 body.page-content.page-checkout .summary-info strong {
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-content.page-checkout .summary-info span,
@@ -133,7 +133,17 @@ body.page-content.page-checkout .summary-points {
 
 body.page-content.page-checkout .summary-price {
   color: #2326c0;
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-figure);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+body.page-content.page-checkout .summary-price-was {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9ca3af;
 }
 
 body.page-content.page-checkout .summary-back {
@@ -146,7 +156,7 @@ body.page-content.page-checkout .summary-back:hover {
 
 body.page-content.page-checkout .checkout-hud-step button {
   color: #878d9a;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-content.page-checkout .checkout-hud-step.is-current button,
@@ -179,7 +189,7 @@ body.page-content.page-checkout .pay-option {
 
 body.page-content.page-checkout .pay-option strong {
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-content.page-checkout .pay-option p {
@@ -239,7 +249,7 @@ body.page-content.page-checkout .field-error {
 body.page-content.page-checkout .checkout-submit {
   background: #2b2fd9;
   color: #fff;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.06em;
   border-radius: 999px;
@@ -261,7 +271,7 @@ body.page-content.page-checkout .stripe-elements-pay {
 
 body.page-content.page-checkout .stripe-elements-pay h3 {
   margin: 0;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -285,7 +295,7 @@ body.page-content.page-checkout .service-point-picker {
 
 body.page-content.page-checkout .service-point-picker legend {
   padding: 0 4px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -301,7 +311,7 @@ body.page-content.page-checkout .service-point-select {
   border-radius: 12px;
   background: #fff;
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
 }
 
@@ -342,14 +352,15 @@ body.page-content.page-checkout .service-point-unavailable {
 }
 
 body.page-content.page-checkout .checkout-submit:hover:not(:disabled) {
-  filter: brightness(1.05);
-  background: #2326c0;
+  filter: none;
+  background: #5256ff;
+  background-image: linear-gradient(120deg, #6366ff, #3b3fe0 50%, #2b2fd9);
 }
 
 body.page-content.page-checkout .checkout-back {
   border-color: rgba(13, 15, 21, 0.14);
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-content.page-checkout .checkout-back:hover {
@@ -483,7 +494,7 @@ body.page-content.page-checkout .checkout-steps li {
   gap: 8px;
   padding: 10px 8px;
   border-radius: 10px;
-  font: 600 12.5px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 12.5px/1.2 var(--font-sans);
   color: #878d9a;
 }
 
@@ -565,7 +576,7 @@ body.page-content.page-checkout .confirm-status-pill {
   border-radius: 999px;
   background: #fff;
   border: 1px solid rgba(13, 15, 21, 0.1);
-  font: 600 12px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 12px/1 var(--font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #565b67;
@@ -591,7 +602,7 @@ body.page-content.page-checkout .confirm-main {
 body.page-content.page-checkout .confirm-block__text {
   margin: 0 0 14px;
   color: #565b67;
-  font: 400 14.5px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 14.5px/1.55 var(--font-sans);
 }
 
 body.page-content.page-checkout .confirm-help {
@@ -605,7 +616,7 @@ body.page-content.page-checkout .confirm-help {
 
 body.page-content.page-checkout .confirm-help a {
   color: #2b2fd9;
-  font: 600 13.5px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13.5px/1.3 var(--font-sans);
   text-decoration: none;
 }
 
@@ -629,7 +640,7 @@ body.page-content.page-checkout .confirm-cta {
   border-radius: 12px;
   background: linear-gradient(135deg, #2b2fd9 0%, #5256ff 100%);
   color: #fff !important;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   letter-spacing: 0.04em;
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(43, 47, 217, 0.18);
@@ -644,7 +655,7 @@ body.page-content.page-checkout .confirm-cta-secondary {
   border: 1px solid rgba(13, 15, 21, 0.12);
   background: #fff;
   color: #0d0f15;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   text-decoration: none;
 }
 

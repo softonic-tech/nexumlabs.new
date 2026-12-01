@@ -13,6 +13,7 @@ import Shipping from './pages/Shipping'
 import Contact from './pages/Contact'
 import Blog from './pages/Blog'
 import BuildAStack from './pages/BuildAStack'
+import PeptideCalculator from './pages/PeptideCalculator'
 import Bundles from './pages/Bundles'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
@@ -28,6 +29,7 @@ import Account from './pages/Account'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { CatalogueProvider } from './context/CatalogueContext'
+import { ReviewsProvider } from './context/ReviewsContext'
 import { FeedbackProvider } from './context/FeedbackContext'
 import { LocaleProvider } from './i18n/LocaleContext'
 import FeedbackUI from './components/FeedbackUI'
@@ -56,6 +58,7 @@ export default function App() {
       <LocaleProvider>
         <FeedbackProvider>
           <CatalogueProvider>
+            <ReviewsProvider>
             <AuthProvider>
               <CartProvider>
                 <ScrollManager />
@@ -80,6 +83,7 @@ export default function App() {
                   <Route path="coa" element={<CoaLibrary />} />
                   <Route path="coa-library" element={<CoaLibrary />} />
                   <Route path="faq" element={<Faq />} />
+                  <Route path="calculator" element={<PeptideCalculator />} />
                   <Route path="shipping" element={<Shipping />} />
                   <Route path="contact" element={<Contact />} />
                   <Route path="blog" element={<Blog />} />
@@ -92,6 +96,7 @@ export default function App() {
                 </Routes>
               </CartProvider>
             </AuthProvider>
+            </ReviewsProvider>
           </CatalogueProvider>
         </FeedbackProvider>
       </LocaleProvider>

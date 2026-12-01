@@ -19,9 +19,6 @@ export default function ProductDetailSpecs({ meta, categoryLabel }) {
     meta?.form ? { label: t('shop.specForm'), value: meta.form } : null,
     meta?.purity ? { label: t('shop.specPurity'), value: meta.purity } : null,
     meta?.reconstitution ? { label: t('shop.specReconstitution'), value: meta.reconstitution } : null,
-    meta?.storageLyophilised
-      ? { label: t('shop.specStorageLyophilised'), value: meta.storageLyophilised }
-      : null,
     meta?.storageReconstituted
       ? { label: t('shop.specStorageReconstituted'), value: meta.storageReconstituted }
       : null,

@@ -79,7 +79,7 @@ body.page-shop .scroll-story--home .film-progress span {
 
 /* Tiger typography + accent (Barlow display headline) */
 body.page-shop .scroll-story--home h1 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 800 !important;
   text-transform: none;
   letter-spacing: -0.02em;
@@ -187,15 +187,23 @@ body.page-shop .signature--nexum img {
   body.page-shop .scroll-story--home .tiger-visual {
     object-fit: cover;
     object-position: center 58% !important;
-    filter: none !important;
+    filter: brightness(0.9) !important;
     transform: none !important;
     animation: none !important;
   }
 
+  /* Copy sits top-left on mobile — moderate upper band (readable, not heavy) */
   body.page-shop .scroll-story--home .image-shade {
     background:
-      linear-gradient(90deg, rgba(8, 10, 16, 0.7) 0%, rgba(8, 10, 16, 0.15) 42%, transparent 72%),
-      linear-gradient(0deg, transparent 0%, transparent 58%, rgba(8, 9, 12, 0.28) 90%, rgba(8, 9, 12, 0.45) 100%) !important;
+      linear-gradient(
+        180deg,
+        rgba(6, 8, 14, 0.62) 0%,
+        rgba(6, 8, 14, 0.48) 30%,
+        rgba(6, 8, 14, 0.28) 55%,
+        rgba(6, 8, 14, 0.22) 78%,
+        rgba(6, 8, 14, 0.42) 100%
+      ),
+      linear-gradient(90deg, rgba(8, 10, 16, 0.58) 0%, rgba(8, 10, 16, 0.22) 55%, transparent 85%) !important;
     opacity: 1 !important;
     animation: none !important;
   }
@@ -343,7 +351,7 @@ body.page-shop .storefront-trust-strip__text strong {
   line-height: 1.25;
   font-weight: 700;
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-style: normal;
 }
 
@@ -351,7 +359,7 @@ body.page-shop .storefront-trust-strip__text em {
   font-size: 12.5px;
   line-height: 1.35;
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-style: normal;
 }
 
@@ -395,7 +403,7 @@ body.page-shop .storefront-below .storefront-search-field > svg {
 
 body.page-shop .storefront-below .storefront-search-field input {
   color: #0d0f15 !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-shop .storefront-below .storefront-search-field input::placeholder {
@@ -405,7 +413,7 @@ body.page-shop .storefront-below .storefront-search-field input::placeholder {
 body.page-shop .storefront-below .storefront-search-field button[type='submit'] {
   background: #2b2fd9 !important;
   color: #fff !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -448,7 +456,7 @@ body.page-shop-listing .shop-page-hero__crumb {
   align-items: center;
   gap: 8px;
   margin: 0 0 20px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -482,7 +490,7 @@ body.page-shop-listing .shop-page-hero__head {
 body.page-shop-listing .shop-page-hero__title {
   margin: 0 0 12px;
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.75rem, 3.2vw, 2.125rem);
   font-weight: 600;
   line-height: 1.15;
@@ -492,7 +500,7 @@ body.page-shop-listing .shop-page-hero__title {
 body.page-shop-listing .shop-page-hero__lead {
   margin: 0;
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(15px, 1.2vw, 16px);
   line-height: 1.55;
   max-width: 42rem;
@@ -560,11 +568,12 @@ body.page-shop .storefront-all-head .shop-eyebrow {
 
 body.page-shop .shop-title {
   color: #0d0f15 !important;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
 }
 
 body.page-shop .shop-lead {
   color: #565b67 !important;
+  font-weight: 500;
 }
 
 body.page-shop .shop-toolbar {
@@ -629,6 +638,11 @@ body.page-shop .shop-category-wrap--mobile {
 }
 
 @media (max-width: 639px) {
+  body.page-shop .vx-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
   body.page-shop .shop-toolbar--unified {
     flex-wrap: nowrap !important;
     row-gap: 0 !important;
@@ -683,7 +697,7 @@ body.page-shop .shop-filter {
   border: 1px solid rgba(13, 15, 21, 0.12) !important;
   background: #fff !important;
   color: #565b67 !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600;
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -722,7 +736,7 @@ body.page-shop .shop-search-wrap svg {
 body.page-shop .catalogue-note,
 body.page-shop .shop-no-results {
   color: #565b67 !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body.page-shop .shop-no-results button {
@@ -866,7 +880,7 @@ body.page-shop .pc-dose {
 
 body.page-shop .pc-title {
   margin: 0 0 2px !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(1.15rem, 1.8vw, 1.42rem) !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
@@ -895,7 +909,7 @@ body.page-shop .pc-volume-bar__btn {
   min-height: 40px;
   border: none;
   background: transparent;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   color: #2b2fd9;
@@ -937,7 +951,7 @@ body.page-shop .pc-price {
 }
 
 body.page-shop .pc-price .pc-amount {
-  font-family: 'Poppins', 'Schibsted Grotesk', sans-serif !important;
+  font-family: var(--font-figure) !important;
   font-size: clamp(1.35rem, 2vw, 1.55rem) !important;
   font-weight: 600 !important;
   color: #0d0f15 !important;
@@ -996,7 +1010,7 @@ body.page-shop .catalog-head {
 body.page-shop .catalog-head__title {
   margin: 0;
   flex: 1 1 200px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.65rem, 3.2vw, 2.15rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1049,7 +1063,7 @@ body.page-shop .pc-verified {
 }
 
 body.page-shop .pc-amount {
-  font-family: 'Poppins', 'Schibsted Grotesk', sans-serif !important;
+  font-family: var(--font-figure) !important;
   color: #0d0f15 !important;
   font-size: 1.25rem !important;
 }
@@ -1075,7 +1089,7 @@ body.page-shop .pc-volume-btn {
   border: 1px solid rgba(13, 15, 21, 0.1);
   background: #fff;
   color: #0d0f15;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1134,10 +1148,16 @@ body.page-shop .pc-low {
   color: #b45309 !important;
 }
 
-body.page-shop .pc-sizes {
+body.page-shop .pc-sizes:not(.pc-sizes--catalog) {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+body.page-shop .product-card-peplab .pc-sizes--catalog {
+  display: flex;
+  flex-wrap: nowrap !important;
+  gap: 5px;
 }
 
 body.page-shop .pc-sizes .pc-size {
@@ -1146,10 +1166,11 @@ body.page-shop .pc-sizes .pc-size {
   border: 1px solid rgba(13, 15, 21, 0.1) !important;
   background: #fff !important;
   color: #565b67 !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: var(--font-sans) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.06em !important;
+  font-variant-numeric: tabular-nums;
   text-transform: uppercase;
 }
 
@@ -1186,14 +1207,14 @@ body.page-shop .qty-stepper button:hover:not(:disabled) {
 body.page-shop .pc-qty span,
 body.page-shop .qty-stepper span {
   color: #0d0f15 !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 body.page-shop .pc-add {
   border: none !important;
   background: #2b2fd9 !important;
   color: #fff !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em !important;
   border-radius: 12px !important;
@@ -1220,7 +1241,7 @@ body.page-shop .pc-add.is-added:hover {
 
 body.page-shop .pc-bnpl {
   color: #878d9a !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 body.page-shop .pc-bnpl strong {
@@ -1232,7 +1253,7 @@ body.page-shop .bnpl-zip,
 body.page-shop .bnpl-klarna {
   color: #565b67 !important;
   font-weight: 600 !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 /* —— Desktop: larger catalogue + product cards —— */
@@ -1249,11 +1270,11 @@ body.page-shop .bnpl-klarna {
 
   body.page-shop .storefront-all-head .shop-eyebrow {
     font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
-    font-family: 'Instrument Serif', Georgia, serif !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
     letter-spacing: -0.02em !important;
     text-transform: none !important;
     color: #0d0f15 !important;
-    font-weight: 400 !important;
   }
 
   body.page-shop .shop-title {
@@ -1404,6 +1425,10 @@ body.page-shop .bnpl-klarna {
     max-width: 1560px;
   }
 
+  body.page-shop .coa-home.section-wrap {
+    max-width: 1560px;
+  }
+
   body.page-shop .vx-product-grid {
     gap: 28px !important;
   }
@@ -1455,25 +1480,165 @@ body.page-shop .coa-home {
 
 body.page-shop .coa-home {
   position: relative;
+  --section-pad: clamp(16px, 5vw, 32px);
   padding: clamp(48px, 6vw, 72px) 0 clamp(56px, 7vw, 80px);
   overflow: hidden;
   border-top: 1px solid rgba(13, 15, 21, 0.06);
-  background: linear-gradient(165deg, #f0f2f9 0%, #f8f9fc 42%, #ffffff 100%);
+  background: #ffffff;
+}
+
+/* Match catalogue `.section-wrap` width + side gutters */
+body.page-shop .coa-home.section-wrap {
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--section-pad);
+  box-sizing: border-box;
 }
 
 body.page-shop .coa-home__ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 12% 0%, rgba(43, 47, 217, 0.09), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 92% 100%, rgba(43, 47, 217, 0.06), transparent 50%);
-  opacity: 0.9;
+  display: none;
 }
 
 body.page-shop .coa-home__inner {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 40px);
+}
+
+body.page-shop .coa-home__aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.5vw, 24px);
+  min-width: 0;
+  width: 100%;
+}
+
+body.page-shop .coa-home__head {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 1080px) {
+  body.page-shop .coa-home__head {
+    gap: 14px;
+    margin-bottom: clamp(4px, 0.5vw, 8px);
+  }
+
+  body.page-shop .coa-home__lead {
+    max-width: min(46rem, 72ch);
+  }
+}
+
+body.page-shop .coa-home__eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2d3fe7;
+}
+
+body.page-shop .coa-home__eyebrow::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2d3fe7;
+}
+
+body.page-shop .coa-home__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.2vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #0d0f15;
+}
+
+body.page-shop .coa-home__lead {
+  margin: 0;
+  max-width: 26rem;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #6b7280;
+}
+
+body.page-shop .coa-home__explainer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body.page-shop .coa-home__explainer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 18px 18px 16px;
+  border: 1px solid rgba(13, 15, 21, 0.09);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.page-shop .coa-home__explainer-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 10px;
+  background: #ebefff;
+  color: #2d3fe7;
+}
+
+body.page-shop .coa-home__explainer-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+body.page-shop .coa-home__explainer-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+body.page-shop .coa-home__explainer-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #2d3fe7;
+}
+
+body.page-shop .coa-home__explainer-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b7280;
 }
 
 body.page-coa .coa-page-hero {
@@ -1503,7 +1668,7 @@ body.page-coa .coa-page-hero__crumb a:hover {
 
 body.page-coa .coa-page-hero__title {
   margin: 0 0 12px;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -1539,6 +1704,10 @@ body.page-coa .coa-register {
   justify-content: space-between;
   gap: 20px 28px;
   margin-bottom: clamp(24px, 4vw, 36px);
+}
+
+body.page-shop .coa-home__top {
+  margin-bottom: 0;
 }
 
 .coa-home__intro {
@@ -1621,12 +1790,12 @@ body.page-coa .coa-register {
 
 .coa-home__explainer-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: #0d0f15;
 }
 
 .coa-home__explainer-body {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: #565b67;
 }
@@ -1636,8 +1805,462 @@ body.page-coa .coa-register {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+}
+
+body.page-shop .coa-home__more-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: clamp(20px, 3vw, 28px) 0 0;
+  text-align: center;
+}
+
+body.page-shop .coa-home__more {
+  justify-self: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 15, 21, 0.12);
+  background: #ffffff;
+  color: #0d0f15;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body.page-shop .coa-home__more:hover {
+  border-color: rgba(43, 47, 217, 0.28);
+  color: #2d3fe7;
+  box-shadow: 0 8px 24px rgba(13, 15, 21, 0.06);
+}
+
+body.page-shop .coa-home__rail {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Home COA cards — match nexumlabs.eu compact layout */
+body.page-shop .coa-home .coa-home__grid {
+  gap: 16px;
+}
+
+@media (min-width: 1080px) {
+  body.page-shop .coa-home .coa-home__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: clamp(14px, 1.6vw, 20px);
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  body.page-shop .coa-home .coa-home__grid > li {
+    flex: unset;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    scroll-snap-align: unset;
+  }
+
+  body.page-shop .coa-home .coa-card.coa-card--compact {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+body.page-shop .coa-home .coa-home__grid > li {
+  min-width: 0;
+}
+
+body.page-shop .coa-home .coa-card.coa-card--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 18px 16px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  background: #ffffff;
+}
+
+/* Compact COA thumbnail — cropped strip, opens PDF on click */
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact {
+  display: block;
+  margin: 0 0 14px;
+  width: 100%;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-card__preview {
+  display: block;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview {
+  aspect-ratio: auto;
+  height: 188px;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  background: #f8f9fc;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview img {
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview--placeholder {
+  height: 188px;
+  gap: 6px;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview__pdf {
+  font-size: 11px;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__purity--lead {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 10px;
+  width: 100%;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__product {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #565b67;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__facts {
+  margin-top: 0;
+  padding-top: 0;
+  gap: 12px 16px;
+  border-top: none;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__fact dt {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__fact dd {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f3f4f8;
+  border-radius: 14px;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify .coa-card__fact {
+  margin: 0;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #0d0f15;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2d3fe7;
+  text-decoration: none;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify-link:hover {
+  color: #2434c9;
+  text-decoration: underline;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify-link .coa-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__verify-link .coa-card__icon img {
+  width: 14px;
+  height: 14px;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__purity {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ebebff;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__purity-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2326c0;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__purity-value {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #2326c0;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-shop .coa-home .coa-card--compact .coa-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+  width: 100%;
+}
+
+body.page-shop .coa-home .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.page-shop .coa-home .btn--primary {
+  background: #2d3fe7;
+  color: #ffffff;
+  border-color: #2d3fe7;
+}
+
+body.page-shop .coa-home .btn--primary:hover {
+  background: #2434c9;
+  border-color: #2434c9;
+  color: #ffffff;
+}
+
+body.page-shop .coa-home .btn--ghost {
+  background: #ffffff;
+  color: #0d0f15;
+  border-color: rgba(13, 15, 21, 0.14);
+}
+
+body.page-shop .coa-home .btn--ghost:hover {
+  border-color: rgba(43, 47, 217, 0.28);
+  color: #2326c0;
+  background: #ffffff;
+}
+
+body.page-shop .coa-home .btn--sm {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+/* —— COA home section: responsive (shop) —— */
+@media (max-width: 1079px) {
+  body.page-shop .coa-home__lead {
+    max-width: none;
+  }
+
+  body.page-shop .coa-home {
+    overflow-x: clip;
+  }
+
+  body.page-shop .coa-home__rail {
+    overflow: visible;
+  }
+
+  body.page-shop .coa-home .coa-home__grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding: 4px 2px 14px;
+    margin: 0 calc(-1 * var(--section-pad));
+    padding-left: var(--section-pad);
+    padding-right: var(--section-pad);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(13, 15, 21, 0.22) transparent;
+  }
+
+  body.page-shop .coa-home .coa-home__grid > li {
+    flex: 0 0 min(78vw, 300px);
+    width: min(78vw, 300px);
+    max-width: none;
+    min-height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  body.page-shop .coa-home .coa-home__grid .coa-card--compact {
+    height: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  body.page-shop .coa-home {
+    padding-block: clamp(36px, 8vw, 48px) clamp(44px, 9vw, 56px);
+  }
+
+  body.page-shop .coa-home__head {
+    gap: 10px;
+  }
+
+  body.page-shop .coa-home__title {
+    font-size: clamp(1.5rem, 6.5vw, 1.85rem);
+  }
+
+  body.page-shop .coa-home__explainer-item {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  body.page-shop .coa-home .coa-home__grid > li {
+    flex-basis: min(84vw, 300px);
+    width: min(84vw, 300px);
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__title {
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__purity-value {
+    font-size: clamp(1.35rem, 6vw, 1.625rem);
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__code {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    font-size: 13px;
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__verify-link {
+    flex-wrap: wrap;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  body.page-shop .coa-home__more {
+    width: 100%;
+    max-width: 22rem;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 639px) {
+  body.page-shop .coa-home.section-wrap {
+    padding-inline: 10px;
+    --section-pad: 10px;
+  }
+}
+
+@media (max-width: 479px) {
+  body.page-shop .coa-home {
+    --section-pad: 10px;
+  }
+
+  body.page-shop .coa-home__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    gap: 7px;
+  }
+
+  body.page-shop .coa-home__lead {
+    font-size: 14px;
+  }
+
+  body.page-shop .coa-home .coa-card.coa-card--compact {
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview,
+  body.page-shop .coa-home .coa-card--compact .coa-card__doc--compact .coa-preview--placeholder {
+    height: clamp(148px, 42vw, 172px);
+  }
+
+  body.page-shop .coa-home .coa-card--compact .coa-card__facts {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body.page-shop .coa-home__more {
+    max-width: none;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -1757,7 +2380,7 @@ body.page-coa .coa-register {
 }
 
 .coa-teaser__purity-v {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-figure);
   font-size: 1.25rem;
   font-weight: 600;
   color: #2326c0;
@@ -1835,6 +2458,34 @@ body.page-coa .coa-register {
   gap: 10px;
 }
 
+.coa-teaser--skeleton .coa-teaser__body--compact {
+  padding: 4px 2px 2px;
+  width: 100%;
+}
+
+.coa-teaser__shimmer--coa-preview {
+  height: 188px;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+
+.coa-teaser__shimmer--purity {
+  height: 46px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.coa-teaser__shimmer--btn {
+  height: 44px;
+  width: 100%;
+  border-radius: 999px;
+}
+
+.coa-teaser__shimmer--btn-ghost {
+  opacity: 0.65;
+}
+
 .coa-teaser__shimmer {
   border-radius: 8px;
   background: linear-gradient(90deg, #e8eaf3 0%, #f5f6fa 45%, #e8eaf3 90%);
@@ -1878,15 +2529,18 @@ body.page-coa .coa-register {
 
 .coa-home__title {
   margin: 0;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.625rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #0d0f15;
 }
 
 .coa-home__lead {
   margin: 0;
   max-width: 40rem;
+  font-size: 16px;
   color: #565b67;
   line-height: 1.55;
 }
@@ -2062,7 +2716,7 @@ body.page-coa .coa-register {
 }
 
 .coa-card__purity-value {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-figure);
   font-size: 1.5rem;
   font-weight: 600;
   color: #0d0f15;

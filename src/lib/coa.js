@@ -8,41 +8,80 @@ function parsePurityPercent(text) {
   return m ? Number(m[1]) : null
 }
 
+function coaPreviewStoragePath(storedCoaUrl) {
+  if (!storedCoaUrl || typeof storedCoaUrl !== 'string') return ''
+  const trimmed = storedCoaUrl.trim()
+  if (!trimmed) return ''
+  if (/\/preview\.webp$/i.test(trimmed)) return trimmed
+  if (/\/certificate\.pdf$/i.test(trimmed)) {
+    return trimmed.replace(/certificate\.pdf$/i, 'preview.webp')
+  }
+  const base = trimmed.replace(/\/[^/]+$/, '')
+  return base ? `${base}/preview.webp` : ''
+}
+
 function mapSupabaseProduct(row) {
   const url = resolveCoaDocumentUrl(row.coa_url)
   if (!url) return null
+  const previewPath = coaPreviewStoragePath(row.coa_url)
+  const previewUrl = previewPath ? resolveCoaDocumentUrl(previewPath) : null
+  const laboratory =
+    typeof row.coa_laboratory === 'string' && row.coa_laboratory.trim()
+      ? row.coa_laboratory.trim()
+      : 'Independent lab'
+  const verificationKey =
+    typeof row.coa_verification_key === 'string' && row.coa_verification_key.trim()
+      ? row.coa_verification_key.trim()
+      : null
+  const verificationUrl =
+    typeof row.coa_verification_url === 'string' && row.coa_verification_url.trim()
+      ? row.coa_verification_url.trim()
+      : null
   return {
     id: `sb-product-${row.id}`,
     source: 'supabase',
     sample: row.name,
     lotCode: row.lot || null,
     purityPercent: parsePurityPercent(row.purity),
-    laboratory: 'Independent lab',
-    verificationKey: null,
-    verificationUrl: null,
+    laboratory,
+    verificationKey,
+    verificationUrl,
     fileType: 'application/pdf',
     productSlug: row.id,
     productName: row.name,
     fileUrl: url,
     downloadUrl: url,
-    previewUrl: null,
+    previewUrl: previewUrl || null,
   }
 }
 
+const PRODUCT_COA_SELECT =
+  'id, name, lot, purity, coa_url, coa_verification_key, coa_verification_url, coa_laboratory'
+const PRODUCT_COA_SELECT_LEGACY = 'id, name, lot, purity, coa_url'
+
 async function fetchSupabaseCertificates() {
   if (!isSupabaseConfigured || !supabasePublic) return []
-  const [{ data: products, error: pErr }, { data: variants, error: vErr }] = await Promise.all([
-    supabasePublic
+  let productsQuery = supabasePublic
+    .from('products')
+    .select(PRODUCT_COA_SELECT)
+    .eq('active', true)
+    .not('coa_url', 'is', null)
+
+  let { data: products, error: pErr } = await productsQuery
+  if (pErr?.message?.includes('coa_verification')) {
+    ;({ data: products, error: pErr } = await supabasePublic
       .from('products')
-      .select('id, name, lot, purity, coa_url')
+      .select(PRODUCT_COA_SELECT_LEGACY)
       .eq('active', true)
-      .not('coa_url', 'is', null),
-    supabasePublic
-      .from('product_variants')
-      .select('product_id, coa_url, label')
-      .eq('active', true)
-      .not('coa_url', 'is', null),
-  ])
+      .not('coa_url', 'is', null))
+  }
+
+  const { data: variants, error: vErr } = await supabasePublic
+    .from('product_variants')
+    .select('product_id, coa_url, label')
+    .eq('active', true)
+    .not('coa_url', 'is', null)
+
   if (pErr || vErr) {
     console.warn(
       'Supabase COA query failed:',
@@ -61,6 +100,8 @@ async function fetchSupabaseCertificates() {
     if (bySlug.has(variant.product_id)) continue
     const url = resolveCoaDocumentUrl(variant.coa_url)
     if (!url) continue
+    const previewPath = coaPreviewStoragePath(variant.coa_url)
+    const previewUrl = previewPath ? resolveCoaDocumentUrl(previewPath) : null
     bySlug.set(variant.product_id, {
       id: `sb-variant-${variant.product_id}-${variant.label}`,
       source: 'supabase',
@@ -75,25 +116,88 @@ async function fetchSupabaseCertificates() {
       productName: variant.label,
       fileUrl: url,
       downloadUrl: url,
-      previewUrl: null,
+      previewUrl: previewUrl || null,
     })
   }
 
   return [...bySlug.values()]
 }
 
+function slugKey(row) {
+  const slug = String(row.productSlug || '').toLowerCase().trim()
+  if (slug) return `slug:${slug}`
+  return (
+    String(row.lotCode || row.id || row.sample || '')
+      .toLowerCase()
+      .trim() || row.id
+  )
+}
+
+/** Fill verification / lab fields on Supabase rows from matching Nexum API entries. */
+function enrichSupabaseWithNexum(primary, nexumRows) {
+  const nexumBySlug = new Map()
+  for (const row of nexumRows) {
+    const slug = String(row.productSlug || '').toLowerCase().trim()
+    if (slug && !nexumBySlug.has(slug)) nexumBySlug.set(slug, row)
+  }
+
+  return primary.map((row) => {
+    const slug = String(row.productSlug || '').toLowerCase().trim()
+    const nexum = slug ? nexumBySlug.get(slug) : null
+    if (!nexum) return row
+
+    return {
+      ...row,
+      sample: nexum.sample || row.sample,
+      lotCode: row.lotCode || nexum.lotCode,
+      purityPercent: row.purityPercent ?? nexum.purityPercent,
+      laboratory:
+        row.laboratory && row.laboratory !== 'Independent lab'
+          ? row.laboratory
+          : nexum.laboratory || row.laboratory,
+      verificationKey: row.verificationKey || nexum.verificationKey,
+      verificationUrl: row.verificationUrl || nexum.verificationUrl,
+    }
+  })
+}
+
+function mergeCertificateLists(primary, secondary) {
+  const enrichedPrimary = enrichSupabaseWithNexum(primary, secondary)
+  const byKey = new Map()
+
+  for (const row of enrichedPrimary) {
+    byKey.set(slugKey(row), row)
+  }
+  for (const row of secondary) {
+    const key = slugKey(row)
+    if (!byKey.has(key)) byKey.set(key, row)
+  }
+  return [...byKey.values()]
+}
+
 /**
- * Published COAs: Supabase `coa_url` first; if none, optional Nexum public API
- * (`VITE_NEXUM_API_URL`) until PDFs are seeded into storage.
+ * Prefer Supabase when `coa_url` is set (local PDF + preview in storage);
+ * merge in Nexum API rows for any products not yet mirrored in storage.
  */
 export async function fetchPublishedCertificates() {
   try {
-    const fromSupabase = await fetchSupabaseCertificates()
-    if (fromSupabase.length) return fromSupabase
-    return await fetchNexumPublishedCertificates()
+    const [fromSupabase, fromNexum] = await Promise.all([
+      fetchSupabaseCertificates(),
+      fetchNexumPublishedCertificates(),
+    ])
+    if (fromSupabase.length) {
+      return mergeCertificateLists(fromSupabase, fromNexum)
+    }
+    return fromNexum
   } catch (err) {
     console.warn('fetchPublishedCertificates failed:', err instanceof Error ? err.message : err)
-    return fetchNexumPublishedCertificates()
+    try {
+      const fromNexum = await fetchNexumPublishedCertificates()
+      if (fromNexum.length) return fromNexum
+      return await fetchSupabaseCertificates()
+    } catch {
+      return []
+    }
   }
 }
 

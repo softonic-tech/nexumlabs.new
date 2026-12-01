@@ -2,7 +2,8 @@
 body.page-coa .coa-page,
 body.page-coa .coa-register,
 body.page-coa .site,
-body.page-shop .home-coa-band {
+body.page-shop .home-coa-band,
+body.page-shop .coa-home {
   background: #ffffff;
 }
 
@@ -18,7 +19,7 @@ body.page-shop .home-coa-band {
   gap: 8px;
   margin-top: 14px;
   padding: 0;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
@@ -98,7 +99,7 @@ body.page-shop .home-coa-band {
   min-width: 0;
   border: 0;
   padding: 13px 0;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   color: #0d0f15;
   background: transparent;
@@ -197,7 +198,7 @@ a.coa-register-card__thumb:hover {
 
 .coa-register-card__title {
   margin: 0 0 16px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-size: clamp(1.35rem, 2.4vw, 1.65rem);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -324,7 +325,7 @@ a.coa-register-card__thumb:hover {
 }
 
 .coa-register-card__purity-value {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-figure);
   font-size: clamp(1.5rem, 2.5vw, 1.85rem);
   font-weight: 600;
   line-height: 1;

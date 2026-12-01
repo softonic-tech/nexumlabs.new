@@ -41,7 +41,7 @@ body.page-account .account-avatar {
   flex-shrink: 0;
   background: linear-gradient(145deg, #2b2fd9, #5256ff);
   color: #fff;
-  font: 700 1.05rem/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 700 1.05rem/1 var(--font-sans);
   letter-spacing: 0.02em;
 }
 
@@ -57,7 +57,7 @@ body.page-account .account-kicker {
 
 body.page-account .account-name {
   margin: 0 0 4px;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-weight: 400;
   font-size: clamp(1.65rem, 3.5vw, 2.1rem);
   line-height: 1.15;
@@ -68,7 +68,7 @@ body.page-account .account-name {
 body.page-account .account-email {
   margin: 0;
   color: #565b67;
-  font: 400 14px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 14px/1.4 var(--font-sans);
   word-break: break-all;
 }
 
@@ -90,14 +90,14 @@ body.page-account .account-stat {
 }
 
 body.page-account .account-stat span {
-  font: 600 10px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 10px/1 var(--font-sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #878d9a;
 }
 
 body.page-account .account-stat strong {
-  font: 700 1.15rem/1.1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 700 1.15rem/1.1 var(--font-sans);
   color: #0d0f15;
 }
 
@@ -122,7 +122,7 @@ body.page-account .account-tabs button {
   padding: 11px 14px;
   background: transparent;
   color: #565b67;
-  font: 600 14px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 14px/1.2 var(--font-sans);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -188,14 +188,14 @@ body.page-account .account-panel__head {
 
 body.page-account .account-panel h2 {
   margin: 0 0 4px;
-  font: 600 1.15rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 1.15rem/1.3 var(--font-sans);
   color: #0d0f15;
 }
 
 body.page-account .account-panel__lede {
   margin: 0;
   color: #878d9a;
-  font: 400 13.5px/1.45 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 13.5px/1.45 var(--font-sans);
 }
 
 /* Buttons */
@@ -209,7 +209,7 @@ body.page-account .account-panel .checkout-submit {
   padding: 12px 18px;
   background: linear-gradient(135deg, #2b2fd9 0%, #5256ff 100%);
   color: #fff;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
@@ -232,7 +232,7 @@ body.page-account .account-btn-secondary {
   padding: 10px 14px;
   background: #fff;
   color: #0d0f15;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
 }
@@ -248,7 +248,7 @@ body.page-account .account-signout {
   background: #fff;
   color: #565b67;
   padding: 10px 14px;
-  font: 600 12px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 12px/1 var(--font-sans);
   cursor: pointer;
 }
 
@@ -260,7 +260,7 @@ body.page-account .account-signout:hover {
 
 body.page-account .account-link {
   color: #2b2fd9;
-  font: 600 13.5px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13.5px/1.4 var(--font-sans);
   text-decoration: none;
 }
 
@@ -286,7 +286,7 @@ body.page-account .account-panel .field {
 
 body.page-account .account-panel .field > span {
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
 
@@ -325,21 +325,21 @@ body.page-account .account-empty {
 }
 
 body.page-account .account-empty strong {
-  font: 600 1rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 1rem/1.3 var(--font-sans);
   color: #0d0f15;
 }
 
 body.page-account .account-empty p {
   margin: 0 0 8px;
   color: #878d9a;
-  font: 400 14px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 14px/1.5 var(--font-sans);
   max-width: 36ch;
 }
 
 body.page-account .account-muted {
   margin: 0;
   color: #878d9a;
-  font: 400 14px/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 14px/1.55 var(--font-sans);
 }
 
 body.page-account .account-muted a {
@@ -372,7 +372,7 @@ body.page-account .account-order-head {
 body.page-account .account-order-head strong {
   display: block;
   color: #0d0f15;
-  font: 600 14px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 14px/1.3 var(--font-sans);
 }
 
 body.page-account .account-order-head span {
@@ -390,7 +390,7 @@ body.page-account .account-order-meta em {
   display: block;
   font-style: normal;
   color: #2b2fd9;
-  font: 600 11px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 11px/1 var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -413,7 +413,7 @@ body.page-account .account-order-items li {
   justify-content: space-between;
   gap: 10px;
   color: #565b67;
-  font: 400 13px/1.35 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 13px/1.35 var(--font-sans);
 }
 
 /* Security cards */
@@ -448,14 +448,14 @@ body.page-account .account-security-card h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font: 600 0.95rem/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 0.95rem/1.3 var(--font-sans);
   color: #0d0f15;
 }
 
 body.page-account .account-security-card p {
   margin: 0;
   color: #878d9a;
-  font: 400 13.5px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 13.5px/1.5 var(--font-sans);
   max-width: 48ch;
 }
 
@@ -466,7 +466,7 @@ body.page-account .account-pill {
   border-radius: 999px;
   background: rgba(13, 15, 21, 0.08);
   color: #565b67;
-  font: 700 10px/1 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 700 10px/1 var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -522,13 +522,13 @@ body.page-account .account-mfa-tip__copy {
 body.page-account .account-mfa-tip__copy strong {
   display: block;
   margin: 0 0 4px;
-  font: 600 15px/1.3 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 15px/1.3 var(--font-sans);
   color: #0d0f15;
 }
 
 body.page-account .account-mfa-tip__copy p {
   margin: 0;
-  font: 400 13.5px/1.5 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 400 13.5px/1.5 var(--font-sans);
   color: #565b67;
   max-width: 52ch;
 }
@@ -545,7 +545,7 @@ body.page-account .account-mfa-tip__primary {
   padding: 10px 14px;
   background: #2b2fd9;
   color: #fff;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   cursor: pointer;
 }
 
@@ -555,7 +555,7 @@ body.page-account .account-mfa-tip__ghost {
   padding: 10px 14px;
   background: #fff;
   color: #565b67;
-  font: 600 13px/1.2 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 600 13px/1.2 var(--font-sans);
   cursor: pointer;
 }
 
@@ -576,7 +576,7 @@ body.page-account .auth-banner {
   padding: 10px 12px;
   border-radius: 10px;
   margin: 0;
-  font: 500 13.5px/1.4 'Schibsted Grotesk', system-ui, sans-serif;
+  font: 500 13.5px/1.4 var(--font-sans);
 }
 
 @media (max-width: 640px) {

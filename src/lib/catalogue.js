@@ -5,6 +5,7 @@ import {
   groupProducts,
 } from '../data/catalogue'
 import { normalizeProductCategorySlug } from './product-category-slugs'
+import { hasResolvableProductImage } from './product-image-guard'
 import { productImageUrl } from './product-images'
 import { isSupabaseConfigured, supabasePublic } from './supabase'
 
@@ -26,6 +27,7 @@ export function mapDbToSkus(products, variants) {
   const skus = []
   for (const variant of sorted) {
     if (variant.active === false) continue
+    if (!hasResolvableProductImage(variant.img)) continue
     const product = byProduct.get(variant.product_id)
     if (!product) continue
 

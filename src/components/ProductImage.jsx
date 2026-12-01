@@ -13,6 +13,7 @@ export default function ProductImage({
   loading = 'lazy',
   decoding = 'async',
   fallback = PRODUCT_IMAGE_FALLBACK,
+  onLoad,
 }) {
   const resolved = resolveProductImage(src)
   const [failed, setFailed] = useState(false)
@@ -33,6 +34,7 @@ export default function ProductImage({
       loading={loading}
       decoding={decoding}
       referrerPolicy="no-referrer"
+      onLoad={onLoad}
       onError={() => {
         if (!failed && finalSrc !== fallback) setFailed(true)
       }}

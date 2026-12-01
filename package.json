@@ -10,19 +10,24 @@
     "backend:dev": "npm run dev --prefix backend",
     "backend:start": "npm run start --prefix backend",
     "admin:dev": "npm run dev --prefix admin",
-    "admin:build": "npm run build --prefix admin"
+    "admin:build": "npm run build --prefix admin",
+    "seed:coas": "node admin/scripts/seed-coas-from-nexum-api.mjs",
+    "seed:transparent-images": "node admin/scripts/seed-nexum-transparent-images.mjs",
+    "seed:bac-water": "node admin/scripts/seed-bac-water.mjs",
+    "seed:reviews": "node admin/scripts/seed-product-reviews.mjs"
   },
   "dependencies": {
-    "dotenv": "^16.3.1",
-    "zod": "^3.22.4",
     "@stripe/react-stripe-js": "^7.1.0",
     "@stripe/stripe-js": "^10.4.0",
     "@supabase/supabase-js": "^2.116.0",
+    "dotenv": "^16.3.1",
     "framer-motion": "^11.18.2",
+    "lucide-react": "^1.84.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-icons": "^5.7.0",
-    "react-router-dom": "^7.6.2"
+    "react-router-dom": "^7.6.2",
+    "zod": "^3.22.4"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.5.2",

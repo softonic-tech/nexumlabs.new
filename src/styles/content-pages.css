@@ -16,7 +16,7 @@ body.page-content .content-eyebrow {
 }
 
 body.page-content .content-title {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.03em;
   font-weight: 400;
   font-size: clamp(2rem, 4.5vw, 2.85rem);
   line-height: 1.1;
@@ -27,7 +27,7 @@ body.page-content .content-title {
 
 body.page-content .content-body {
   color: #565b67;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -41,7 +41,7 @@ body.page-content .content-body .lead {
 }
 
 body.page-content .content-body h2 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.25rem, 2.5vw, 1.5rem);
   font-weight: 600;
   line-height: 1.25;
@@ -51,7 +51,7 @@ body.page-content .content-body h2 {
 }
 
 body.page-content .content-body h3 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.0625rem;
   font-weight: 600;
   color: #0d0f15;
@@ -120,7 +120,7 @@ body.page-content .faq-page-list summary {
   cursor: pointer;
   list-style: none;
   padding: clamp(16px, 2.5vw, 20px) clamp(18px, 3vw, 22px);
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(15px, 1.4vw, 16px);
   font-weight: 600;
   line-height: 1.4;
@@ -178,7 +178,7 @@ body.page-content .callout {
 }
 
 body.page-content .callout h2 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.0625rem;
   font-weight: 600;
   color: #0d0f15;

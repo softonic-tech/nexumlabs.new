@@ -21,6 +21,7 @@ const ALWAYS_SCROLLED = new Set([
   '/coa',
   '/coa-library',
   '/faq',
+  '/calculator',
   '/shipping',
   '/contact',
   '/build-a-stack',
@@ -42,18 +43,22 @@ const HIDE_FLOAT = new Set([
   '/account',
 ])
 
+const PRODUCT_DETAIL = /^\/products\/[^/]+$/
+
 export default function Layout() {
   const { pathname } = useLocation()
   const forceScrolled = ALWAYS_SCROLLED.has(pathname) || pathname.startsWith('/order/')
+  const isProductDetail = PRODUCT_DETAIL.test(pathname)
   const hideFloat = HIDE_FLOAT.has(pathname) || pathname.startsWith('/order/')
+  const showFloatingShop = !hideFloat && !isProductDetail
 
   return (
     <div className="site">
       <Header forceScrolled={forceScrolled} />
       <Outlet />
       <Footer />
-      {!hideFloat && <FloatingShop />}
-      <FloatingWhatsApp raised={!hideFloat} />
+      {showFloatingShop ? <FloatingShop /> : null}
+      <FloatingWhatsApp raised={showFloatingShop} />
       <CartDrawer />
       <CartToast />
     </div>

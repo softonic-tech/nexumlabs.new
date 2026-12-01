@@ -18,6 +18,19 @@ function formatPurity(value, locale) {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value) + '%'
 }
 
+function coaDownloadHref(certificate) {
+  const base = certificate.downloadUrl || certificate.fileUrl
+  if (!base) return ''
+  if (
+    certificate.source === 'nexum' ||
+    /\/v1\/certificates\/[^/]+\/file/.test(base)
+  ) {
+    const sep = base.includes('?') ? '&' : '?'
+    return `${base}${sep}download=1`
+  }
+  return base
+}
+
 function maskVerificationKey(key) {
   if (!key || typeof key !== 'string') return ''
   const trimmed = key.trim()
@@ -148,17 +161,27 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
     )
   }
 
+  const isCompact = variant === 'compact'
+  const pdfHref = certificate.fileUrl || certificate.downloadUrl
+  const downloadHref = coaDownloadHref(certificate)
+  const previewSrc = certificate.previewUrl
+
   const preview =
-    certificate.previewUrl ? (
+    previewSrc ? (
       <div className="coa-preview">
         <img
-          src={certificate.previewUrl}
+          src={previewSrc}
           alt=""
           loading="lazy"
           decoding="async"
-          width={220}
-          height={311}
+          width={isCompact ? 900 : 220}
+          height={isCompact ? 1273 : 311}
         />
+      </div>
+    ) : pdfHref ? (
+      <div className="coa-preview coa-preview--placeholder">
+        <CoaIcon name="pdf" />
+        <span className="coa-preview__pdf">PDF</span>
       </div>
     ) : (
       <div className="coa-preview coa-preview--placeholder" aria-hidden="true">
@@ -167,10 +190,11 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
       </div>
     )
 
-  const docInner = certificate.fileUrl ? (
+  const previewLinkClass = isCompact ? 'coa-card__preview' : 'coa-card__preview-link'
+  const docInner = pdfHref ? (
     <a
-      className="coa-card__preview-link"
-      href={certificate.fileUrl}
+      className={previewLinkClass}
+      href={pdfHref}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -181,9 +205,34 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
     preview
   )
 
+  const verifyLabel = (coa.verify || 'Verify on {site}').replace(
+    '{site}',
+    verificationSite(certificate.verificationUrl),
+  )
+
+  const actionButtons =
+    pdfHref ? (
+      <>
+        <a className={isCompact ? 'btn btn--primary btn--sm' : 'button button--ghost coa-card__btn'} href={pdfHref} target="_blank" rel="noopener noreferrer">
+          {!isCompact ? <CoaIcon name="pdf" /> : null}
+          {coa.enlarge}
+        </a>
+        <a
+          className={isCompact ? 'btn btn--ghost btn--sm' : 'button coa-card__btn'}
+          href={downloadHref || pdfHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          download={!isCompact ? true : undefined}
+        >
+          {!isCompact ? <CoaIcon name="pdf" /> : null}
+          {coa.download}
+        </a>
+      </>
+    ) : null
+
   return (
     <article className={`coa-card coa-card--${variant}`}>
-      <div className="coa-card__doc">{docInner}</div>
+      <div className={`coa-card__doc${isCompact ? ' coa-card__doc--compact' : ''}`}>{docInner}</div>
 
       <div className="coa-card__main">
         <header className="coa-card__head">
@@ -194,6 +243,13 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
             </p>
           ) : null}
         </header>
+
+        {isCompact && purity ? (
+          <div className="coa-card__purity coa-card__purity--lead">
+            <span className="coa-card__purity-label">{coa.fields.purity}</span>
+            <span className="coa-card__purity-value">{purity}</span>
+          </div>
+        ) : null}
 
         <dl className="coa-card__facts">
           {certificate.lotCode ? (
@@ -215,15 +271,19 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
             {certificate.verificationKey ? (
               <dl className="coa-card__fact">
                 <dt>{coa.fields.verificationKey}</dt>
-                <dd>
-                  <div className="coa-card__code-row">
-                    <span className="coa-card__code">{certificate.verificationKey}</span>
-                    <button type="button" className="coa-card__copy" onClick={copyKey}>
-                      <CoaIcon name="copy" />
-                      {coa.copyKey || 'Copy'}
-                    </button>
-                  </div>
-                </dd>
+                {isCompact ? (
+                  <dd className="coa-card__code">{certificate.verificationKey}</dd>
+                ) : (
+                  <dd>
+                    <div className="coa-card__code-row">
+                      <span className="coa-card__code">{certificate.verificationKey}</span>
+                      <button type="button" className="coa-card__copy" onClick={copyKey}>
+                        <CoaIcon name="copy" />
+                        {coa.copyKey || 'Copy'}
+                      </button>
+                    </div>
+                  </dd>
+                )}
               </dl>
             ) : null}
             {certificate.verificationUrl ? (
@@ -234,45 +294,32 @@ export default function CertificateCard({ certificate, variant = 'row' }) {
                 rel="noopener noreferrer"
               >
                 <CoaIcon name="external-link" />
-                {(coa.verify || 'Verify on {site}').replace(
-                  '{site}',
-                  verificationSite(certificate.verificationUrl),
-                )}
+                {verifyLabel}
               </a>
             ) : null}
           </div>
         )}
 
-        <div className="coa-card__actions">
-          {certificate.fileUrl ? (
-            <a
-              className="button button--ghost coa-card__btn"
-              href={certificate.fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <CoaIcon name="pdf" />
-              {coa.enlarge}
-            </a>
-          ) : null}
-          {certificate.downloadUrl ? (
-            <a className="button coa-card__btn" href={certificate.downloadUrl} download>
-              <CoaIcon name="pdf" />
-              {coa.download}
-            </a>
-          ) : null}
-          {certificate.productSlug ? (
-            <Link className="coa-card__product-link" to={`/products/${certificate.productSlug}`}>
-              {(coa.molecule?.buyLink || 'Buy {product}').replace(
-                '{product}',
-                certificate.productName || certificate.sample,
-              )}
-            </Link>
-          ) : null}
-        </div>
+        {!isCompact ? (
+          <div className="coa-card__actions">
+            {actionButtons}
+            {certificate.productSlug ? (
+              <Link className="coa-card__product-link" to={`/products/${certificate.productSlug}`}>
+                {(coa.molecule?.buyLink || 'Buy {product}').replace(
+                  '{product}',
+                  certificate.productName || certificate.sample,
+                )}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
-      {purity ? (
+      {isCompact && actionButtons ? (
+        <div className="coa-card__foot">
+          <div className="coa-card__actions">{actionButtons}</div>
+        </div>
+      ) : !isCompact && purity ? (
         <div className="coa-card__side">
           <div className="coa-card__purity">
             <span className="coa-card__purity-label">{coa.fields.purity}</span>

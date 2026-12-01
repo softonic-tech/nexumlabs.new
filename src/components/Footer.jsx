@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BUSINESS_EMAIL, whatsappHref, WHATSAPP_DISPLAY } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
+import FooterPaymentBanner from './FooterPaymentBanner'
 
 const logo = '/assets/logo.png'
 
@@ -33,6 +34,7 @@ export default function Footer() {
           </a>
           <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
           <Link to="/faq">{t('footer.faq')}</Link>
+          <Link to="/calculator">{t('footer.calculator')}</Link>
           <Link to="/shipping">{t('footer.shipping')}</Link>
           <Link to="/returns">{t('footer.returns')}</Link>
         </div>
@@ -43,9 +45,10 @@ export default function Footer() {
           <Link to="/lab-standards">{t('footer.disclaimer')}</Link>
         </div>
       </div>
+      <FooterPaymentBanner />
+      <p className="footer-deliver-to">{t('footer.deliverTo')}</p>
       <div className="footer-bottom">
         <span>{t('footer.rights')} — {t('footer.disclaimer')}</span>
-        <span>{t('footer.ships')}</span>
       </div>
     </footer>
   )

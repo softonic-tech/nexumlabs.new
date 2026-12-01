@@ -1,0 +1,164 @@
+/**
+ * Site typography — single professional sans + mono for labels.
+ * Inter (UI/body/headings) · JetBrains Mono (meta / eyebrows only)
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --font-sans:
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-figure: var(--font-sans);
+  --font-banner: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --display: var(--font-sans);
+  --text-base: 16px;
+  --text-base--line-height: 1.55;
+  --leading-body: 1.55;
+  --fw-body: 500;
+  --fw-ui: 550;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--fw-body);
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
+}
+
+h2,
+h3,
+h4 {
+  font-weight: 650;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-figure {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-banner {
+  font-family: var(--font-banner);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.font-serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.price,
+.pc-price,
+.font-figure,
+[class*='__price'],
+.cart-line-price,
+.cart-drawer-card__price,
+.promo-offer__ratio-text {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-semibold);
+}
+
+/* Storefront — clearer body copy over legacy 400-weight rules */
+body.page-shop :is(p, li, .shop-lead, .storefront-lead, .home-quality__intro),
+body.page-content :is(p, li, .subpage-head__lead, .subpage-prose),
+body.page-pdp :is(p, li, .pdp-panel__lead),
+body.page-calculator :is(p, li) {
+  font-weight: var(--fw-body);
+}
+
+.eyebrow,
+.micro,
+[class*='__eyebrow'],
+.cart-line-cat {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-banner__title,
+.promo-offer__title,
+h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Product cards — override legacy peplab Outfit import */
+.pc,
+.pc * {
+  font-family: var(--font-sans);
+}
+
+.pc .pc-cat-label {
+  font-family: var(--font-mono);
+}
+
+/* Product commerce numerals — sans tabular (JetBrains “0” is slashed/dotted) */
+.pc-size,
+.pc-dd-btn,
+.pc-dd-opt,
+.pc-bun-u,
+.pc-bun-q,
+.pc-bun-t,
+.pc-bun-s,
+.pc-landing-specs,
+.pc-amount,
+.pc-price-now,
+.pc-price-strike,
+.pc-price-per,
+.pc-volume-note,
+body.page-pdp .pdp-panel__ref,
+body.page-pdp .pdp-spec-tile dd,
+body.page-shop .pc-sizes .pc-size,
+body.page-shop .product-card-peplab .pc-sizes--catalog .pc-size,
+body.page-shop .product-card-peplab .pc-bun-u {
+  font-family: var(--font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}

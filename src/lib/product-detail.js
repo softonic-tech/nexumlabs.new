@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS } from '../data/catalogue'
 import { skuId } from './catalogue'
+import { hasResolvableProductImage } from './product-image-guard'
 import { productImageUrl } from './product-images'
 import { normalizeProductCategorySlug } from './product-category-slugs'
 import { isSupabaseConfigured, supabasePublic } from './supabase'
@@ -60,6 +61,7 @@ function mapDbVariantsToSkus(product, variants) {
 
   return (variants || [])
     .filter((variant) => variant.active !== false)
+    .filter((variant) => hasResolvableProductImage(variant.img))
     .map((variant) => {
       const size = variant.label || variant.variant_key
       const strength = String(size).replace(/\s+/g, '').toUpperCase()

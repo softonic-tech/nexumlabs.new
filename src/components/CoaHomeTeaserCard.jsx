@@ -42,11 +42,13 @@ export default function CoaHomeTeaserCard({ certificate }) {
     </span>
   ) : null
 
+  const pdfHref = certificate.fileUrl || certificate.downloadUrl
+
   const doc =
-    certificate.fileUrl ? (
+    pdfHref ? (
       <a
         className="coa-teaser__doc"
-        href={certificate.fileUrl}
+        href={pdfHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={coa.enlarge}

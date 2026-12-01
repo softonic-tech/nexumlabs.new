@@ -42,6 +42,9 @@ create table if not exists public.products (
   active boolean not null default true,
   sort_order int not null default 0,
   coa_url text,
+  coa_verification_key text,
+  coa_verification_url text,
+  coa_laboratory text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

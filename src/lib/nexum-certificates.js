@@ -5,12 +5,17 @@ export function nexumApiOrigin() {
   return raw.trim().replace(/\/$/, '')
 }
 
-/** Same-origin proxy (`/api/nexum`) so the browser is not blocked by CORS. */
+/** JSON list fetch: same-origin `/api/nexum` in the browser (Vite/Vercel proxy). */
 export function nexumCertificatesFetchOrigin() {
-  const configured = nexumApiOrigin()
-  if (!configured) return ''
   if (typeof window !== 'undefined') return '/api/nexum'
-  return configured
+  return nexumApiOrigin() || 'https://api.nexumlabs.eu'
+}
+
+/** Public API host for COA PDF + preview images (matches nexumlabs.eu links). */
+export function nexumCertificateMediaOrigin() {
+  const configured = nexumApiOrigin()
+  if (configured) return configured
+  return 'https://api.nexumlabs.eu'
 }
 
 function isRecord(value) {
@@ -30,7 +35,7 @@ function productNameFromNexum(product) {
   return slug
 }
 
-function mapNexumCertificate(item, apiOrigin) {
+function mapNexumCertificate(item) {
   if (!isRecord(item) || typeof item.id !== 'string' || !item.id) return null
   const sample = typeof item.sample === 'string' ? item.sample : ''
   if (!sample) return null
@@ -38,7 +43,10 @@ function mapNexumCertificate(item, apiOrigin) {
   const product = isRecord(item.product) ? item.product : null
   const productSlug = product && typeof product.slug === 'string' ? product.slug : ''
   const productName = productNameFromNexum(product) || sample
-  const fileUrl = `${apiOrigin}/v1/certificates/${encodeURIComponent(item.id)}/file`
+  const mediaOrigin = nexumCertificateMediaOrigin()
+  const idEnc = encodeURIComponent(item.id)
+  const fileUrl = `${mediaOrigin}/v1/certificates/${idEnc}/file`
+  const previewUrl = `${mediaOrigin}/v1/certificates/${idEnc}/preview`
 
   const purity =
     typeof item.purityPercent === 'number' && Number.isFinite(item.purityPercent)
@@ -60,13 +68,12 @@ function mapNexumCertificate(item, apiOrigin) {
     productName,
     fileUrl,
     downloadUrl: fileUrl,
-    previewUrl: null,
+    previewUrl,
   }
 }
 
 export async function fetchNexumPublishedCertificates() {
   const apiOrigin = nexumCertificatesFetchOrigin()
-  if (!apiOrigin) return []
 
   try {
     const res = await fetch(`${apiOrigin}/v1/certificates`, {
@@ -78,9 +85,7 @@ export async function fetchNexumPublishedCertificates() {
     }
     const body = await res.json()
     const items = isRecord(body) && Array.isArray(body.items) ? body.items : []
-    return items
-      .map((item) => mapNexumCertificate(item, apiOrigin))
-      .filter((row) => row !== null)
+    return items.map((item) => mapNexumCertificate(item)).filter((row) => row !== null)
   } catch (err) {
     console.warn('Nexum certificates fetch failed:', err instanceof Error ? err.message : err)
     return []

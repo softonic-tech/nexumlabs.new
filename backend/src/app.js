@@ -54,6 +54,7 @@ export function createApp() {
   // Nexum Labs SendCloud pickup points: POST /api/shipping/service-points
   app.use('/api/shipping', shippingRouter)
 
+
   app.use((err, _req, res, _next) => {
     const status = err instanceof AppError ? err.status : 500
     const code = err instanceof AppError ? err.code : 'server_error'

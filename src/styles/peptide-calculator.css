@@ -1,0 +1,313 @@
+/**
+ * Reconstitution calculator — Nexum light surface + indigo accents
+ */
+body.page-calculator .calculator-page {
+  max-width: 720px;
+  padding: calc(var(--vx-header-height, 80px) + env(safe-area-inset-top, 0px) + 28px) 0
+    clamp(48px, 6vw, 72px);
+}
+
+body.page-calculator .calculator-page__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted, #565b67);
+}
+
+body.page-calculator .calculator-page__crumb a {
+  color: var(--gold, #2b2fd9);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.page-calculator .calculator-page__crumb a:hover {
+  color: var(--accent-ink, #2326c0);
+}
+
+body.page-calculator .calculator-page__footer-note {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted, #565b67);
+}
+
+body.page-calculator .calculator-page__footer-note a {
+  color: var(--accent-ink, #2326c0);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.page-calculator .calculator-page__footer-note a:hover {
+  color: var(--gold, #2b2fd9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Card ── */
+.peptide-calc--nexum {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding: 18px 16px 16px;
+  font-family: var(--font-sans);
+  color: var(--paper, #0d0f15);
+  background: #ffffff;
+  border: 1px solid var(--line, rgba(13, 15, 21, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(13, 15, 21, 0.06), 0 0 0 1px rgba(43, 47, 217, 0.04);
+  overflow: hidden;
+}
+
+.peptide-calc__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #5256ff 35%, #2b2fd9 65%, transparent);
+}
+
+.peptide-calc__accent.visible {
+  opacity: 1;
+}
+
+.peptide-calc__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.peptide-calc__head-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0);
+  box-shadow: 0 6px 18px rgba(43, 47, 217, 0.28);
+}
+
+.peptide-calc__head-title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--paper, #0d0f15);
+}
+
+.peptide-calc__head-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted, #565b67);
+}
+
+.peptide-calc__inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .peptide-calc__inputs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.peptide-calc__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.peptide-calc__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+.peptide-calc__input-wrap {
+  display: flex;
+  align-items: stretch;
+  min-height: 44px;
+  border: 1px solid var(--line, rgba(13, 15, 21, 0.12));
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3f4f8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.peptide-calc__input-wrap:focus-within {
+  border-color: rgba(43, 47, 217, 0.45);
+  box-shadow: 0 0 0 3px var(--accent-soft, rgba(43, 47, 217, 0.09));
+  background: #fff;
+}
+
+.peptide-calc__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  font: 600 15px/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper, #0d0f15);
+}
+
+.peptide-calc__input:focus {
+  outline: none;
+}
+
+.peptide-calc__unit {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #878d9a;
+  background: rgba(13, 15, 21, 0.04);
+  border-left: 1px solid var(--line, rgba(13, 15, 21, 0.08));
+}
+
+.peptide-calc__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.peptide-calc__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(43, 47, 217, 0.12);
+  background: var(--accent-soft, rgba(43, 47, 217, 0.05));
+  text-align: center;
+}
+
+.peptide-calc__tile-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted, #565b67);
+}
+
+.peptide-calc__tile-value {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--accent-ink, #2326c0);
+}
+
+.peptide-calc__quick {
+  padding-top: 16px;
+  border-top: 1px solid var(--line, rgba(13, 15, 21, 0.08));
+  display: grid;
+  gap: 10px;
+}
+
+.peptide-calc__quick-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #878d9a;
+}
+
+.peptide-calc__quick-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .peptide-calc__quick-btns {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.peptide-calc__quick-btn {
+  flex: 1 1 auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  border-radius: 10px;
+  background: #f3f4f8;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: #565b67;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.peptide-calc__quick-btn:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+  background: var(--accent-soft, rgba(43, 47, 217, 0.06));
+  color: var(--accent-ink, #2326c0);
+}
+
+.peptide-calc__quick-btn.is-on {
+  border-color: transparent;
+  background: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(43, 47, 217, 0.25);
+}
+
+.peptide-calc__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #878d9a;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .peptide-calc--nexum {
+    padding: 22px 20px 18px;
+    gap: 22px;
+  }
+
+  .peptide-calc__head-title {
+    font-size: 1.15rem;
+  }
+
+  .peptide-calc__tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .peptide-calc__tile {
+    padding: 12px 8px;
+  }
+
+  .peptide-calc__tile-value {
+    font-size: 14px;
+  }
+}
+
+.home-quality__calc-widget .peptide-calc--nexum {
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(13, 15, 21, 0.04);
+}

@@ -75,6 +75,7 @@
       "labStandards": "Lab standards",
       "coa": "Certificates",
       "shipping": "Shipping & delivery",
+      "calculator": "Calculator",
       "allProducts": "All products",
       "signIn": "Sign in",
       "myAccount": "My account",
@@ -103,6 +104,7 @@
     "bestSellers": "Best sellers",
     "contact": "Contact",
     "faq": "FAQ",
+    "calculator": "Calculator",
     "shipping": "Shipping & delivery",
     "returns": "Returns",
     "privacy": "Privacy",
@@ -110,9 +112,17 @@
     "disclaimer": "For laboratory research use only.",
     "rights": "© 2026 NexumLabs. All rights reserved.",
     "madeIn": "Made in the EU",
-    "ships": "Shipping across Europe"
+    "ships": "Shipping across Europe",
+    "deliverTo": "We deliver to: Belgium · France · Germany · Italy · Luxembourg · Netherlands · Portugal · Spain",
+    "securePayments": "Secure payments",
+    "paymentMethodsAria": "Accepted card payment methods"
   },
   "home": {
+    "trustBar": [
+      "Batch reports",
+      "EU shipping",
+      "Secure checkout"
+    ],
     "trustLabel": "Why researchers choose Nexum Labs",
     "trust": [
       {
@@ -139,23 +149,70 @@
     "ctaCatalog": "View catalog",
     "ctaCertificates": "View certificates",
     "faqViewAll": "View all questions",
+    "certificatesEyebrow": "Quality control and analysis",
     "certificatesTitle": "Certificates of the analysed batches",
     "certificatesLede": "Read each published report alongside its sample name, lot number and laboratory method.",
     "certificatesRailLabel": "Published certificates",
+    "quality": {
+      "eyebrow": "Quality programme",
+      "title": "HPLC-Verified Peptides",
+      "lead": "High-performance peptides with ≥99% purity. Every batch tested, every result verified.",
+      "pillars": [
+        {
+          "kicker": "Purity & quality",
+          "body": "Made pure for research. Every batch is lyophilized for stability and tested for identity and purity—so your research starts with a clean baseline."
+        },
+        {
+          "kicker": "Standards & testing",
+          "body": "HPLC-verified identity. Accurate net peptide content. Batch records you can reference. Clean synthesis. Stable storage. Reliable assays—so your data holds up."
+        },
+        {
+          "kicker": "Reliability",
+          "body": "Lab-grade materials. Research-focused. Transparent specs. Consistent quality. Support that understands your research workflow."
+        }
+      ],
+      "calculatorTitle": "Reconstitution calculator",
+      "calculatorLead": "Plan diluent volume, concentration, and draw volume for lyophilised vials—aligned with your lab protocol.",
+      "calculatorCta": "Open full calculator"
+    },
     "certificatesExplainer": [
       {
         "title": "Identity",
-        "body": "Mass spectrometry confirms the molecule on the label."
+        "body": "Mass spectrometry confirms the molecule is exactly the one on the label."
       },
       {
         "title": "Purity",
-        "body": "Chromatography records the peaks the method detected."
+        "body": "The chromatogram records the signals detected by the method used."
       },
       {
         "title": "Concentration",
-        "body": "Check whether the report states amount per vial or per unit volume."
+        "body": "Check whether the report gives an amount per vial or a concentration per unit of volume."
       }
     ]
+  },
+  "calculator": {
+    "metaTitle": "Peptide reconstitution calculator",
+    "metaDescription": "Estimate concentration, draw volume, and U-100 syringe units when reconstituting lyophilised research peptides.",
+    "skip": "Skip to calculator",
+    "eyebrow": "Laboratory tools",
+    "title": "Reconstitution calculator",
+    "lead": "Estimate concentration, draw volume, and syringe units when reconstituting lyophilised peptides with bacteriostatic water.",
+    "cardTitle": "Reconstitution calculator",
+    "cardSubtitle": "Calculate your dosing easily",
+    "peptideAmount": "Peptide amount",
+    "bacWater": "BAC water",
+    "desiredDose": "Desired dose",
+    "concMg": "Concentration",
+    "drawVolume": "Volume to draw",
+    "onSyringe": "On syringe",
+    "totalDoses": "Total doses",
+    "unitsLabel": "units",
+    "dosesUnit": "doses",
+    "quickPresets": "Quick presets",
+    "disclaimer": "For laboratory planning only—not medical advice, dosing guidance, or instructions for human or animal use.",
+    "footerNote": "Pair with",
+    "bacLink": "bacteriostatic water",
+    "footerNoteAfter": " and always cross-check with your laboratory protocol and published COA."
   },
   "landing": {
     "skipCategories": "Skip to categories",
@@ -300,6 +357,26 @@
     "researchGrade": "Research grade",
     "add": "Add to cart",
     "added": "Added",
+    "adding": "Adding…",
+    "quickAdd": "Quick add",
+    "viewDetails": "View details",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "researchUseOnly": "Research use only",
+    "viewCoaShort": "View COA",
+    "viewCertificateCoa": "View Certificate of Analysis",
+    "perVial": "per vial",
+    "labVerified": "Lab verified",
+    "hplcTested": "HPLC tested",
+    "bundleSave": "Bundle & save",
+    "bundleBuy2": "Buy 2",
+    "bundleBuy3": "Buy 3",
+    "save": "Save",
+    "bestseller": "Bestseller",
+    "offBadge": "20% off",
+    "quantity": "Quantity",
+    "decreaseQty": "Decrease quantity",
+    "increaseQty": "Increase quantity",
     "loading": "Loading catalogue…",
     "specForm": "Form",
     "specPurity": "Purity",
@@ -307,10 +384,54 @@
     "specStorageReconstituted": "After reconstitution",
     "specReconstitution": "Reconstitution",
     "specResearchFocus": "Research focus",
+    "reviews": {
+      "heading": "Customer reviews",
+      "basedOn": "Based on {count} reviews",
+      "empty": "No reviews yet — be the first to share your experience.",
+      "readLink": "Read reviews",
+      "writeTitle": "Write a review",
+      "updateTitle": "Update your review",
+      "ratingLabel": "Your rating",
+      "bodyLabel": "Your review",
+      "bodyPlaceholder": "What stood out about quality, packaging, or your research workflow?",
+      "bodyRequired": "Please add a few words before submitting.",
+      "submit": "Post review",
+      "submitUpdate": "Save changes",
+      "submitting": "Saving…",
+      "submitThanks": "Thank you — your review is live.",
+      "submitFailed": "Could not save your review. Try again in a moment.",
+      "signInPrompt": "Sign in to leave a verified review.",
+      "signInLink": "Sign in",
+      "anonymous": "Verified customer"
+    },
     "specHeading": "Product information",
     "productAbout": "About this compound",
     "pdpSizeLabel": "Vial size",
     "pdpPriceLabel": "Price",
+    "promoBlackMonth": "🎁 Black Month 2×1 — buy 1, get 2. The free unit is added to your basket automatically.",
+    "promoBlackMonthHome": {
+      "enabled": true,
+      "limitedOffer": "LIMITED OFFER",
+      "headline": "Buy one. Get one free.",
+      "subtitle": "Across all products",
+      "ratio": "2×1",
+      "cta": "Shop the offer →",
+      "until": "Until 17 December · 11:59 PM"
+    },
+    "pdpPromoBanner": "",
+    "pdpExtraDiscount": "Extra discount",
+    "pdpExtraDiscountHint": "Tap to choose",
+    "pdpUnits1": "1 unit",
+    "pdpUnits2": "2 units",
+    "pdpUnits3": "3 units",
+    "pdpPerUnit": "/ unit",
+    "pdpExtraOff": "Extra {pct}% off",
+    "pdpBestPrice": "Best price",
+    "pdpCompleteOrder": "Complete your order",
+    "pdpCompleteOrderOptional": "Optional",
+    "pdpBacWaterTitle": "Bacteriostatic water",
+    "pdpBacNoThanks": "No, thanks",
+    "pdpAlcoholWipes": "Alcohol-based wipes",
     "pdpDocumentation": "Documentation",
     "recommendedTitle": "Recommended products",
     "recommendedLede": "Often researched alongside {compound}.",
@@ -437,10 +558,33 @@
   },
   "cart": {
     "heading": "Cart",
+    "yourCart": "Your cart",
     "empty": "Your cart is empty.",
     "browse": "Browse catalog",
     "total": "Total",
+    "subtotal": "Subtotal",
     "checkout": "Proceed to checkout",
+    "checkoutShort": "Checkout",
+    "shippingTaxNote": "Shipping and taxes calculated at checkout",
+    "promoBlackMonth": "Black Month 2×1 — buy 1, get 2 on eligible products",
+    "saving": "Saving {amount}",
+    "deals": {
+      "heading": "Deals on your order",
+      "appliedBadge": "Applied",
+      "hintBadge": "Unlock",
+      "lineActive": "{label}: {pct}% extra off",
+      "lineHint": "{label}: buy {count} more for {pct}% off",
+      "promoLabel": "Discount"
+    },
+    "suggestTitle": "You might also need:",
+    "suggestSave": "Save {pct}% ({amount})",
+    "progress": {
+      "label": "Order rewards",
+      "freeShipping": "Free shipping",
+      "freeBacWater": "Free bac water",
+      "freeBacQualified": "Free bac water unlocked",
+      "freeBacRemaining": "You are {amount} away from free bac water"
+    },
     "remove": "Remove",
     "increase": "Increase quantity",
     "decrease": "Decrease quantity",

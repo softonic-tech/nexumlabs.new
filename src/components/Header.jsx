@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import PremiumDropdown from './PremiumDropdown'
-import LanguageSwitcher from './LanguageSwitcher'
+import LanguageSwitcher, { MobileDrawerLanguageGrid } from './LanguageSwitcher'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useT } from '../i18n/LocaleContext'
@@ -50,6 +50,7 @@ export default function Header({ forceScrolled = false }) {
       },
       { to: '/bundles', label: t('common.nav.bundles') },
       { to: '/coa', label: t('common.nav.certificates') },
+      { to: '/calculator', label: t('common.nav.calculator') },
       { to: '/faq', label: t('common.nav.faq') },
       { to: '/blog', label: t('common.nav.blog') },
       { to: '/contact', label: t('common.nav.contact') },
@@ -350,6 +351,8 @@ export default function Header({ forceScrolled = false }) {
             </NavLink>
           ))}
         </nav>
+
+        <MobileDrawerLanguageGrid />
 
         <form className="mobile-drawer-search" role="search" onSubmit={runDrawerSearch}>
           <input

@@ -4,11 +4,20 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useCatalogue } from '../context/CatalogueContext'
-import { calculateTotals, money, SHIP_METHODS, unitPriceWithVolume } from '../lib/pricing'
+import {
+  calculateTotals,
+  money,
+  quantityVolumePercent,
+  SHIP_METHODS,
+  unitPriceWithVolume,
+} from '../lib/pricing'
 import { buildStripePaymentIntentPayload, createStripePaymentIntent } from '../lib/stripe-payments'
 import { formatServicePointLocality, formatServicePointStreet } from '../lib/shipping'
 import StripeElementsPay, { isStripeElementsConfigured } from '../components/StripeElementsPay'
 import ServicePointPicker from '../components/ServicePointPicker'
+import CartBacWaterUpsell from '../components/CartBacWaterUpsell'
+import CartDrawerSuggestion from '../components/CartDrawerSuggestion'
+import OrderDealsSummary from '../components/OrderDealsSummary'
 import { EU_COUNTRIES } from '../lib/eu-countries'
 import { useT } from '../i18n/LocaleContext'
 
@@ -374,25 +383,37 @@ export default function Checkout() {
           <section className="checkout-block">
             <h2>{flow.cartHeading}</h2>
             <ul className="checkout-lines">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <span className="summary-thumb">
-                    <img src={item.image} alt="" width="56" height="84" loading="lazy" />
-                  </span>
-                  <span className="summary-info">
-                    <span className="summary-cat">{categoryLabels[item.category]}</span>
-                    <strong>{item.compound}</strong>
-                    <span>
-                      {item.size} · ×{item.qty}
+              {items.map((item) => {
+                const volumePct = promoCode ? 0 : quantityVolumePercent(item.qty)
+                const unit = promoCode ? item.price : unitPriceWithVolume(item.price, item.qty)
+                const lineTotal = unit * item.qty
+                const listTotal = item.price * item.qty
+                return (
+                  <li key={item.id}>
+                    <span className="summary-thumb">
+                      <img src={item.image} alt="" width="56" height="84" loading="lazy" />
                     </span>
-                  </span>
-                  <span className="summary-price">
-                    {money(
-                      (promoCode ? item.price : unitPriceWithVolume(item.price, item.qty)) * item.qty,
-                    )}
-                  </span>
-                </li>
-              ))}
+                    <span className="summary-info">
+                      <span className="summary-cat">{categoryLabels[item.category]}</span>
+                      <strong>{item.compound}</strong>
+                      <span>
+                        {item.size} · ×{item.qty}
+                        {volumePct > 0
+                          ? ` · ${t('shop.pdpExtraOff', { pct: volumePct })}`
+                          : ''}
+                      </span>
+                    </span>
+                    <span className="summary-price">
+                      {listTotal > lineTotal ? (
+                        <s className="summary-price-was" aria-hidden="true">
+                          {money(listTotal)}
+                        </s>
+                      ) : null}
+                      {money(lineTotal)}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </section>
 
@@ -539,6 +560,13 @@ export default function Checkout() {
 
         <aside className="checkout-summary">
           <h2>{formCopy.summaryHeading}</h2>
+          <OrderDealsSummary items={items} totals={totals} className="order-deals--checkout" />
+          <CartDrawerSuggestion className="cart-suggest--checkout" />
+          <CartBacWaterUpsell
+            showHeading
+            className="bac-upsell--checkout"
+            radioName="bac-water-checkout"
+          />
           {promoCode ? (
             <div className="cart-promo-applied">
               <span>{t('cart.discount.applied', { code: promoCode })}</span>
@@ -585,7 +613,6 @@ export default function Checkout() {
               <dd>{money(totals.total)}</dd>
             </div>
           </dl>
-          <p className="summary-points">{t('checkout.flow.loyaltyPoints', { points: totals.pointsEarned })}</p>
         </aside>
       </form>
     </main>

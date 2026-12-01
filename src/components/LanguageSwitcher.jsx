@@ -1,12 +1,35 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { LOCALES } from '../i18n/locales'
+import { LOCALES, getLocaleDisplay } from '../i18n/locales'
 import { useLocale } from '../i18n/LocaleContext'
 
-const LOCALE_LABELS = {
-  en: 'EN',
-  es: 'ES',
-  fr: 'FR',
-  nl: 'NL',
+/** Mobile nav drawer — 2×2 flag tiles (en, es, fr, nl). */
+export function MobileDrawerLanguageGrid() {
+  const { locale, setLocale, t } = useLocale()
+
+  return (
+    <div className="mobile-drawer-lang" role="group" aria-label={t('common.switchLanguage')}>
+      <div className="mobile-drawer-lang__grid">
+        {LOCALES.map((code) => {
+          const item = getLocaleDisplay(code)
+          const active = code === locale
+          return (
+            <button
+              key={code}
+              type="button"
+              className={`mobile-drawer-lang__tile${active ? ' is-active' : ''}`}
+              aria-label={t(`common.languages.${code}`)}
+              aria-pressed={active}
+              onClick={() => setLocale(code)}
+            >
+              <span className="mobile-drawer-lang__flag" aria-hidden="true">
+                {item.flag}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
 }
 
 export default function LanguageSwitcher() {
@@ -31,6 +54,8 @@ export default function LanguageSwitcher() {
     }
   }, [open])
 
+  const active = getLocaleDisplay(locale)
+
   return (
     <div className={`header-lang${open ? ' is-open' : ''}`} ref={rootRef}>
       <button
@@ -41,8 +66,8 @@ export default function LanguageSwitcher() {
         aria-controls={listId}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="header-lang-code" aria-hidden="true">
-          {LOCALE_LABELS[locale]}
+        <span className="header-lang-flag header-lang-toggle__flag" aria-hidden="true">
+          {active.flag}
         </span>
       </button>
       {open && (
@@ -53,22 +78,28 @@ export default function LanguageSwitcher() {
           aria-label={t('common.switchLanguage')}
           onPointerDown={(event) => event.stopPropagation()}
         >
-          {LOCALES.map((code) => (
-            <li key={code}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={code === locale}
-                className={code === locale ? 'is-active' : undefined}
-                onClick={() => {
-                  setLocale(code)
-                  setOpen(false)
-                }}
-              >
-                {t(`common.languages.${code}`)}
-              </button>
-            </li>
-          ))}
+          {LOCALES.map((code) => {
+            const item = getLocaleDisplay(code)
+            return (
+              <li key={code}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={code === locale}
+                  className={code === locale ? 'is-active' : undefined}
+                  onClick={() => {
+                    setLocale(code)
+                    setOpen(false)
+                  }}
+                >
+                  <span className="header-lang-flag" aria-hidden="true">
+                    {item.flag}
+                  </span>
+                  <span className="header-lang-name">{t(`common.languages.${code}`)}</span>
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>

@@ -1,5 +1,5 @@
 /* Nexum Labs theme — overrides Tiger/Vortex dark-gold rules in future.css */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap');
+/* Fonts: see nexum-typography.css (loaded first in main.jsx) */
 
 :root {
   --bg: #ffffff;
@@ -13,7 +13,7 @@
   --accent-soft: rgba(43, 47, 217, 0.09);
   --surface: #f3f4f8;
   --dark: #0a0b12;
-  --display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --display: var(--font-sans);
   color-scheme: light;
 }
 
@@ -25,7 +25,8 @@ body,
 .site {
   background: var(--bg) !important;
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
+  font-weight: var(--fw-body, 500) !important;
 }
 
 ::selection {
@@ -62,8 +63,9 @@ button:focus-visible {
 h1 em,
 h2 em {
   color: var(--accent-ink) !important;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
+  font-family: var(--font-sans) !important;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .text-link {
@@ -78,8 +80,8 @@ body.page-shop {
   --vx-text: #0d0f15 !important;
   --vx-secondary: #565b67 !important;
   --vx-muted: #878d9a !important;
-  --vx-display: 'Schibsted Grotesk', system-ui, sans-serif !important;
-  --vx-sans: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  --vx-display: var(--font-sans) !important;
+  --vx-sans: var(--font-sans) !important;
   background: var(--bg) !important;
   color: var(--paper) !important;
 }
@@ -181,7 +183,7 @@ body.page-shop .storefront-eyebrow {
 
 body.page-shop .storefront-title {
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   text-transform: none !important;
   font-weight: 700 !important;
 }
@@ -315,7 +317,7 @@ body.page-shop .compliance-glyph {
 }
 
 body.page-shop .compliance-lead h2 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 700 !important;
   text-transform: none !important;
   letter-spacing: -0.02em !important;
@@ -323,18 +325,20 @@ body.page-shop .compliance-lead h2 {
 }
 
 body.page-shop .compliance-lead h2 em {
-  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
   font-style: italic !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
 body.page-shop .compliance-lead > p {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   color: rgba(255, 255, 255, 0.62) !important;
 }
 
 body.page-shop .compliance-link {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
@@ -379,12 +383,12 @@ body.page-shop .compliance-point-ico {
 }
 
 body.page-shop .compliance-points strong {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   color: #fff !important;
 }
 
 body.page-shop .compliance-points em {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   color: rgba(255, 255, 255, 0.58) !important;
 }
 
@@ -570,7 +574,7 @@ body.page-home .tiger-visual {
 }
 
 body.page-home .hero-copy h1 {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
   line-height: 1.05 !important;
   letter-spacing: -0.03em !important;
@@ -644,7 +648,7 @@ body.page-home .cap-icon {
   background: #fff !important;
   color: var(--paper) !important;
   border-left: 1px solid var(--line) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .cart-head {
@@ -657,11 +661,15 @@ body.page-home .cap-icon {
 
 .cart-drawer h2 {
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
-.cart-drawer h2 span {
+.cart-drawer h2 span:not(.cart-drawer__badge) {
   color: var(--muted) !important;
+}
+
+.cart-drawer h2 .cart-drawer__badge {
+  color: #ffffff !important;
 }
 
 .cart-close {
@@ -711,7 +719,7 @@ body.page-home .cap-icon {
 
 .cart-line-body strong {
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .cart-line-size {
@@ -735,7 +743,7 @@ body.page-home .cap-icon {
 
 .cart-drawer .qty-stepper span {
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .cart-remove {
@@ -748,7 +756,7 @@ body.page-home .cap-icon {
 
 .cart-line-price {
   color: var(--accent-ink) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .cart-upsell {
@@ -792,7 +800,7 @@ body.page-home .cap-icon {
   border: 1px solid var(--line) !important;
   background: #fff !important;
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
 }
 
 .cart-promo input::placeholder {
@@ -855,14 +863,43 @@ body.page-home .cap-icon {
   color: var(--accent-ink) !important;
 }
 
-.cart-checkout {
-  background: var(--gold) !important;
-  color: #fff !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+/* Cart drawer + checkout CTAs — literal indigo (never legacy gold / #ffe0a8 .button hover) */
+.cart-checkout,
+.cart-drawer__checkout.cart-checkout {
+  background: #2b2fd9 !important;
+  background-image: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0) !important;
+  color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 24px rgba(43, 47, 217, 0.22) !important;
+  filter: none !important;
+  clip-path: none !important;
 }
 
-.cart-checkout:hover {
-  background: var(--accent-bright) !important;
+.cart-checkout:hover,
+.cart-drawer__checkout.cart-checkout:hover {
+  background: #5256ff !important;
+  background-image: linear-gradient(120deg, #6366ff, #3b3fe0 50%, #2b2fd9) !important;
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+body.page-content.page-checkout .checkout-submit,
+body.page-content.page-checkout .stripe-elements-pay .checkout-submit {
+  background: #2b2fd9 !important;
+  background-image: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 10px 24px rgba(43, 47, 217, 0.22) !important;
+  filter: none !important;
+  clip-path: none !important;
+}
+
+body.page-content.page-checkout .checkout-submit:hover:not(:disabled),
+body.page-content.page-checkout .stripe-elements-pay .checkout-submit:hover:not(:disabled) {
+  background: #5256ff !important;
+  background-image: linear-gradient(120deg, #6366ff, #3b3fe0 50%, #2b2fd9) !important;
+  color: #ffffff !important;
   filter: none !important;
 }
 
@@ -874,7 +911,7 @@ body.page-home .cap-icon {
   border: 1px solid var(--line) !important;
   background: #fff !important;
   color: var(--paper) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   box-shadow: 0 12px 36px rgba(13, 15, 21, 0.12) !important;
 }
 
@@ -920,7 +957,7 @@ body.page-shop .footer-vx--nexum .footer-brand-block p,
 body.page-content .footer-vx--nexum .footer-brand-block p,
 body.page-home .footer-vx--nexum .footer-brand-block p {
   color: rgba(255, 255, 255, 0.62) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -929,7 +966,7 @@ body.page-shop .footer-vx--nexum .footer-grid a:not(.brand),
 body.page-content .footer-vx--nexum .footer-grid a:not(.brand),
 body.page-home .footer-vx--nexum .footer-grid a:not(.brand) {
   color: rgba(255, 255, 255, 0.78) !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 14px !important;
   font-weight: 500;
   transition: color 0.18s ease;
@@ -941,6 +978,73 @@ body.page-home .footer-vx--nexum .footer-grid a:not(.brand):hover {
   color: #fff !important;
 }
 
+.footer-vx--nexum .footer-payments {
+  max-width: 1560px;
+  margin: 8px auto 28px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.footer-vx--nexum .footer-payments__label {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-vx--nexum .footer-payments__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-vx--nexum .footer-payments__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.footer-vx--nexum .footer-payments__mark img {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.footer-vx--nexum .footer-deliver-to {
+  max-width: 1560px;
+  margin: 0 auto 20px;
+  padding: 0 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 520px) {
+  .footer-vx--nexum .footer-deliver-to {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
 body.page-shop .footer-vx--nexum .footer-bottom,
 body.page-content .footer-vx--nexum .footer-bottom,
 body.page-home .footer-vx--nexum .footer-bottom {
@@ -948,7 +1052,7 @@ body.page-home .footer-vx--nexum .footer-bottom {
   margin-inline: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding-top: 20px !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px !important;
   color: rgba(255, 255, 255, 0.5) !important;
 }
@@ -1079,11 +1183,12 @@ body.page-home .footer-vx--nexum .footer-brand:hover .brand-emblem img {
 
 /* Floating “Products” — hard-coded indigo (never legacy gold vars) */
 .site a.floating-shop--nexum,
-a.floating-shop.floating-shop--nexum {
+a.floating-shop.floating-shop--nexum,
+button.floating-shop.floating-pdp-add {
   background: #2b2fd9 !important;
   background-image: linear-gradient(120deg, #5256ff, #2b2fd9 55%, #2326c0) !important;
   color: #ffffff !important;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600 !important;
   letter-spacing: 0.1em !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -1094,7 +1199,9 @@ a.floating-shop.floating-shop--nexum {
 .site a.floating-shop--nexum:hover,
 .site a.floating-shop--nexum.is-visible:hover,
 a.floating-shop.floating-shop--nexum:hover,
-a.floating-shop.floating-shop--nexum.is-visible:hover {
+a.floating-shop.floating-shop--nexum.is-visible:hover,
+button.floating-shop.floating-pdp-add:hover:not(:disabled),
+button.floating-shop.floating-pdp-add.is-visible:hover:not(:disabled) {
   background: #5256ff !important;
   background-image: linear-gradient(120deg, #6366ff, #3b3fe0 50%, #2b2fd9) !important;
   color: #ffffff !important;
@@ -1103,7 +1210,8 @@ a.floating-shop.floating-shop--nexum.is-visible:hover {
 }
 
 .site a.floating-shop--nexum svg,
-a.floating-shop.floating-shop--nexum svg {
+a.floating-shop.floating-shop--nexum svg,
+button.floating-shop.floating-pdp-add svg {
   color: #ffffff !important;
   stroke: currentColor;
 }

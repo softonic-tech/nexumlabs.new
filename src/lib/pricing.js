@@ -5,6 +5,8 @@
 export const CURRENCY = 'EUR'
 export const SHIPPING_FLAT = 8.95
 export const FREE_SHIPPING_THRESHOLD = 250
+/** Goods subtotal (after discounts) needed for a complimentary bac-water line at checkout. */
+export const FREE_BAC_WATER_THRESHOLD = 300
 export const POINTS_PER_DOLLAR = 2
 
 /** rateId values match backend/src/shipping/rates.js (SendCloud carriers). */

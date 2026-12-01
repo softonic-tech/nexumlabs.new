@@ -102,7 +102,7 @@ export default function StripeElementsPay({
             colorText: '#0d0f15',
             colorDanger: '#b91c1c',
             borderRadius: '12px',
-            fontFamily: 'Schibsted Grotesk, system-ui, sans-serif',
+            fontFamily: 'Inter, system-ui, sans-serif',
           },
         },
       }}
