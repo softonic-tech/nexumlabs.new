@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import ConfirmDialog from '../components/ConfirmDialog'
+import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
 import { productImageUrl } from '../lib/storage'
 import { fmtMoney, supabase } from '../lib/supabase'
 
 export default function Products() {
+  const navigate = useNavigate()
   const [products, setProducts] = useState([])
   const [variants, setVariants] = useState([])
   const [q, setQ] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [pendingDelete, setPendingDelete] = useState(null)
+  const [deleting, setDeleting] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -55,6 +60,11 @@ export default function Products() {
     )
   }, [products, q])
 
+  const activeCount = useMemo(
+    () => products.filter((p) => p.active).length,
+    [products],
+  )
+
   const toggleActive = async (product) => {
     const { error: err } = await supabase
       .from('products')
@@ -71,12 +81,32 @@ export default function Products() {
     )
   }
 
+  const deleteProduct = async () => {
+    if (!pendingDelete || deleting) return
+    setDeleting(true)
+    setError('')
+    const { error: err } = await supabase
+      .from('products')
+      .delete()
+      .eq('id', pendingDelete.id)
+    setDeleting(false)
+    if (err) {
+      setError(err.message)
+      setPendingDelete(null)
+      return
+    }
+    setProducts((prev) => prev.filter((p) => p.id !== pendingDelete.id))
+    setVariants((prev) => prev.filter((v) => v.product_id !== pendingDelete.id))
+    setPendingDelete(null)
+  }
+
   return (
     <div className="page">
       <header className="page-head">
         <div>
           <p className="kicker">Catalog</p>
           <h1>Products</h1>
+          <p className="page-sub">Add, edit, hide, or remove storefront products.</p>
         </div>
         <div className="head-actions">
           <button type="button" className="btn-ghost" onClick={load}>
@@ -88,97 +118,154 @@ export default function Products() {
         </div>
       </header>
 
-      <div className="toolbar">
-        <input
-          className="search-input"
-          placeholder="Search products…"
+      <div className="order-summary-strip">
+        <article className="order-summary-card">
+          <span>Products</span>
+          <strong>{products.length}</strong>
+        </article>
+        <article className="order-summary-card">
+          <span>Active</span>
+          <strong>{activeCount}</strong>
+        </article>
+        <article className="order-summary-card">
+          <span>Showing</span>
+          <strong>{filtered.length}</strong>
+        </article>
+      </div>
+
+      <div className="order-filters">
+        <SearchInput
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={setQ}
+          placeholder="Search by name, id, or category…"
         />
       </div>
 
       {error && <p className="form-error banner">{error}</p>}
 
-      {loading ? (
-        <p className="muted">Loading products…</p>
-      ) : filtered.length === 0 ? (
-        <section className="panel">
-          <p className="muted">
-            No products yet. Add one, or seed from the storefront catalog SQL.
-          </p>
-        </section>
-      ) : (
-        <div className="product-card-grid">
-          {filtered.map((p, index) => {
-            const vars = variantMap[p.id] || []
-            const minPrice = vars.length
-              ? Math.min(...vars.map((v) => Number(v.price)))
-              : 0
-            const thumb = productImageUrl(vars.find((v) => v.img)?.img)
-            const labels = vars
-              .filter((v) => v.active !== false)
-              .map((v) => v.label)
-              .slice(0, 3)
+      <section className="panel orders-panel">
+        {loading ? (
+          <LoadingBlock label="Loading products…" />
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            title="No products found"
+            body={
+              products.length === 0
+                ? 'Add a product to start the catalog.'
+                : 'Try a different search.'
+            }
+            action={
+              products.length === 0 ? (
+                <Link className="btn-primary" to="/products/new">
+                  Add product
+                </Link>
+              ) : (
+                <button type="button" className="btn-ghost" onClick={() => setQ('')}>
+                  Clear search
+                </button>
+              )
+            }
+          />
+        ) : (
+          <div className="order-list">
+            {filtered.map((p) => {
+              const vars = variantMap[p.id] || []
+              const minPrice = vars.length
+                ? Math.min(...vars.map((v) => Number(v.price)))
+                : 0
+              const thumb = productImageUrl(vars.find((v) => v.img)?.img)
 
-            return (
-              <article
-                key={p.id}
-                className={`admin-product-card${p.active ? '' : ' is-hidden'}`}
-              >
-                <div className="apc-visual">
-                  <span className="apc-series">
-                    {(p.category_label || p.cat || 'Research').slice(0, 18)} ·{' '}
-                    {String(index + 1).padStart(3, '0')}
-                  </span>
-                  <span className={`apc-stock${p.active ? '' : ' off'}`}>
-                    {p.active ? 'Active' : 'Hidden'}
-                  </span>
-                  {thumb ? (
-                    <img src={thumb} alt={p.name} loading="lazy" />
-                  ) : (
-                    <div className="apc-placeholder">No image</div>
-                  )}
-                  {p.tag && <span className="apc-tag">{p.tag}</span>}
-                </div>
-
-                <div className="apc-copy">
-                  <h3>{p.name}</h3>
-                  <p className="apc-sub">{p.sub || 'No summary yet.'}</p>
-
-                  <div className="apc-meta">
-                    <span>{vars.length} size{vars.length === 1 ? '' : 's'}</span>
-                    <span>{vars.length ? fmtMoney(minPrice) : '—'}</span>
-                  </div>
-
-                  {labels.length > 0 && (
-                    <div className="apc-doses">
-                      {labels.map((label) => (
-                        <span key={label}>{label}</span>
-                      ))}
-                      {vars.length > labels.length && (
-                        <span>+{vars.length - labels.length}</span>
+              return (
+                <article
+                  key={p.id}
+                  className="order-row user-order-row"
+                  onClick={() => navigate(`/products/${p.id}`)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      navigate(`/products/${p.id}`)
+                    }
+                  }}
+                  role="link"
+                  tabIndex={0}
+                >
+                  <div className="order-row-main">
+                    <div className="product-row-thumb" aria-hidden="true">
+                      {thumb ? (
+                        <img src={thumb} alt="" />
+                      ) : (
+                        <span>{(p.name || '?').charAt(0).toUpperCase()}</span>
                       )}
                     </div>
-                  )}
-
-                  <div className="apc-foot">
+                    <div className="order-row-customer">
+                      <strong>{p.name}</strong>
+                      <span>
+                        {p.category_label || p.cat || 'Uncategorized'} · {p.id}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="order-row-meta">
                     <button
                       type="button"
-                      className={`status-pill toggle${p.active ? '' : ' off'}`}
-                      onClick={() => toggleActive(p)}
+                      className={`status-pill tone-${p.active ? 'ok' : 'warn'}`}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleActive(p)
+                      }}
                     >
                       {p.active ? 'Active' : 'Hidden'}
                     </button>
-                    <Link className="btn-ghost apc-edit" to={`/products/${p.id}`}>
+                    <span className="order-pay-tag">
+                      {vars.length} size{vars.length === 1 ? '' : 's'}
+                    </span>
+                    <strong className="order-row-total">
+                      {vars.length ? fmtMoney(minPrice) : '—'}
+                    </strong>
+                    <button
+                      type="button"
+                      className="btn-ghost btn-sm"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        navigate(`/products/${p.id}`)
+                      }}
+                    >
                       Edit
-                    </Link>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-danger btn-sm"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setPendingDelete(p)
+                      }}
+                    >
+                      Delete
+                    </button>
                   </div>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      )}
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        danger
+        busy={deleting}
+        title="Delete this product?"
+        message={
+          pendingDelete
+            ? `"${pendingDelete.name}" and its sizes will be permanently removed.`
+            : ''
+        }
+        confirmLabel="Delete product"
+        cancelLabel="Keep product"
+        onCancel={() => {
+          if (!deleting) setPendingDelete(null)
+        }}
+        onConfirm={deleteProduct}
+      />
     </div>
   )
 }

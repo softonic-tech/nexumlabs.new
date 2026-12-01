@@ -3,8 +3,11 @@
  * (same idea as nexumlabs seed: customer price is ours, carrier comes from SendCloud).
  *
  * Carrier codes can be overridden via env:
- *   SENDCLOUD_CARRIER_PICKUP=inpost_es,mondial_relay
+ *   SENDCLOUD_CARRIER_PICKUP=inpost_es
  *   SENDCLOUD_CARRIER_UPS=ups
+ *
+ * Mondial Relay is not a shipping option on this Sendcloud account, so the
+ * pickup rate searches InPost only — the same carrier Nest labels.
  */
 
 function splitCarriers(value, fallback) {
@@ -19,11 +22,11 @@ export function getShippingRates(env = process.env) {
   return [
     {
       id: 'pickup',
-      name: 'Pickup point · Mondial Relay / InPost',
+      name: 'InPost pickup point',
       eta: '3–5 days after dispatch',
       price: 8.95,
       deliveryType: 'SERVICE_POINT',
-      carrierCodes: splitCarriers(env.SENDCLOUD_CARRIER_PICKUP, ['inpost_es', 'mondial_relay']),
+      carrierCodes: splitCarriers(env.SENDCLOUD_CARRIER_PICKUP, ['inpost_es']),
     },
     {
       id: 'ups',

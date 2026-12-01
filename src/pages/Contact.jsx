@@ -7,14 +7,16 @@ import {
   WHATSAPP_DISPLAY,
   whatsappHref,
 } from '../lib/brand'
+import { saveContactRequest } from '../lib/contact-requests'
 import { sendContactMessage } from '../lib/email'
 import { useFeedback } from '../context/FeedbackContext'
-import { useT } from '../i18n/LocaleContext'
+import { useLocale, useT } from '../i18n/LocaleContext'
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 
 export default function Contact() {
   const t = useT()
+  const { locale } = useLocale()
   const contact = t('contact')
   const { toast } = useFeedback()
 
@@ -34,7 +36,12 @@ export default function Contact() {
     event.preventDefault()
     setBusy(true)
 
-    // Always treat submit as success for the user — email delivery is best-effort.
+    // Always treat submit as success for the user — inbox + email are best-effort.
+    try {
+      await saveContactRequest({ name, email, message, locale })
+    } catch (err) {
+      console.warn('[contact] inbox save failed', err)
+    }
     try {
       await sendContactMessage({ name, email, message })
     } catch (err) {

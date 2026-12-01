@@ -46,6 +46,7 @@ function toPublicPoint(point) {
     postalCode: point.postalCode,
     city: point.city,
     countryCode: point.countryCode,
+    carrierCode: point.carrierCode,
     distanceMeters: point.distanceMeters,
     openingHours: point.openingHours,
   }

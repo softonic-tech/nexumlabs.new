@@ -8,6 +8,13 @@ import { badRequest } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { getSupabase } from '../lib/supabase.js'
 import { createPaymentIntent } from '../payments/stripe-service.js'
+import { getServicePoint, sendcloudEnabled } from '../shipping/sendcloud-client.js'
+import {
+  carrierCodeForOption,
+  countryCode,
+  optionCodeForMethod,
+  splitHouseNumber,
+} from '../shipping/sendcloud-options.js'
 
 function round2(n) {
   return Math.round(Number(n || 0) * 100) / 100
@@ -47,6 +54,46 @@ export async function createPaymentIntentOrder(body) {
       ?.trim() ||
     body.shipping_address
 
+  const destination = countryCode({
+    country: body.shipping_country || body.shipping_state,
+  })
+  const method = String(body.shipping_method || '')
+  const option = optionCodeForMethod(method, destination)
+  const needsPoint = method === 'pickup' || method === 'inpost' || method === 'ups'
+  if (needsPoint && !option) {
+    throw badRequest(
+      'InPost does not ship to this country. Choose UPS.',
+      'rate_not_mapped',
+    )
+  }
+
+  let verifiedPoint = null
+  if (needsPoint) {
+    if (!body.service_point_id) {
+      throw badRequest('Choose a pickup point', 'service_point_required')
+    }
+    if (!sendcloudEnabled()) {
+      throw badRequest('Pickup points are unavailable', 'sendcloud_disabled')
+    }
+    try {
+      verifiedPoint = await getServicePoint(body.service_point_id)
+    } catch {
+      throw badRequest('Pickup point is not available', 'service_point_unavailable')
+    }
+    const expected = carrierCodeForOption(option)
+    if (
+      verifiedPoint?.isExpired ||
+      verifiedPoint?.carrierCode !== expected ||
+      (verifiedPoint?.countryCode && verifiedPoint.countryCode !== destination)
+    ) {
+      throw badRequest(
+        'Pickup point does not match the shipping method',
+        'service_point_carrier_mismatch',
+      )
+    }
+  }
+
+  const address = splitHouseNumber(line1)
   const shipping = {
     line1,
     line2: body.shipping_line2 || '',
@@ -55,11 +102,15 @@ export async function createPaymentIntentOrder(body) {
     state: body.shipping_state,
     postcode: body.shipping_postcode,
     country: body.shipping_country || body.shipping_state,
-    method: body.shipping_method,
+    houseNumber: address.houseNumber,
+    method,
     methodLabel: body.shipping_method_label || body.shipping_method,
-    servicePointId: body.service_point_id || null,
-    servicePointName: body.service_point_name || null,
+    shippingOptionCode: option || null,
+    carrierCode: verifiedPoint?.carrierCode || null,
+    servicePointId: verifiedPoint?.id || body.service_point_id || null,
+    servicePointName: verifiedPoint?.name || body.service_point_name || null,
     servicePointAddress: body.service_point_address || null,
+    servicePointCarrierId: verifiedPoint?.carrierServicePointId || null,
   }
 
   const orderRow = {

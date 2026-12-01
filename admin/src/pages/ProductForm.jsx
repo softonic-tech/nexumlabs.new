@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import CoaUpload from '../components/CoaUpload'
+import ConfirmDialog from '../components/ConfirmDialog'
 import ImageUpload from '../components/ImageUpload'
+import { adminFetch } from '../lib/admin-api'
 import { productImageUrl } from '../lib/storage'
-import { PRODUCT_CATEGORIES, fmtMoney, supabase } from '../lib/supabase'
+import { PRODUCT_CATEGORIES, PRODUCT_TAGS, fmtMoney, supabase } from '../lib/supabase'
 
 const TABS = [
   { id: 'basics', label: 'Basics' },
-  { id: 'variants', label: 'Variants & images' },
+  { id: 'variants', label: 'Sizes & images' },
   { id: 'copy', label: 'Description' },
   { id: 'specs', label: 'Specifications' },
 ]
@@ -18,8 +20,8 @@ const emptyProduct = {
   aka: '',
   sub: '',
   tag: '',
-  cat: 'metabolic',
-  category_label: '',
+  cat: 'essentials',
+  category_label: 'Essentials',
   cas: '',
   mw: '',
   lot: '',
@@ -69,7 +71,7 @@ function parseComposition(text) {
     .filter(Boolean)
     .map((line) => {
       const [name, amount] = line.split('|').map((s) => s.trim())
-      return amount ? { name, amount } : { name, note: '' }
+      return amount ? { name, amount } : { name }
     })
 }
 
@@ -94,21 +96,18 @@ function keyFromLabel(label) {
     .replace(/[^a-z0-9_-]/g, '')
 }
 
-async function saveProductRow(payload, isNew, productId) {
-  const write = (body) => {
-    if (isNew) return supabase.from('products').insert(body)
-    const { id: _omit, ...update } = body
-    return supabase.from('products').update(update).eq('id', productId)
-  }
+function categoryLabelFor(cat) {
+  return PRODUCT_CATEGORIES.find((c) => c.value === cat)?.label || cat
+}
 
-  let { error } = await write(payload)
-  let storedOnProduct = !error
-  if (error && /coa_url/i.test(error.message || '')) {
-    const { coa_url: _drop, ...withoutCoa } = payload
-    ;({ error } = await write(withoutCoa))
-    storedOnProduct = false
+async function saveProductRow(payload, isNew, productId) {
+  if (isNew) {
+    const { error } = await supabase.from('products').insert(payload)
+    return { error }
   }
-  return { error, storedOnProduct }
+  const { id: _omit, ...update } = payload
+  const { error } = await supabase.from('products').update(update).eq('id', productId)
+  return { error }
 }
 
 export default function ProductForm() {
@@ -122,6 +121,8 @@ export default function ProductForm() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     if (isNew) return
@@ -142,10 +143,15 @@ export default function ProductForm() {
         setLoading(false)
         return
       }
+
+      const knownCat = PRODUCT_CATEGORIES.some((c) => c.value === product.cat)
       setForm({
         ...emptyProduct,
         ...product,
-        aka: (product.aka || []).join(', '),
+        cat: knownCat ? product.cat : product.cat || 'essentials',
+        category_label:
+          product.category_label || categoryLabelFor(product.cat) || '',
+        aka: Array.isArray(product.aka) ? product.aka.join(', ') : product.aka || '',
         perks: arrayToLines(product.perks),
         research_focus: arrayToLines(product.research_focus),
         composition_text: compositionToText(product.composition),
@@ -157,15 +163,15 @@ export default function ProductForm() {
       })
       setVariants(
         (vars || []).length
-          ? vars.map((v) => ({
+          ? vars.map((v, index) => ({
               id: v.id,
               variant_key: v.variant_key,
               label: v.label,
               price: String(v.price),
               img: v.img || '',
               stock: v.stock,
-              active: v.active,
-              sort_order: v.sort_order,
+              active: v.active !== false,
+              sort_order: v.sort_order ?? index,
               _delete: false,
             }))
           : [emptyVariant()],
@@ -183,9 +189,9 @@ export default function ProductForm() {
       if (key === 'name' && isNew && !prev.id) {
         next.id = slugifyId(value)
       }
-      if (key === 'cat' && !prev.category_label) {
-        next.category_label =
-          PRODUCT_CATEGORIES.find((c) => c.value === value)?.label || value
+      if (key === 'cat') {
+        next.category_label = categoryLabelFor(value)
+        if (value === 'bundles' && !prev.tag) next.tag = 'PACK'
       }
       return next
     })
@@ -204,15 +210,17 @@ export default function ProductForm() {
     )
   }
 
-  const addVariant = () => setVariants((prev) => [...prev, emptyVariant()])
+  const addVariant = () =>
+    setVariants((prev) => [
+      ...prev,
+      { ...emptyVariant(), sort_order: prev.filter((v) => !v._delete).length },
+    ])
 
   const removeVariant = (index) => {
     setVariants((prev) => {
       const row = prev[index]
       if (row.id) {
-        return prev.map((v, i) =>
-          i === index ? { ...v, _delete: true } : v,
-        )
+        return prev.map((v, i) => (i === index ? { ...v, _delete: true } : v))
       }
       return prev.filter((_, i) => i !== index)
     })
@@ -224,6 +232,8 @@ export default function ProductForm() {
   )
 
   const productIdForUpload = (isNew ? form.id : id) || 'draft'
+  const unknownCategory =
+    form.cat && !PRODUCT_CATEGORIES.some((c) => c.value === form.cat)
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -249,10 +259,7 @@ export default function ProductForm() {
       sub: form.sub.trim(),
       tag: form.tag.trim(),
       cat: form.cat,
-      category_label:
-        form.category_label.trim() ||
-        PRODUCT_CATEGORIES.find((c) => c.value === form.cat)?.label ||
-        form.cat,
+      category_label: form.category_label.trim() || categoryLabelFor(form.cat),
       cas: form.cas.trim() || null,
       mw: form.mw.trim(),
       lot: form.lot.trim(),
@@ -267,7 +274,7 @@ export default function ProductForm() {
       description: form.description.trim(),
       story: form.story.trim(),
       hue: form.hue.trim() || '#2b2fd9',
-      active: form.active,
+      active: Boolean(form.active),
       sort_order: Number(form.sort_order) || 0,
       coa_url: (form.coa_url || '').trim() || null,
     }
@@ -289,26 +296,21 @@ export default function ProductForm() {
 
     for (const v of activeVariants) {
       if (!v.variant_key.trim() || !v.label.trim() || v.price === '') {
-        setError('Each variant needs a size label and price')
+        setError('Each size needs a label, key, and price')
         setTab('variants')
         setSaving(false)
         return
       }
     }
 
-    const { error: writeErr, storedOnProduct } = await saveProductRow(
-      payload,
-      isNew,
-      productId,
-    )
-
+    const { error: writeErr } = await saveProductRow(payload, isNew, productId)
     if (writeErr) {
       setError(writeErr.message)
       setSaving(false)
       return
     }
 
-    for (const v of variants) {
+    for (const [index, v] of variants.entries()) {
       if (v._delete && v.id) {
         const { error: err } = await supabase
           .from('product_variants')
@@ -331,7 +333,7 @@ export default function ProductForm() {
         img: v.img.trim(),
         stock: Number(v.stock) || 0,
         active: Boolean(v.active),
-        sort_order: Number(v.sort_order) || 0,
+        sort_order: Number.isFinite(Number(v.sort_order)) ? Number(v.sort_order) : index,
       }
 
       if (v.id) {
@@ -345,9 +347,7 @@ export default function ProductForm() {
           return
         }
       } else {
-        const { error: err } = await supabase
-          .from('product_variants')
-          .insert(row)
+        const { error: err } = await supabase.from('product_variants').insert(row)
         if (err) {
           setError(err.message)
           setSaving(false)
@@ -356,28 +356,43 @@ export default function ProductForm() {
       }
     }
 
-    if (!storedOnProduct && payload.coa_url) {
-      const { error: coaErr } = await supabase
-        .from('product_variants')
-        .update({ coa_url: payload.coa_url })
-        .eq('product_id', productId)
-      if (coaErr) {
-        setError(coaErr.message)
-        setSaving(false)
-        return
+    let syncNote = ''
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession()
+      const token = session?.access_token
+      if (token) {
+        const syncRes = await adminFetch(
+          `/api/admin/products/${encodeURIComponent(productId)}/nest-sync`,
+          { method: 'POST', token },
+        )
+        const syncBody = await syncRes.json().catch(() => ({}))
+        if (!syncRes.ok || syncBody.synced === false) {
+          syncNote =
+            syncBody.reason || syncBody.error || 'Live store sync did not complete'
+        }
+      } else {
+        syncNote = 'Sign in again to sync this product to the live store'
       }
+    } catch (err) {
+      syncNote = err?.message || 'Live store sync failed'
     }
 
     setSaving(false)
-    setMessage('Product saved')
+    setMessage(syncNote ? `Product saved · ${syncNote}` : 'Product saved · live store updated')
     if (isNew) navigate(`/products/${productId}`, { replace: true })
   }
 
   const deleteProduct = async () => {
-    if (!confirm(`Delete product "${id}" and all variants?`)) return
+    if (!id || deleting) return
+    setDeleting(true)
+    setError('')
     const { error: err } = await supabase.from('products').delete().eq('id', id)
+    setDeleting(false)
     if (err) {
       setError(err.message)
+      setConfirmDelete(false)
       return
     }
     navigate('/products')
@@ -392,31 +407,28 @@ export default function ProductForm() {
   }
 
   return (
-    <div className="page product-page">
-      <header className="page-head">
+    <div className="page product-page order-detail-page">
+      <header className="page-head order-detail-head">
         <div>
           <Link className="back-link" to="/products">
             ← Products
           </Link>
-          <h1>{isNew ? 'New product' : form.name || id}</h1>
-          <p className="muted">
+          <div className="order-title-row">
+            <h1>{isNew ? 'New product' : form.name || id}</h1>
+          </div>
+          <p className="page-sub">
             {isNew
-              ? 'Add catalog details, sizes, and upload images to Supabase Storage.'
+              ? 'Create a catalogue product with sizes, images, and lab specs.'
               : `Editing · ${id}`}
           </p>
         </div>
         <div className="head-actions">
           {!isNew && (
-            <button type="button" className="btn-danger" onClick={deleteProduct}>
+            <button type="button" className="btn-danger" onClick={() => setConfirmDelete(true)}>
               Delete
             </button>
           )}
-          <button
-            className="btn-primary"
-            type="submit"
-            form="product-form"
-            disabled={saving}
-          >
+          <button className="btn-primary" type="submit" form="product-form" disabled={saving}>
             {saving ? 'Saving…' : 'Save product'}
           </button>
         </div>
@@ -433,9 +445,7 @@ export default function ProductForm() {
             onClick={() => setTab(t.id)}
           >
             {t.label}
-            {t.id === 'variants' && (
-              <em>{visibleVariants.length}</em>
-            )}
+            {t.id === 'variants' && <em>{visibleVariants.length}</em>}
           </button>
         ))}
       </div>
@@ -445,115 +455,120 @@ export default function ProductForm() {
 
       <form id="product-form" className="product-form" onSubmit={onSubmit}>
         {tab === 'basics' && (
-          <section className="panel">
-            <h2>Product basics</h2>
-            <p className="panel-help">
-              Name and category show in the shop. Product ID is used in URLs and
-              cannot change after create.
-            </p>
-            <div className="form-grid">
-              <label className="span-2">
-                <span>Product name</span>
-                <input
-                  value={form.name}
-                  onChange={(e) => setField('name', e.target.value)}
-                  placeholder="Retatrutide"
-                  required
-                />
-              </label>
-              <label>
-                <span>Product ID</span>
-                <input
-                  value={form.id}
-                  onChange={(e) => setField('id', e.target.value)}
-                  disabled={!isNew}
-                  placeholder="reta"
-                  required
-                />
-              </label>
-              <label>
-                <span>Badge / tag</span>
-                <input
-                  value={form.tag}
-                  onChange={(e) => setField('tag', e.target.value)}
-                  placeholder="Best seller"
-                />
-              </label>
-              <label>
-                <span>Category</span>
-                <select
-                  value={form.cat}
-                  onChange={(e) => setField('cat', e.target.value)}
-                >
-                  {PRODUCT_CATEGORIES.map((c) => (
-                    <option key={c.value} value={c.value}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>Category label (display)</span>
-                <input
-                  value={form.category_label}
-                  onChange={(e) => setField('category_label', e.target.value)}
-                  placeholder="Metabolic Research"
-                />
-              </label>
-              <label className="span-2">
-                <span>Short summary (shop card)</span>
-                <input
-                  value={form.sub}
-                  onChange={(e) => setField('sub', e.target.value)}
-                  placeholder="One-line research summary"
-                />
-              </label>
-              <label className="span-2">
-                <span>Also known as</span>
-                <input
-                  value={form.aka}
-                  onChange={(e) => setField('aka', e.target.value)}
-                  placeholder="Reta, LY3437943"
-                />
-              </label>
-              <label>
-                <span>Visibility</span>
-                <select
-                  value={form.active ? 'yes' : 'no'}
-                  onChange={(e) => setField('active', e.target.value === 'yes')}
-                >
-                  <option value="yes">Active (visible in shop)</option>
-                  <option value="no">Hidden</option>
-                </select>
-              </label>
-              <label>
-                <span>Sort order</span>
-                <input
-                  type="number"
-                  value={form.sort_order}
-                  onChange={(e) => setField('sort_order', e.target.value)}
-                />
-              </label>
-            </div>
+          <div className="detail-grid order-detail-grid">
+            <section className="panel">
+              <h2>Product basics</h2>
+              <p className="panel-help">
+                Name and category appear in the shop. The product ID is used in the page URL and cannot change later.
+              </p>
+              <div className="form-grid">
+                <label className="span-2">
+                  <span>Product name</span>
+                  <input
+                    value={form.name}
+                    onChange={(e) => setField('name', e.target.value)}
+                    placeholder="NAD+"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Product ID</span>
+                  <input
+                    value={form.id}
+                    onChange={(e) => setField('id', e.target.value)}
+                    disabled={!isNew}
+                    placeholder="nad"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Shop badge</span>
+                  <select value={form.tag} onChange={(e) => setField('tag', e.target.value)}>
+                    {PRODUCT_TAGS.map((t) => (
+                      <option key={t.value || 'none'} value={t.value}>
+                        {t.label}
+                      </option>
+                    ))}
+                    {form.tag && !PRODUCT_TAGS.some((t) => t.value === form.tag) && (
+                      <option value={form.tag}>{form.tag}</option>
+                    )}
+                  </select>
+                </label>
+                <label>
+                  <span>Category</span>
+                  <select value={form.cat} onChange={(e) => setField('cat', e.target.value)}>
+                    {unknownCategory && <option value={form.cat}>{form.cat}</option>}
+                    {PRODUCT_CATEGORIES.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>Category display name</span>
+                  <input
+                    value={form.category_label}
+                    onChange={(e) => setField('category_label', e.target.value)}
+                    placeholder="Essentials"
+                  />
+                </label>
+                <label className="span-2">
+                  <span>Short summary</span>
+                  <input
+                    value={form.sub}
+                    onChange={(e) => setField('sub', e.target.value)}
+                    placeholder="One line under the product name in the shop"
+                  />
+                </label>
+                <label className="span-2">
+                  <span>Also known as</span>
+                  <input
+                    value={form.aka}
+                    onChange={(e) => setField('aka', e.target.value)}
+                    placeholder="Optional aliases, separated by commas"
+                  />
+                </label>
+                <label>
+                  <span>Visibility</span>
+                  <select
+                    value={form.active ? 'yes' : 'no'}
+                    onChange={(e) => setField('active', e.target.value === 'yes')}
+                  >
+                    <option value="yes">Active in shop</option>
+                    <option value="no">Hidden</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Sort order</span>
+                  <input
+                    type="number"
+                    value={form.sort_order}
+                    onChange={(e) => setField('sort_order', e.target.value)}
+                  />
+                </label>
+              </div>
+            </section>
 
-            <CoaUpload
-              value={form.coa_url}
-              productId={productIdForUpload}
-              label="Certificate of Analysis (one PDF for this product)"
-              onChange={(url) => setField('coa_url', url)}
-            />
-
-            <div className="tab-nav">
-              <span />
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setTab('variants')}
-              >
-                Next: Variants & images →
-              </button>
-            </div>
-          </section>
+            <section className="panel">
+              <h2>Certificate of Analysis</h2>
+              <p className="panel-help">
+                Upload one PDF for this product. Lab details below are optional.
+              </p>
+              <CoaUpload
+                value={form.coa_url}
+                productId={productIdForUpload}
+                label="COA PDF"
+                onChange={(url) => setField('coa_url', url)}
+              />
+              <div className="tab-nav">
+                <span />
+                <button type="button" className="btn-primary" onClick={() => setTab('variants')}>
+                  Next: Sizes & images →
+                </button>
+              </div>
+            </section>
+          </div>
         )}
 
         {tab === 'variants' && (
@@ -562,8 +577,7 @@ export default function ProductForm() {
               <div>
                 <h2>Sizes & images</h2>
                 <p className="panel-help" style={{ margin: '8px 0 0' }}>
-                  Each size can have its own price, stock, and image.
-                  The COA is uploaded once for the whole product on Basics.
+                  Add each vial size with its price, stock, and image.
                 </p>
               </div>
               <button type="button" className="btn-ghost" onClick={addVariant}>
@@ -572,9 +586,8 @@ export default function ProductForm() {
             </div>
 
             {!form.id && isNew && (
-              <p className="form-error banner">
-                Tip: set the product name/ID on Basics first so uploads are
-                organized by product folder.
+              <p className="form-warn banner">
+                Set the product name/ID on Basics first so uploads are stored under the product folder.
               </p>
             )}
 
@@ -583,11 +596,7 @@ export default function ProductForm() {
                 <article className="variant-card" key={v.id || `new-${i}`}>
                   <header className="variant-card-head">
                     <strong>Size {displayIndex + 1}</strong>
-                    <button
-                      type="button"
-                      className="btn-danger ghost"
-                      onClick={() => removeVariant(i)}
-                    >
+                    <button type="button" className="btn-danger ghost" onClick={() => removeVariant(i)}>
                       Remove
                     </button>
                   </header>
@@ -606,28 +615,26 @@ export default function ProductForm() {
                       <input
                         value={v.label}
                         onChange={(e) => setVariant(i, 'label', e.target.value)}
-                        placeholder="10MG"
+                        placeholder="10 mg"
                       />
                     </label>
                     <label>
-                      <span>Internal key</span>
+                      <span>Size code</span>
                       <input
                         value={v.variant_key}
-                        onChange={(e) =>
-                          setVariant(i, 'variant_key', e.target.value)
-                        }
+                        onChange={(e) => setVariant(i, 'variant_key', e.target.value)}
                         placeholder="10mg"
                       />
                     </label>
                     <label>
-                      <span>Price (AUD)</span>
+                      <span>Price (EUR)</span>
                       <input
                         type="number"
                         step="0.01"
                         min="0"
                         value={v.price}
                         onChange={(e) => setVariant(i, 'price', e.target.value)}
-                        placeholder="99.00"
+                        placeholder="49.00"
                       />
                     </label>
                     <label>
@@ -643,13 +650,19 @@ export default function ProductForm() {
                       <span>Active</span>
                       <select
                         value={v.active ? 'yes' : 'no'}
-                        onChange={(e) =>
-                          setVariant(i, 'active', e.target.value === 'yes')
-                        }
+                        onChange={(e) => setVariant(i, 'active', e.target.value === 'yes')}
                       >
                         <option value="yes">Yes</option>
                         <option value="no">No</option>
                       </select>
+                    </label>
+                    <label>
+                      <span>Sort order</span>
+                      <input
+                        type="number"
+                        value={v.sort_order}
+                        onChange={(e) => setVariant(i, 'sort_order', e.target.value)}
+                      />
                     </label>
                     {v.price !== '' && (
                       <div className="variant-price-preview">
@@ -665,18 +678,10 @@ export default function ProductForm() {
             </div>
 
             <div className="tab-nav">
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setTab('basics')}
-              >
+              <button type="button" className="btn-ghost" onClick={() => setTab('basics')}>
                 ← Basics
               </button>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setTab('copy')}
-              >
+              <button type="button" className="btn-primary" onClick={() => setTab('copy')}>
                 Next: Description →
               </button>
             </div>
@@ -685,69 +690,66 @@ export default function ProductForm() {
 
         {tab === 'copy' && (
           <section className="panel">
-            <h2>Description & research copy</h2>
+            <h2>Product copy</h2>
             <p className="panel-help">
-              Shown on the product detail page. Use one perk / research point
-              per line.
+              Write the text customers see on the product page. Keep it clear and research-focused.
             </p>
             <div className="form-grid">
               <label className="span-2">
-                <span>Short story</span>
+                <span>Short description</span>
                 <textarea
-                  rows={2}
-                  value={form.story}
-                  onChange={(e) => setField('story', e.target.value)}
+                  rows={4}
+                  value={form.description}
+                  onChange={(e) => setField('description', e.target.value)}
+                  placeholder="A few sentences about this compound and how it is used in research."
                 />
               </label>
               <label className="span-2">
-                <span>Full description</span>
+                <span>Full product page text</span>
                 <textarea
-                  rows={6}
-                  value={form.description}
-                  onChange={(e) => setField('description', e.target.value)}
+                  rows={8}
+                  value={form.story}
+                  onChange={(e) => setField('story', e.target.value)}
+                  placeholder="Longer overview, mechanism notes, and research context…"
                 />
+                <small className="field-hint">
+                  Write normal paragraphs. Leave blank if the short description is enough.
+                </small>
               </label>
               <label>
-                <span>Perks (one per line)</span>
+                <span>Highlights</span>
                 <textarea
                   rows={5}
                   value={form.perks}
                   onChange={(e) => setField('perks', e.target.value)}
-                  placeholder="Triple-receptor signalling"
+                  placeholder={'One highlight per line\nExample: High purity lyophilised powder'}
                 />
               </label>
               <label>
-                <span>Research focus (one per line)</span>
+                <span>Research areas</span>
                 <textarea
                   rows={5}
                   value={form.research_focus}
                   onChange={(e) => setField('research_focus', e.target.value)}
+                  placeholder={'One area per line\nExample: Mitochondrial metabolism'}
                 />
               </label>
               <label className="span-2">
-                <span>Blend composition</span>
+                <span>Blend ingredients</span>
                 <textarea
                   rows={3}
                   value={form.composition_text}
                   onChange={(e) => setField('composition_text', e.target.value)}
-                  placeholder="GHK-Cu | 50 mg"
+                  placeholder={'Only for blends / packs\nGHK-Cu | 50 mg'}
                 />
-                <small className="field-hint">Format: Name | amount</small>
+                <small className="field-hint">One ingredient per line. Use Name | amount when needed.</small>
               </label>
             </div>
             <div className="tab-nav">
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setTab('variants')}
-              >
-                ← Variants
+              <button type="button" className="btn-ghost" onClick={() => setTab('variants')}>
+                ← Sizes
               </button>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setTab('specs')}
-              >
+              <button type="button" className="btn-primary" onClick={() => setTab('specs')}>
                 Next: Specs →
               </button>
             </div>
@@ -757,41 +759,29 @@ export default function ProductForm() {
         {tab === 'specs' && (
           <section className="panel">
             <h2>Lab specifications</h2>
+            <p className="panel-help">
+              Optional lab details shown on the product page.
+            </p>
             <div className="form-grid">
               <label>
                 <span>CAS</span>
-                <input
-                  value={form.cas}
-                  onChange={(e) => setField('cas', e.target.value)}
-                />
+                <input value={form.cas} onChange={(e) => setField('cas', e.target.value)} />
               </label>
               <label>
                 <span>Molecular weight</span>
-                <input
-                  value={form.mw}
-                  onChange={(e) => setField('mw', e.target.value)}
-                />
+                <input value={form.mw} onChange={(e) => setField('mw', e.target.value)} />
               </label>
               <label>
                 <span>Lot</span>
-                <input
-                  value={form.lot}
-                  onChange={(e) => setField('lot', e.target.value)}
-                />
+                <input value={form.lot} onChange={(e) => setField('lot', e.target.value)} />
               </label>
               <label>
                 <span>Purity</span>
-                <input
-                  value={form.purity}
-                  onChange={(e) => setField('purity', e.target.value)}
-                />
+                <input value={form.purity} onChange={(e) => setField('purity', e.target.value)} />
               </label>
               <label>
                 <span>Form</span>
-                <input
-                  value={form.form}
-                  onChange={(e) => setField('form', e.target.value)}
-                />
+                <input value={form.form} onChange={(e) => setField('form', e.target.value)} />
               </label>
               <label>
                 <span>Accent hue</span>
@@ -801,28 +791,21 @@ export default function ProductForm() {
                     value={form.hue || '#2b2fd9'}
                     onChange={(e) => setField('hue', e.target.value)}
                   />
-                  <input
-                    value={form.hue}
-                    onChange={(e) => setField('hue', e.target.value)}
-                  />
+                  <input value={form.hue} onChange={(e) => setField('hue', e.target.value)} />
                 </div>
               </label>
               <label className="span-2">
                 <span>Storage (lyophilised)</span>
                 <input
                   value={form.storage_lyophilised}
-                  onChange={(e) =>
-                    setField('storage_lyophilised', e.target.value)
-                  }
+                  onChange={(e) => setField('storage_lyophilised', e.target.value)}
                 />
               </label>
               <label className="span-2">
                 <span>Storage (reconstituted)</span>
                 <input
                   value={form.storage_reconstituted}
-                  onChange={(e) =>
-                    setField('storage_reconstituted', e.target.value)
-                  }
+                  onChange={(e) => setField('storage_reconstituted', e.target.value)}
                 />
               </label>
               <label className="span-2">
@@ -838,20 +821,15 @@ export default function ProductForm() {
               <div className="save-summary-thumbs">
                 {visibleVariants.slice(0, 3).map(({ v, i }) => (
                   <div key={v.id || i} className="save-thumb">
-                    {v.img ? (
-                      <img src={productImageUrl(v.img)} alt="" />
-                    ) : (
-                      <span>—</span>
-                    )}
+                    {v.img ? <img src={productImageUrl(v.img)} alt="" /> : <span>—</span>}
                   </div>
                 ))}
               </div>
               <div>
                 <strong>{form.name || 'Untitled product'}</strong>
                 <p className="muted">
-                  {visibleVariants.length} size
-                  {visibleVariants.length === 1 ? '' : 's'} ·{' '}
-                  {form.active ? 'Active' : 'Hidden'}
+                  {form.category_label || form.cat} · {visibleVariants.length} size
+                  {visibleVariants.length === 1 ? '' : 's'} · {form.active ? 'Active' : 'Hidden'}
                 </p>
               </div>
               <button className="btn-primary" type="submit" disabled={saving}>
@@ -860,17 +838,27 @@ export default function ProductForm() {
             </div>
 
             <div className="tab-nav">
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setTab('copy')}
-              >
+              <button type="button" className="btn-ghost" onClick={() => setTab('copy')}>
                 ← Description
               </button>
             </div>
           </section>
         )}
       </form>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        danger
+        busy={deleting}
+        title="Delete this product?"
+        message={`"${form.name || id}" and all of its sizes will be permanently removed.`}
+        confirmLabel="Delete product"
+        cancelLabel="Keep product"
+        onCancel={() => {
+          if (!deleting) setConfirmDelete(false)
+        }}
+        onConfirm={deleteProduct}
+      />
     </div>
   )
 }

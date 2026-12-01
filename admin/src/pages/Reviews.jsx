@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ConfirmDialog from '../components/ConfirmDialog'
 import {
   EmptyState,
   LoadingBlock,
@@ -17,6 +18,8 @@ export default function Reviews() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [busyId, setBusyId] = useState('')
+  const [pendingDelete, setPendingDelete] = useState(null)
+  const [deleting, setDeleting] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -68,17 +71,23 @@ export default function Reviews() {
       ? 0
       : reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length
 
-  const remove = async (id) => {
-    if (!confirm('Delete this review? This cannot be undone.')) return
-    setBusyId(id)
+  const remove = async () => {
+    if (!pendingDelete || deleting) return
+    setDeleting(true)
+    setBusyId(pendingDelete.id)
     setError('')
-    const { error: err } = await supabase.from('reviews').delete().eq('id', id)
+    const { error: err } = await supabase
+      .from('reviews')
+      .delete()
+      .eq('id', pendingDelete.id)
+    setDeleting(false)
     setBusyId('')
     if (err) {
       setError(err.message)
       return
     }
-    setReviews((prev) => prev.filter((r) => r.id !== id))
+    setReviews((prev) => prev.filter((r) => r.id !== pendingDelete.id))
+    setPendingDelete(null)
   }
 
   return (
@@ -174,9 +183,9 @@ export default function Reviews() {
                       type="button"
                       className="btn-danger btn-sm"
                       disabled={busyId === r.id}
-                      onClick={() => remove(r.id)}
+                      onClick={() => setPendingDelete(r)}
                     >
-                      {busyId === r.id ? 'Deleting…' : 'Delete'}
+                      Delete
                     </button>
                   </div>
                 </div>
@@ -192,6 +201,24 @@ export default function Reviews() {
           </div>
         )}
       </section>
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        danger
+        busy={deleting}
+        title="Delete this review?"
+        message={
+          pendingDelete
+            ? `Remove the review from ${pendingDelete.user_name || 'this customer'}? This cannot be undone.`
+            : ''
+        }
+        confirmLabel="Delete review"
+        cancelLabel="Keep review"
+        onCancel={() => {
+          if (!deleting) setPendingDelete(null)
+        }}
+        onConfirm={remove}
+      />
     </div>
   )
 }

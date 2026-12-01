@@ -42,8 +42,10 @@ const envSchema = z.object({
     .optional()
     .default('https://panel.sendcloud.sc/api/v3'),
   SENDCLOUD_TIMEOUT_MS: z.coerce.number().positive().default(10000),
-  SENDCLOUD_CARRIER_PICKUP: z.string().optional().default('inpost_es,mondial_relay'),
+  SENDCLOUD_CARRIER_PICKUP: z.string().optional().default('inpost_es'),
   SENDCLOUD_CARRIER_UPS: z.string().optional().default('ups'),
+  SENDCLOUD_SENDER_ADDRESS_ID: z.string().optional().default(''),
+  SENDCLOUD_SHIPPING_OPTION_CODE: z.string().optional().default(''),
 
   NEST_ORDER_SYNC_ENABLED: z
     .string()
