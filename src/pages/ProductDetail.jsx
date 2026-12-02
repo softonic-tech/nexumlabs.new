@@ -27,6 +27,7 @@ import PdpCommerceHead from '../components/PdpCommerceHead'
 import PdpBundleSave from '../components/PdpBundleSave'
 import PdpCertificateCta from '../components/PdpCertificateCta'
 import { PREVIEW_REVIEW_SUMMARY } from '../lib/preview-reviews'
+import { trackViewItem } from '../lib/data-layer'
 
 function PdpResearchNotice({ t }) {
   return (
@@ -163,6 +164,11 @@ export default function ProductDetail() {
 
   const product = variants.find((v) => v.id === selectedId) || variants[0]
   const added = product && justAdded === product.id
+
+  useEffect(() => {
+    if (loading || !detail || !product?.id) return
+    trackViewItem(product, qty)
+  }, [loading, detail, product, slug, qty])
 
   useDocumentMeta(
     detail

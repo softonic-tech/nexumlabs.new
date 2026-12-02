@@ -17,6 +17,7 @@ import { FREE_SHIPPING_THRESHOLD, money } from '../lib/pricing'
 import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
 import Reveal from '../components/motion/Reveal'
+import { trackViewItemList } from '../lib/data-layer'
 function ShopToolbarControls({ filters, category, onCategoryChange, sort, onSortChange, sortOptions }) {
   const t = useT()
   const categoryAria = t('shop.categoryFilterAria')
@@ -208,6 +209,22 @@ export function CataloguePage({
     }
     return sorted
   }, [catalogueProducts, query, category, sort, groupProducts])
+
+  useEffect(() => {
+    if (loading || !visible.length) return
+    const listProducts = visible
+      .map((group) => group.variants?.[0])
+      .filter(Boolean)
+    const listLabel =
+      category && category !== 'all'
+        ? filters.find((f) => f.value === category)?.label || category
+        : resolvedTitle
+    trackViewItemList({
+      itemListId: category || 'shop',
+      itemListName: String(listLabel || 'Shop'),
+      products: listProducts,
+    })
+  }, [loading, visible, category, filters, resolvedTitle])
 
   const onSearchSubmit = (e) => {
     e.preventDefault()

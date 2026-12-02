@@ -1,4 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  trackAddPaymentInfo,
+  trackAddShippingInfo,
+  trackBeginCheckout,
+} from '../lib/data-layer'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useCart } from '../context/CartContext'
@@ -166,6 +171,14 @@ export default function Checkout() {
   const [clientSecret, setClientSecret] = useState('')
   const [pendingOrderId, setPendingOrderId] = useState('')
   const [servicePoint, setServicePoint] = useState(null)
+  const checkoutTrackedRef = useRef(false)
+  const paymentInfoTrackedRef = useRef(false)
+
+  useEffect(() => {
+    if (!items.length || checkoutTrackedRef.current) return
+    checkoutTrackedRef.current = true
+    trackBeginCheckout(items, { ...calculateTotals(items, promoCode), promoCode })
+  }, [items, promoCode])
 
   useEffect(() => {
     let alive = true
@@ -211,6 +224,12 @@ export default function Checkout() {
     () => calculateTotals(items, promoCode, shipMethodId, shipMethods),
     [items, promoCode, shipMethodId, shipMethods],
   )
+
+  useEffect(() => {
+    if (!clientSecret || paymentInfoTrackedRef.current || !items.length) return
+    paymentInfoTrackedRef.current = true
+    trackAddPaymentInfo(items, { ...totals, promoCode }, 'card')
+  }, [clientSecret, items, totals, promoCode])
 
   // Drop the chosen point when method or destination changes (same as nexumlabs).
   useEffect(() => {
@@ -389,6 +408,11 @@ export default function Checkout() {
       setPendingOrderId(orderId)
       setClientSecret(intent.client_secret)
       setSubmitted(true)
+      trackAddShippingInfo(
+        items,
+        { ...totals, promoCode },
+        totals.shipMethod?.name || shipping.methodLabel || '',
+      )
     } catch (err) {
       setSubmitError(err.message || flow.orderFailed)
     } finally {

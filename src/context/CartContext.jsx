@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { useCatalogue } from './CatalogueContext'
 import { calculateTotals, cartHasVolumeDiscount, lookupPromo } from '../lib/pricing'
+import { trackAddToCart, trackRemoveFromCart } from '../lib/data-layer'
 
 const CART_KEY = 'nexum.cart.v2'
 const PROMO_KEY = 'nexum.promo.v1'
@@ -131,6 +132,7 @@ export function CartProvider({ children }) {
       )
     })
     setJustAdded(id)
+    trackAddToCart(product, amount)
     flash(`${product.name} added to cart`)
   }, [findProduct, flash])
 
@@ -147,6 +149,10 @@ export function CartProvider({ children }) {
       return next
     })
     setJustAdded(valid[valid.length - 1])
+    valid.forEach((id) => {
+      const product = findProduct(id)
+      if (product) trackAddToCart(product, 1)
+    })
     flash(
       valid.length === 1
         ? `${findProduct(valid[0]).name} added to cart`
@@ -162,9 +168,15 @@ export function CartProvider({ children }) {
     )
   }, [])
 
-  const removeItem = useCallback((id) => {
-    setLines((prev) => prev.filter((line) => line.id !== id))
-  }, [])
+  const removeItem = useCallback(
+    (id) => {
+      const product = findProduct(id)
+      const line = lines.find((row) => row.id === id)
+      if (product) trackRemoveFromCart(product, line?.qty || 1)
+      setLines((prev) => prev.filter((row) => row.id !== id))
+    },
+    [findProduct, lines],
+  )
 
   const clearCart = useCallback(() => {
     setLines([])

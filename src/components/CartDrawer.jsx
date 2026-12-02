@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { money, unitPriceWithVolume } from '../lib/pricing'
@@ -7,6 +7,7 @@ import ProductImage from './ProductImage'
 import CartBacWaterUpsell from './CartBacWaterUpsell'
 import CartDrawerProgress from './CartDrawerProgress'
 import CartDrawerSuggestion from './CartDrawerSuggestion'
+import { trackViewCart } from '../lib/data-layer'
 
 export default function CartDrawer() {
   const t = useT()
@@ -26,6 +27,7 @@ export default function CartDrawer() {
 
   const [codeInput, setCodeInput] = useState('')
   const [codeError, setCodeError] = useState('')
+  const wasOpenRef = useRef(false)
 
   const promoStrip = t('shop.promoBlackMonth')
   const showPromoStrip =
@@ -43,6 +45,13 @@ export default function CartDrawer() {
   useEffect(() => {
     if (!isOpen) setCodeError('')
   }, [isOpen])
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current && items.length) {
+      trackViewCart(items, { ...totals, promoCode })
+    }
+    wasOpenRef.current = isOpen
+  }, [isOpen, items, totals, promoCode])
 
   const onApplyPromo = (e) => {
     e.preventDefault()

@@ -34,6 +34,7 @@ import { ReviewsProvider } from './context/ReviewsContext'
 import { FeedbackProvider } from './context/FeedbackContext'
 import { LocaleProvider } from './i18n/LocaleContext'
 import FeedbackUI from './components/FeedbackUI'
+import Analytics from './components/Analytics'
 
 function ScrollManager() {
   const { pathname, hash, search } = useLocation()
@@ -66,6 +67,7 @@ export default function App() {
             <ReviewsProvider>
             <AuthProvider>
               <CartProvider>
+                <Analytics />
                 <ScrollManager />
                 <FeedbackUI />
                 <Routes>

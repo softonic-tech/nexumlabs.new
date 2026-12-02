@@ -6,6 +6,7 @@ import { readStripeSession } from '../lib/stripe-checkout'
 import { BUSINESS_EMAIL, whatsappHref } from '../lib/brand'
 import { useT } from '../i18n/LocaleContext'
 import { countryName } from '../lib/eu-countries'
+import { trackPurchase } from '../lib/data-layer'
 
 function CopyValue({ label, value, copyLabel, copiedLabel }) {
   const [copied, setCopied] = useState(false)
@@ -69,6 +70,17 @@ export default function OrderConfirmation() {
       setOrder(null)
     }
   }, [orderId])
+
+  useEffect(() => {
+    if (!paid || !order?.orderId) return
+    trackPurchase({
+      transactionId: order.orderId,
+      value: order.totals?.grandTotal ?? order.totals?.total,
+      shipping: order.totals?.shipping ?? 0,
+      coupon: order.totals?.promoCode || '',
+      items: order.items || [],
+    })
+  }, [paid, order])
 
   useEffect(() => {
     if (paidFlag) {
