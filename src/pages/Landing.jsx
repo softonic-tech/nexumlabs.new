@@ -54,19 +54,8 @@ export default function Landing() {
       <main className="landing">
         <section className="scroll-story scroll-story--home" id="home" aria-label={t('landing.filmAria')}>
           <div className="film-stage">
-            <div className="scene scene-tiger">
-              <picture>
-                <source media="(max-width: 768px)" srcSet="/assets/hero-banner-mobile.jpg" />
-                <img
-                  className="tiger-visual"
-                  src="/assets/hero-banner.jpg"
-                  alt={t('home.bannerImageAlt')}
-                  width="1672"
-                  height="941"
-                  fetchPriority="high"
-                />
-              </picture>
-              <div className="image-shade" aria-hidden="true" />
+            <div className="scene scene-tiger scene-tiger--no-photo">
+              <div className="image-shade landing-hero-shade" aria-hidden="true" />
               <div className="hero-copy">
                 <h1>
                   <span>{t('landing.heroTitle')}</span>
