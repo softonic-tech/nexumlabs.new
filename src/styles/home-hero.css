@@ -161,6 +161,32 @@ body.page-shop .scroll-story--home .button:hover {
   transform: translateY(-3px);
 }
 
+body.page-shop .scroll-story--home .button .hero-cta-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0 !important;
+  line-height: 0;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+body.page-shop .scroll-story--home .button .hero-cta-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+body.page-shop .scroll-story--home .button:hover .hero-cta-icon {
+  background: #fff;
+  color: #2b2fd9;
+  transform: translateY(2px);
+}
+
 body.page-shop .scroll-story--home .image-shade {
   background:
     linear-gradient(90deg, rgba(8, 10, 16, 0.72) 0%, rgba(8, 10, 16, 0.28) 38%, transparent 68%),

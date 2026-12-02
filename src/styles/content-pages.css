@@ -63,6 +63,68 @@ body.page-content .content-body p {
   max-width: 75ch;
 }
 
+body.page-content .legal-table-wrap {
+  margin: 4px 0 22px;
+  max-width: 52rem;
+  overflow-x: auto;
+  border: 1px solid rgba(13, 15, 21, 0.1);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(13, 15, 21, 0.04);
+}
+
+body.page-content .legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #0d0f15;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+body.page-content .legal-table th,
+body.page-content .legal-table td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(13, 15, 21, 0.08);
+}
+
+body.page-content .legal-table th {
+  background: #f4f6fb;
+  color: #565b67;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.page-content .legal-table td {
+  color: #0d0f15;
+  font-weight: 500;
+}
+
+body.page-content .legal-table tr:last-child td {
+  border-bottom: 0;
+}
+
+body.page-content .legal-table .is-figure {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  body.page-content .legal-table th,
+  body.page-content .legal-table td {
+    padding: 12px 12px;
+    font-size: 13px;
+  }
+
+  body.page-content .legal-table th {
+    font-size: 11px;
+  }
+}
+
 body.page-content .content-body a:not(.button):not(.whatsapp-cta) {
   color: #2b2fd9;
   text-decoration: underline;

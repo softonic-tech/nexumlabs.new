@@ -34,15 +34,22 @@ function Block({ block }) {
           <thead>
             <tr>
               {block.columns?.map((col) => (
-                <th key={col.label}>{col.label}</th>
+                <th key={col.label} className={col.kind === 'figure' ? 'is-figure' : undefined}>
+                  {col.label}
+                </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {block.rows?.map((row) => (
               <tr key={row.join('|')}>
-                {row.map((cell) => (
-                  <td key={cell}>{formatInline(cell)}</td>
+                {row.map((cell, cellIndex) => (
+                  <td
+                    key={`${cellIndex}-${cell}`}
+                    className={block.columns?.[cellIndex]?.kind === 'figure' ? 'is-figure' : undefined}
+                  >
+                    {formatInline(cell)}
+                  </td>
                 ))}
               </tr>
             ))}

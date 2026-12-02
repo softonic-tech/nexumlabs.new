@@ -304,7 +304,7 @@ export default function Settings() {
                 />
               </Field>
               <Field
-                label="Free shipping over ($)"
+                label="Free shipping over (€)"
                 hint="EUR cart total before shipping fee"
               >
                 <input
@@ -318,7 +318,7 @@ export default function Settings() {
                 />
               </Field>
               <Field
-                label="Free BAC Water over ($)"
+                label="Free BAC Water over (€)"
                 hint="Adds a complimentary BAC Water vial when merchandise total reaches this amount"
               >
                 <input
@@ -331,7 +331,7 @@ export default function Settings() {
                   }
                 />
               </Field>
-              <Field label="Points per dollar">
+              <Field label="Points per euro">
                 <input
                   type="number"
                   min={0}

@@ -1,8 +1,4 @@
-import {
-  FREE_BAC_WATER_THRESHOLD,
-  FREE_SHIPPING_THRESHOLD,
-  money,
-} from '../lib/pricing'
+import { FREE_SHIPPING_THRESHOLD, money } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
 
 function RewardBar({ label, qualified, remaining, progress, qualifiedText }) {
@@ -30,11 +26,6 @@ export default function CartDrawerProgress({ totals }) {
     100,
     Math.round((goods / FREE_SHIPPING_THRESHOLD) * 100),
   )
-  const bacProgress = Math.min(
-    100,
-    Math.round((goods / FREE_BAC_WATER_THRESHOLD) * 100),
-  )
-  const bacQualified = goods >= FREE_BAC_WATER_THRESHOLD
 
   return (
     <div className="cart-rewards" aria-label={cart.progress?.label}>
@@ -47,16 +38,6 @@ export default function CartDrawerProgress({ totals }) {
           money(totals.freeShippingRemaining),
         )}
         progress={totals.freeShipping ? 100 : shipProgress}
-      />
-      <RewardBar
-        label={cart.progress?.freeBacWater}
-        qualified={bacQualified}
-        qualifiedText={cart.progress?.freeBacQualified}
-        remaining={cart.progress?.freeBacRemaining?.replace(
-          '{amount}',
-          money(Math.max(0, FREE_BAC_WATER_THRESHOLD - goods)),
-        )}
-        progress={bacQualified ? 100 : bacProgress}
       />
     </div>
   )
