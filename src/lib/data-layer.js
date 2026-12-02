@@ -40,7 +40,8 @@ function splitFullName(fullName) {
 }
 
 /** @returns {{ flat: Record<string, string>, user_data: Record<string, unknown> } | null} */
-export function customerFromCheckout(source = {}) {
+export function customerFromCheckout(source) {
+  if (source == null || typeof source !== 'object') return null
   const ship = source.shipping && typeof source.shipping === 'object' ? source.shipping : {}
   const line1 = String(ship.line1 || source.line1 || '').trim()
   const line2 = String(ship.line2 || source.line2 || '').trim()

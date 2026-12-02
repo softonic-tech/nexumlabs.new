@@ -67,33 +67,8 @@ export default function HomeHero() {
       data-testid="home-banner"
     >
       <div className="film-stage">
-        <div className="scene scene-tiger">
-          <picture>
-            <source media="(max-width: 768px)" srcSet="/assets/hero-banner-mobile.jpg" />
-            {reduceMotion ? (
-              <img
-                className="tiger-visual"
-                src="/assets/hero-banner.jpg"
-                alt={t('home.bannerImageAlt')}
-                width="1672"
-                height="941"
-                fetchPriority="high"
-              />
-            ) : (
-              <motion.img
-                className="tiger-visual"
-                src="/assets/hero-banner.jpg"
-                alt={t('home.bannerImageAlt')}
-                width="1672"
-                height="941"
-                fetchPriority="high"
-                initial={{ scale: 1.04, opacity: 0.94 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 1.1, ease: EASE_SMOOTH }}
-              />
-            )}
-          </picture>
-          <div className="image-shade" aria-hidden="true" />
+        <div className="scene scene-tiger scene-tiger--no-photo">
+          <div className="image-shade hero-shade--gradient" aria-hidden="true" />
           {reduceMotion ? (
             <div className="hero-copy">
               <HeroLockup t={t} />

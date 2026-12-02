@@ -38,8 +38,8 @@ const EMPTY_FORM = {
   line1: '',
   line2: '',
   suburb: '',
-  state: 'DE',
-  country: 'DE',
+  state: 'FR',
+  country: 'FR',
   postcode: '',
   notes: '',
 }
@@ -264,8 +264,8 @@ export default function Checkout() {
       line1: prev.line1 || ship.line1 || '',
       line2: prev.line2 || ship.line2 || '',
       suburb: prev.suburb || ship.suburb || '',
-      country: prev.country || ship.country || ship.state || 'DE',
-      state: prev.state || ship.state || ship.country || 'DE',
+      country: prev.country || ship.country || ship.state || 'FR',
+      state: prev.state || ship.state || ship.country || 'FR',
       postcode: prev.postcode || ship.postcode || '',
     }))
     setPrefilled(true)

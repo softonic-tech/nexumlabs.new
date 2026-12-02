@@ -55,7 +55,7 @@ export default function Landing() {
         <section className="scroll-story scroll-story--home" id="home" aria-label={t('landing.filmAria')}>
           <div className="film-stage">
             <div className="scene scene-tiger scene-tiger--no-photo">
-              <div className="image-shade landing-hero-shade" aria-hidden="true" />
+              <div className="image-shade hero-shade--gradient" aria-hidden="true" />
               <div className="hero-copy">
                 <h1>
                   <span>{t('landing.heroTitle')}</span>
