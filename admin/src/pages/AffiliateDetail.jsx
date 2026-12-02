@@ -139,6 +139,14 @@ export default function AffiliateDetail() {
   const saveLogin = async (e) => {
     e.preventDefault()
     if (!row) return
+    if (dashboardOn && password.trim().length > 0 && password.trim().length < 8) {
+      setError('Password must be at least 8 characters.')
+      return
+    }
+    if (dashboardOn && !row.login_enabled && password.trim().length < 8) {
+      setError('Enter a new password (8+ characters) when turning the dashboard on.')
+      return
+    }
     const token = session?.access_token
     if (!token) {
       setError('Sign in again to manage partner logins.')
@@ -263,25 +271,48 @@ export default function AffiliateDetail() {
       </div>
 
       <section className="panel affiliate-share-panel">
-        <h2>Invite / share link</h2>
+        <div className="affiliate-share-head">
+          <h2>Invite / share link</h2>
+          <span className="affiliate-code-pill">
+            ref=<code>{row.code}</code>
+          </span>
+        </div>
         <p className="panel-help">
-          Send this URL to the influencer. Anyone who opens it and checks out is attributed to{' '}
-          <code>{row.code}</code>.
+          Send this URL to the influencer. Anyone who opens it and checks out is attributed to this code.
         </p>
-        <div className="affiliate-share-row">
-          <input className="affiliate-share-input" readOnly value={shareUrl} onFocus={(e) => e.target.select()} />
-          <CopyButton value={shareUrl} label="Copy link" />
-          <a className="btn-ghost" href={shareUrl} target="_blank" rel="noreferrer">
-            Open
-          </a>
+        <div className="affiliate-share-box">
+          <label className="affiliate-share-field">
+            <span className="affiliate-share-label">Referral URL</span>
+            <input
+              className="affiliate-share-input"
+              readOnly
+              value={shareUrl}
+              onFocus={(e) => e.target.select()}
+              aria-label="Affiliate referral URL"
+            />
+          </label>
+          <div className="affiliate-share-actions">
+            <CopyButton value={shareUrl} label="Copy link" />
+            <a className="btn-ghost affiliate-share-open" href={shareUrl} target="_blank" rel="noreferrer">
+              Open in new tab
+            </a>
+          </div>
         </div>
       </section>
 
       <form className="panel" onSubmit={saveLogin}>
         <h2>Partner login</h2>
         <p className="panel-help">
-          {dashboardOn ? 'Dashboard is on.' : 'Dashboard is off.'} They sign in on the admin login page with this
-          email and password, then land on their own dashboard.
+          {dashboardOn ? 'Dashboard is on.' : 'Dashboard is off.'} Partners sign in on the{' '}
+          <strong>admin</strong> login — not the shop sign-in page.
+        </p>
+        <p className="panel-help">
+          URL:{' '}
+          <a href={`${window.location.origin}/login`} className="partner-login-url">
+            {window.location.origin}/login
+          </a>
+          {' '}
+          → then <code>/partner</code> dashboard.
         </p>
         <div className="form-grid">
           <label className="settings-field">
@@ -304,7 +335,7 @@ export default function AffiliateDetail() {
               autoComplete="new-password"
             />
           </label>
-          <label className="rate-switch">
+          <label className="rate-switch partner-dashboard-switch span-2">
             <input
               type="checkbox"
               checked={dashboardOn}
@@ -313,7 +344,7 @@ export default function AffiliateDetail() {
             <span>{dashboardOn ? 'Dashboard enabled' : 'Dashboard disabled'}</span>
           </label>
         </div>
-        <button type="submit" className="btn-primary" disabled={loginSaving}>
+        <button type="submit" className="btn-primary partner-login-save" disabled={loginSaving}>
           {loginSaving ? (
             <ShortLabel full="Saving login…" short="Saving…" />
           ) : dashboardOn ? (
@@ -360,37 +391,57 @@ export default function AffiliateDetail() {
               />
             </label>
           </div>
-          <button type="submit" className="btn-primary" disabled={saving}>
-            {saving ? 'Saving…' : 'Save changes'}
-          </button>
+          <div className="profile-form-actions">
+            <button type="submit" className="btn-primary" disabled={saving}>
+              {saving ? 'Saving…' : 'Save changes'}
+            </button>
+          </div>
         </form>
 
-        <section className="panel">
+        <section className="panel vanity-links-panel">
           <h2>Vanity links</h2>
-          <form className="ship-edit-actions" onSubmit={addLink}>
-            <input
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="influencer-name"
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn-ghost">
-              Add link
-            </button>
+          <p className="panel-help">
+            Optional short slugs for tracking clicks. Sales attribution still uses your main{' '}
+            <code>?ref={row.code}</code> invite link.
+          </p>
+          <form className="vanity-add-box" onSubmit={addLink}>
+            <span className="affiliate-share-label">New slug</span>
+            <div className="vanity-add-row">
+              <span className="vanity-slug-prefix" aria-hidden="true">
+                /
+              </span>
+              <input
+                className="vanity-slug-input"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                placeholder="influencer-name"
+                aria-label="Vanity slug"
+              />
+              <button type="submit" className="btn-primary vanity-add-btn">
+                Add link
+              </button>
+            </div>
           </form>
-          <ul className="plain-list">
-            {links.map((link) => (
-              <li key={link.id} className="affiliate-link-row">
-                <span>
-                  <code>/{link.slug}</code> · {clickCount(link.id)} clicks
-                </span>
-                <CopyButton value={shareUrl} label="Copy ref" />
-                <button type="button" className="btn-ghost" onClick={() => removeLink(link.id)}>
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
+          {links.length === 0 ? (
+            <p className="vanity-empty muted">No vanity slugs yet — add one to track extra placements.</p>
+          ) : (
+            <ul className="vanity-link-list">
+              {links.map((link) => (
+                <li key={link.id} className="vanity-link-card">
+                  <div className="vanity-link-main">
+                    <code className="vanity-slug">/{link.slug}</code>
+                    <span className="vanity-clicks">{clickCount(link.id)} clicks</span>
+                  </div>
+                  <div className="vanity-link-actions">
+                    <CopyButton value={shareUrl} label="Copy ref" />
+                    <button type="button" className="btn-ghost" onClick={() => removeLink(link.id)}>
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
 

@@ -11,6 +11,22 @@ alter table public.site_settings add column if not exists contact jsonb not null
 alter table public.site_settings add column if not exists site jsonb not null default '{}'::jsonb;
 alter table public.site_settings add column if not exists updated_at timestamptz not null default now();
 
+-- Some databases were created with camelCase "updatedAt" (NOT NULL, no default) — fixes admin upsert errors.
+do $$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'site_settings'
+      and column_name = 'updatedAt'
+  ) then
+    execute 'alter table public.site_settings alter column "updatedAt" set default now()';
+    execute 'update public.site_settings set "updatedAt" = coalesce("updatedAt", now())';
+    execute 'alter table public.site_settings alter column "updatedAt" set not null';
+  end if;
+end $$;
+
 -- Seed empty JSON defaults where null somehow slipped in
 update public.site_settings
 set

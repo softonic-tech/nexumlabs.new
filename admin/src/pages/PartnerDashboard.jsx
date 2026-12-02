@@ -156,16 +156,27 @@ export default function PartnerDashboard() {
           </div>
 
           <section className="panel affiliate-share-panel">
-            <h2>Your invite link</h2>
+            <div className="affiliate-share-head">
+              <h2>Your invite link</h2>
+              <span className="affiliate-code-pill">
+                ref=<code>{affiliate.code}</code>
+              </span>
+            </div>
             <p className="panel-help">Share this with your audience. Orders from this link count toward your commission.</p>
-            <div className="affiliate-share-row">
-              <input
-                className="affiliate-share-input"
-                readOnly
-                value={affiliateRefUrl(affiliate.code)}
-                onFocus={(e) => e.target.select()}
-              />
-              <CopyButton value={affiliateRefUrl(affiliate.code)} label="Copy link" />
+            <div className="affiliate-share-box">
+              <label className="affiliate-share-field">
+                <span className="affiliate-share-label">Referral URL</span>
+                <input
+                  className="affiliate-share-input"
+                  readOnly
+                  value={affiliateRefUrl(affiliate.code)}
+                  onFocus={(e) => e.target.select()}
+                  aria-label="Your referral URL"
+                />
+              </label>
+              <div className="affiliate-share-actions">
+                <CopyButton value={affiliateRefUrl(affiliate.code)} label="Copy link" />
+              </div>
             </div>
           </section>
 

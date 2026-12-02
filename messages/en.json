@@ -3,6 +3,16 @@
     "title": "Buy Research Peptides in Europe | Nexum Labs",
     "description": "EU research peptide supplier. Third-party HPLC & LC-MS testing, batch-level COAs, tracked shipping."
   },
+  "comingSoon": {
+    "eyebrow": "Storefront",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@lab.eu",
+    "emailInvalid": "Enter a valid email address.",
+    "notifyCta": "Notify me",
+    "sending": "Sending…",
+    "thanks": "You're on the list — we'll email you when we go live.",
+    "researchNote": "Research use only · Not for human consumption"
+  },
   "marquee": {
     "items": [
       "3+ years in operation",

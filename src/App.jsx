@@ -33,6 +33,7 @@ import { CatalogueProvider } from './context/CatalogueContext'
 import { ReviewsProvider } from './context/ReviewsContext'
 import { FeedbackProvider } from './context/FeedbackContext'
 import { LocaleProvider } from './i18n/LocaleContext'
+import { StorefrontVisibilityProvider } from './context/StorefrontVisibilityContext'
 import FeedbackUI from './components/FeedbackUI'
 import Analytics from './components/Analytics'
 
@@ -62,6 +63,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <LocaleProvider>
+        <StorefrontVisibilityProvider>
         <FeedbackProvider>
           <CatalogueProvider>
             <ReviewsProvider>
@@ -106,6 +108,7 @@ export default function App() {
             </ReviewsProvider>
           </CatalogueProvider>
         </FeedbackProvider>
+        </StorefrontVisibilityProvider>
       </LocaleProvider>
     </BrowserRouter>
   )

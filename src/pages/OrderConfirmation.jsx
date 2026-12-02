@@ -76,9 +76,15 @@ export default function OrderConfirmation() {
     trackPurchase({
       transactionId: order.orderId,
       value: order.totals?.grandTotal ?? order.totals?.total,
-      shipping: order.totals?.shipping ?? 0,
+      shipping: order.totals?.shipping ?? order.totals?.shippingFee ?? 0,
       coupon: order.totals?.promoCode || '',
       items: order.items || [],
+      customer: {
+        email: order.email,
+        phone: order.phone,
+        name: order.name,
+        shipping: order.shipping,
+      },
     })
   }, [paid, order])
 

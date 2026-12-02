@@ -72,12 +72,23 @@ function mapNexumCertificate(item) {
   }
 }
 
-export async function fetchNexumPublishedCertificates() {
+function nexumCertificatesDisabled() {
+  const flag = import.meta.env.VITE_DISABLE_NEXUM_CERTIFICATES
+  return flag === 'true' || flag === '1'
+}
+
+export async function fetchNexumPublishedCertificates(options = {}) {
+  if (nexumCertificatesDisabled()) return []
+
   const apiOrigin = nexumCertificatesFetchOrigin()
+  const timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 6000
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
     const res = await fetch(`${apiOrigin}/v1/certificates`, {
       headers: { Accept: 'application/json' },
+      signal: controller.signal,
     })
     if (!res.ok) {
       console.warn(`Nexum certificates → ${res.status}`)
@@ -87,7 +98,14 @@ export async function fetchNexumPublishedCertificates() {
     const items = isRecord(body) && Array.isArray(body.items) ? body.items : []
     return items.map((item) => mapNexumCertificate(item)).filter((row) => row !== null)
   } catch (err) {
-    console.warn('Nexum certificates fetch failed:', err instanceof Error ? err.message : err)
+    const message = err instanceof Error ? err.message : String(err)
+    if (err instanceof Error && err.name === 'AbortError') {
+      console.warn(`Nexum certificates timed out after ${timeoutMs}ms`)
+    } else {
+      console.warn('Nexum certificates fetch failed:', message)
+    }
     return []
+  } finally {
+    clearTimeout(timer)
   }
 }

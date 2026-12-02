@@ -195,7 +195,16 @@ export default function Settings() {
       },
     }
 
-    const { error: err } = await supabase.from('site_settings').upsert(payload)
+    const stamp = new Date().toISOString()
+    const { id: settingsRowId, ...columns } = payload
+    const row = { ...columns, updated_at: stamp }
+    let { error: err, count } = await supabase
+      .from('site_settings')
+      .update(row, { count: 'exact' })
+      .eq('id', settingsRowId)
+    if (!err && (count === 0 || count === null)) {
+      ;({ error: err } = await supabase.from('site_settings').upsert({ id: settingsRowId, ...row }))
+    }
     setSaving(false)
     if (err) {
       const hint =

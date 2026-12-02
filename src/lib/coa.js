@@ -220,20 +220,20 @@ function mergeCertificateLists(primary, secondary) {
  */
 export async function fetchPublishedCertificates() {
   try {
-    const [fromSupabase, fromNexum] = await Promise.all([
-      fetchSupabaseCertificates(),
-      fetchNexumPublishedCertificates(),
-    ])
+    const fromSupabase = await fetchSupabaseCertificates()
     if (fromSupabase.length) {
-      return mergeCertificateLists(fromSupabase, fromNexum)
+      // Admin register + product COAs — do not wait on Nexum API (dev proxy often times out).
+      return fromSupabase
     }
-    return fromNexum
+    const fromNexum = await fetchNexumPublishedCertificates({ timeoutMs: 8000 })
+    if (fromNexum.length) return fromNexum
+    return []
   } catch (err) {
     console.warn('fetchPublishedCertificates failed:', err instanceof Error ? err.message : err)
     try {
-      const fromNexum = await fetchNexumPublishedCertificates()
-      if (fromNexum.length) return fromNexum
-      return await fetchSupabaseCertificates()
+      const fromSupabase = await fetchSupabaseCertificates()
+      if (fromSupabase.length) return fromSupabase
+      return await fetchNexumPublishedCertificates({ timeoutMs: 8000 })
     } catch {
       return []
     }

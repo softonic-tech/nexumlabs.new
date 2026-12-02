@@ -124,6 +124,10 @@ export function mergeSettings(row) {
       ...(row.site || {}),
       storefrontLive:
         row.site?.storefrontLive ?? DEFAULT_SETTINGS.site.storefrontLive,
+      comingSoonHeadline:
+        row.site?.comingSoonHeadline ?? DEFAULT_SETTINGS.site.comingSoonHeadline,
+      comingSoonBody:
+        row.site?.comingSoonBody ?? DEFAULT_SETTINGS.site.comingSoonBody,
     },
   }
 }

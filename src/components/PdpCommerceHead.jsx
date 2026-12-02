@@ -29,7 +29,6 @@ export default function PdpCommerceHead({
       {showCategory && categoryLabel ? (
         <p className="pdp-panel__cat pc-cat">{categoryLabel}</p>
       ) : null}
-      <p className="pdp-commerce-head__ruo">{ts('shop.researchUseOnly', 'Research use only')}</p>
       <div className="pdp-commerce-head__title-row">
         <h1 className="pdp-panel__title">{compound}</h1>
         {reviewSummary ? (

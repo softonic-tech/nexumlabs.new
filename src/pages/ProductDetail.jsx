@@ -29,17 +29,6 @@ import PdpCertificateCta from '../components/PdpCertificateCta'
 import { PREVIEW_REVIEW_SUMMARY } from '../lib/preview-reviews'
 import { trackViewItem } from '../lib/data-layer'
 
-function PdpResearchNotice({ t }) {
-  return (
-    <footer className="pdp-panel__foot">
-      <Link className="pdp-panel__lab-link" to="/lab-standards">
-        {t('common.nav.labStandards')}
-      </Link>
-      <p className="pdp-panel__legal">{t('shop.catalogueNote')}</p>
-    </footer>
-  )
-}
-
 export default function ProductDetail() {
   const { slug } = useParams()
   const t = useT()
@@ -363,7 +352,6 @@ export default function ProductDetail() {
                     mainProductId={product.id}
                   />
                 ) : null}
-                <PdpResearchNotice t={t} />
               </div>
 
               <div className="pdp-panel__commerce pdp-panel__commerce--desktop">
@@ -469,8 +457,6 @@ export default function ProductDetail() {
                   radioName="bac-water-upsell-desktop"
                 />
               ) : null}
-
-              <PdpResearchNotice t={t} />
               </div>
             </div>
           </div>

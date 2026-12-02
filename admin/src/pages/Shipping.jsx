@@ -135,14 +135,14 @@ export default function Shipping() {
 
   if (loading) {
     return (
-      <div className="page">
+      <div className="page shipping-page">
         <LoadingBlock label="Loading shipping…" />
       </div>
     )
   }
 
   return (
-    <div className="page">
+    <div className="page shipping-page">
       <header className="page-head">
         <div>
           <p className="kicker">Fulfilment</p>
@@ -193,8 +193,9 @@ export default function Shipping() {
                 />
               </label>
             </div>
-            <p className="panel-help">Countries</p>
-            <div className="status-chips">
+            <div className="shipping-zone-block">
+              <p className="field-section-label">Countries</p>
+              <div className="status-chips">
               {COUNTRIES.map((country) => {
                 const on = (zone.countryCodes || []).includes(country.value)
                 const taken = !on && usedByOther(zoneIndex, country.value)
@@ -211,6 +212,7 @@ export default function Shipping() {
                   </button>
                 )
               })}
+              </div>
             </div>
 
             <div className="rates-editor">
@@ -246,18 +248,18 @@ export default function Shipping() {
                       </select>
                     </label>
                   </div>
-                  <div className="ship-edit-actions">
+                  <div className="rate-card-footer">
                     <label className="rate-switch">
                       <input
                         type="checkbox"
                         checked={rate.enabled !== false && rate.isActive !== false}
                         onChange={(e) => patchRate(zoneIndex, rateIndex, 'enabled', e.target.checked)}
                       />
-                      <span>Active</span>
+                      <span>{rate.enabled !== false && rate.isActive !== false ? 'Active at checkout' : 'Inactive'}</span>
                     </label>
                     <button
                       type="button"
-                      className="btn-ghost"
+                      className="btn-ghost rate-remove"
                       onClick={() =>
                         patchZone(zoneIndex, {
                           rates: (zone.rates || []).filter((_, i) => i !== rateIndex),
@@ -271,7 +273,7 @@ export default function Shipping() {
               ))}
               <button
                 type="button"
-                className="btn-ghost"
+                className="btn-ghost rates-editor-add"
                 onClick={() => patchZone(zoneIndex, { rates: [...(zone.rates || []), blankRate()] })}
               >
                 Add rate

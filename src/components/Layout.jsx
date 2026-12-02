@@ -5,6 +5,8 @@ import FloatingShop from './FloatingShop'
 import FloatingWhatsApp from './FloatingWhatsApp'
 import CartDrawer from './CartDrawer'
 import CartToast from './CartToast'
+import ComingSoon from '../pages/ComingSoon'
+import { useStorefrontVisibility } from '../context/StorefrontVisibilityContext'
 
 const ALWAYS_SCROLLED = new Set([
   '/shop',
@@ -47,10 +49,24 @@ const PRODUCT_DETAIL = /^\/products\/[^/]+$/
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const { loading, live } = useStorefrontVisibility()
   const forceScrolled = ALWAYS_SCROLLED.has(pathname) || pathname.startsWith('/order/')
   const isProductDetail = PRODUCT_DETAIL.test(pathname)
   const hideFloat = HIDE_FLOAT.has(pathname) || pathname.startsWith('/order/')
   const showFloatingShop = !hideFloat && !isProductDetail
+  const comingSoonMode = !loading && !live
+
+  if (loading) {
+    return <div className="site site--coming-soon" aria-busy="true" aria-label="Loading" />
+  }
+
+  if (comingSoonMode) {
+    return (
+      <div className="site site--coming-soon">
+        <ComingSoon />
+      </div>
+    )
+  }
 
   return (
     <div className="site">

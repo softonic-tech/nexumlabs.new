@@ -228,8 +228,8 @@ export default function Checkout() {
   useEffect(() => {
     if (!clientSecret || paymentInfoTrackedRef.current || !items.length) return
     paymentInfoTrackedRef.current = true
-    trackAddPaymentInfo(items, { ...totals, promoCode }, 'card')
-  }, [clientSecret, items, totals, promoCode])
+    trackAddPaymentInfo(items, { ...totals, promoCode }, 'card', form)
+  }, [clientSecret, items, totals, promoCode, form])
 
   // Drop the chosen point when method or destination changes (same as nexumlabs).
   useEffect(() => {
@@ -390,6 +390,7 @@ export default function Checkout() {
         JSON.stringify({
           orderId,
           email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
           name: form.name.trim(),
           shipping,
           items: items.map((i) => ({
@@ -412,6 +413,7 @@ export default function Checkout() {
         items,
         { ...totals, promoCode },
         totals.shipMethod?.name || shipping.methodLabel || '',
+        { ...form, shipping },
       )
     } catch (err) {
       setSubmitError(err.message || flow.orderFailed)

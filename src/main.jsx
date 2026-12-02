@@ -27,6 +27,7 @@ import './styles/peplab-product-card.css'
 import './styles/product-card-nexum-brand.css'
 import './styles/home-quality.css'
 import './styles/landing-page.css'
+import './styles/coming-soon.css'
 import './styles/peptide-calculator.css'
 import './styles/reconstitution-guide.css'
 

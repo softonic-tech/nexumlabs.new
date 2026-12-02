@@ -14,9 +14,35 @@ async function findAuthUserByEmail(supabase, email) {
   return null
 }
 
+async function upsertAuthPassword(supabase, email, password) {
+  const { data: created, error: createError } = await supabase.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  })
+  if (!createError) {
+    return { created: true, id: created.user?.id }
+  }
+
+  const msg = String(createError.message || '')
+  if (!/already|registered|exists|duplicate/i.test(msg)) {
+    throw badRequest(createError.message || 'Could not create Auth user')
+  }
+
+  let user = await findAuthUserByEmail(supabase, email)
+  if (!user) throw badRequest('Login account exists but could not be updated — try a different email.')
+
+  const { error: updateError } = await supabase.auth.admin.updateUserById(user.id, {
+    email,
+    password,
+    email_confirm: true,
+  })
+  if (updateError) throw badRequest(updateError.message)
+  return { created: false, id: user.id }
+}
+
 /**
  * Create or update the partner's Auth login and turn their dashboard on or off.
- * Password is required only when turning the dashboard on and no Auth user exists yet.
  */
 export async function setAffiliateLogin(affiliateId, { enabled, email, password }) {
   const supabase = getSupabase()
@@ -49,26 +75,25 @@ export async function setAffiliateLogin(affiliateId, { enabled, email, password 
     return { login_enabled: false, email: normalized, auth: 'disabled' }
   }
 
-  const previousEmail = String(affiliate.email || '').trim().toLowerCase()
-  let user = await findAuthUserByEmail(supabase, normalized)
-  if (!user && previousEmail && previousEmail !== normalized) {
-    user = await findAuthUserByEmail(supabase, previousEmail)
-  }
-
-  if (!user) {
-    if (!pwd) throw badRequest('Set a password of at least 8 characters to create this login.')
-    const { error: createError } = await supabase.auth.admin.createUser({
-      email: normalized,
-      password: pwd,
-      email_confirm: true,
-    })
-    if (createError) throw badRequest(createError.message)
-    user = { created: true }
+  let authResult = { created: false, passwordSet: false }
+  if (pwd) {
+    authResult = { ...(await upsertAuthPassword(supabase, normalized, pwd)), passwordSet: true }
   } else {
-    const patch = { email: normalized, email_confirm: true }
-    if (pwd) patch.password = pwd
-    const { error: updateError } = await supabase.auth.admin.updateUserById(user.id, patch)
-    if (updateError) throw badRequest(updateError.message)
+    const existing =
+      (await findAuthUserByEmail(supabase, normalized)) ||
+      (affiliate.email &&
+        affiliate.email.toLowerCase() !== normalized &&
+        (await findAuthUserByEmail(supabase, affiliate.email)))
+    if (!existing) {
+      throw badRequest('Set a password of at least 8 characters to create this login.')
+    }
+    if (normalized !== String(existing.email || '').toLowerCase()) {
+      const { error: updateError } = await supabase.auth.admin.updateUserById(existing.id, {
+        email: normalized,
+        email_confirm: true,
+      })
+      if (updateError) throw badRequest(updateError.message)
+    }
   }
 
   const { error: saveError } = await supabase
@@ -80,6 +105,10 @@ export async function setAffiliateLogin(affiliateId, { enabled, email, password 
   return {
     login_enabled: true,
     email: normalized,
-    auth: user.created ? 'created' : pwd ? 'password-updated' : 'enabled',
+    auth: authResult.created
+      ? 'created'
+      : authResult.passwordSet
+        ? 'password-updated'
+        : 'enabled',
   }
 }

@@ -2,6 +2,10 @@
  * Google Tag Manager / GA4 ecommerce dataLayer (storefront).
  * Events: view_item_list, view_item, add_to_cart, view_cart, remove_from_cart,
  * begin_checkout, add_shipping_info, add_payment_info, purchase
+ *
+ * Purchase / checkout events also push customer fields at the dataLayer root and in
+ * `user_data` (GA4 enhanced conversions): email, phone_number, first_name, last_name,
+ * address, city, country, postal_code.
  */
 
 const CURRENCY = 'EUR'
@@ -25,7 +29,58 @@ export function initDataLayer() {
   }
 }
 
-function pushEvent(event, ecommerce = {}) {
+function splitFullName(fullName) {
+  const parts = String(fullName || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+  if (!parts.length) return { first_name: '', last_name: '' }
+  if (parts.length === 1) return { first_name: parts[0], last_name: '' }
+  return { first_name: parts[0], last_name: parts.slice(1).join(' ') }
+}
+
+/** @returns {{ flat: Record<string, string>, user_data: Record<string, unknown> } | null} */
+export function customerFromCheckout(source = {}) {
+  const ship = source.shipping && typeof source.shipping === 'object' ? source.shipping : {}
+  const line1 = String(ship.line1 || source.line1 || '').trim()
+  const line2 = String(ship.line2 || source.line2 || '').trim()
+  const address = [line1, line2].filter(Boolean).join(', ')
+  const city = String(ship.suburb || source.suburb || '').trim()
+  const postal_code = String(ship.postcode || source.postcode || '').trim()
+  const country = String(ship.country || ship.state || source.country || source.state || '').trim()
+  const email = String(source.email || '').trim().toLowerCase()
+  const phone_number = String(source.phone || source.phone_number || '').trim()
+  const { first_name, last_name } = splitFullName(source.name)
+
+  const flat = {}
+  if (email) flat.email = email
+  if (phone_number) flat.phone_number = phone_number
+  if (first_name) flat.first_name = first_name
+  if (last_name) flat.last_name = last_name
+  if (address) flat.address = address
+  if (city) flat.city = city
+  if (country) flat.country = country
+  if (postal_code) flat.postal_code = postal_code
+
+  if (!Object.keys(flat).length) return null
+
+  const user_data = {}
+  if (email) user_data.email_address = email
+  if (phone_number) user_data.phone_number = phone_number
+
+  const addressBlock = {}
+  if (first_name) addressBlock.first_name = first_name
+  if (last_name) addressBlock.last_name = last_name
+  if (address) addressBlock.street = address
+  if (city) addressBlock.city = city
+  if (postal_code) addressBlock.postal_code = postal_code
+  if (country) addressBlock.country = country
+  if (Object.keys(addressBlock).length) user_data.address = addressBlock
+
+  return { flat, user_data }
+}
+
+function pushEvent(event, ecommerce = {}, customer = null) {
   const dl = ensureDataLayer()
   if (!dl) return
   dl.push({ ecommerce: null })
@@ -36,9 +91,15 @@ function pushEvent(event, ecommerce = {}) {
       ...ecommerce,
     },
   }
+  if (customer?.flat) {
+    Object.assign(payload, customer.flat)
+  }
+  if (customer?.user_data && Object.keys(customer.user_data).length) {
+    payload.user_data = customer.user_data
+  }
   dl.push(payload)
   if (import.meta.env.DEV) {
-    console.info('[dataLayer]', event, payload.ecommerce)
+    console.info('[dataLayer]', event, { ecommerce: payload.ecommerce, ...customer?.flat })
   }
 }
 
@@ -46,9 +107,13 @@ export function itemFromProduct(product, qty = 1) {
   if (!product) return null
   const price = Number(product.price) || 0
   const quantity = Math.max(1, Math.min(99, Number(qty) || 1))
+  const itemId = String(product.id || product.dbId || '')
+  const itemName = String(product.name || product.compound || 'Product')
   return {
-    item_id: String(product.id || product.dbId || ''),
-    item_name: String(product.name || product.compound || 'Product'),
+    item_id: itemId,
+    item_name: itemName,
+    product_id: itemId,
+    product_name: itemName,
     item_category: String(product.category || ''),
     item_brand: BRAND,
     item_variant: String(product.size || product.variantKey || ''),
@@ -121,36 +186,48 @@ export function trackViewCart(cartItems, totals) {
   })
 }
 
-export function trackBeginCheckout(cartItems, totals) {
+export function trackBeginCheckout(cartItems, totals, customerSource = null) {
   const items = cartLinesToItems(cartItems)
   if (!items.length) return
-  pushEvent('begin_checkout', {
-    value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
-    coupon: totals?.promoCode || undefined,
-    items,
-  })
+  pushEvent(
+    'begin_checkout',
+    {
+      value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
+      coupon: totals?.promoCode || undefined,
+      items,
+    },
+    customerFromCheckout(customerSource),
+  )
 }
 
-export function trackAddShippingInfo(cartItems, totals, shippingTier = '') {
+export function trackAddShippingInfo(cartItems, totals, shippingTier = '', customerSource = null) {
   const items = cartLinesToItems(cartItems)
   if (!items.length) return
-  pushEvent('add_shipping_info', {
-    value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
-    coupon: totals?.promoCode || undefined,
-    shipping_tier: shippingTier || totals?.shipMethod?.name || '',
-    items,
-  })
+  pushEvent(
+    'add_shipping_info',
+    {
+      value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
+      coupon: totals?.promoCode || undefined,
+      shipping_tier: shippingTier || totals?.shipMethod?.name || '',
+      items,
+    },
+    customerFromCheckout(customerSource),
+  )
 }
 
-export function trackAddPaymentInfo(cartItems, totals, paymentType = 'card') {
+export function trackAddPaymentInfo(cartItems, totals, paymentType = 'card', customerSource = null) {
   const items = cartLinesToItems(cartItems)
   if (!items.length) return
-  pushEvent('add_payment_info', {
-    value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
-    coupon: totals?.promoCode || undefined,
-    payment_type: paymentType,
-    items,
-  })
+  pushEvent(
+    'add_payment_info',
+    {
+      value: Number(totals?.grandTotal ?? totals?.total ?? itemsValue(items)) || itemsValue(items),
+      coupon: totals?.promoCode || undefined,
+      payment_type: paymentType,
+      items,
+    },
+    customerFromCheckout(customerSource),
+  )
 }
 
 export function trackPurchase({
@@ -160,6 +237,7 @@ export function trackPurchase({
   shipping = 0,
   coupon = '',
   items = [],
+  customer: customerSource = null,
 }) {
   if (!transactionId) return
   const key = `nexum.dl.purchase.${transactionId}`
@@ -186,12 +264,29 @@ export function trackPurchase({
       ).filter(Boolean)
     : []
 
-  pushEvent('purchase', {
-    transaction_id: String(transactionId),
-    value: Number(value) || itemsValue(lineItems),
-    tax: Number(tax) || 0,
-    shipping: Number(shipping) || 0,
-    coupon: coupon || undefined,
-    items: lineItems,
-  })
+  const customer = customerFromCheckout(customerSource)
+
+  const purchaseValue = Number(value) || itemsValue(lineItems)
+  const txId = String(transactionId)
+  const rootMeta = {
+    transaction_id: txId,
+    value: purchaseValue,
+    currency: CURRENCY,
+  }
+  const customerPayload = customer
+    ? { flat: { ...customer.flat, ...rootMeta }, user_data: customer.user_data }
+    : { flat: rootMeta }
+
+  pushEvent(
+    'purchase',
+    {
+      transaction_id: txId,
+      value: purchaseValue,
+      tax: Number(tax) || 0,
+      shipping: Number(shipping) || 0,
+      coupon: coupon || undefined,
+      items: lineItems,
+    },
+    customerPayload,
+  )
 }

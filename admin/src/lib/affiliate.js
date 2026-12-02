@@ -12,7 +12,17 @@ export async function savePartnerLogin({ token, id, enabled, email, password }) 
     }),
   })
   const body = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(body.error || 'Could not save partner login')
+  if (!response.ok) {
+    const msg =
+      body.error ||
+      body.message ||
+      (response.status === 403
+        ? 'Admin access required — your account must be in admin_users.'
+        : response.status === 431
+          ? 'Request headers too large — hard refresh and try again.'
+          : `Could not save partner login (HTTP ${response.status})`)
+    throw new Error(msg)
+  }
   return body
 }
 

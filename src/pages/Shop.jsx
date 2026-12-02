@@ -394,15 +394,6 @@ export function CataloguePage({
               </li>
               <li>
                 <span className="compliance-point-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="m5.6 5.6 12.8 12.8" /></svg>
-                </span>
-                <span>
-                  <strong>{t('shop.complianceNoHuman')}</strong>
-                  <em>{t('shop.complianceNoHumanEm')}</em>
-                </span>
-              </li>
-              <li>
-                <span className="compliance-point-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
                 </span>
                 <span>
