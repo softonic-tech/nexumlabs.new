@@ -79,11 +79,15 @@ export default function OrderConfirmation() {
       shipping: order.totals?.shipping ?? order.totals?.shippingFee ?? 0,
       coupon: order.totals?.promoCode || '',
       items: order.items || [],
+      userId: order.userId || '',
+      paymentStatus: paid ? 'paid' : 'pending',
       customer: {
         email: order.email,
         phone: order.phone,
         name: order.name,
         shipping: order.shipping,
+        orderId: order.orderId,
+        userId: order.userId || '',
       },
     })
   }, [paid, order])

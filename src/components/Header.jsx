@@ -4,6 +4,8 @@ import LanguageSwitcher, { MobileDrawerLanguageGrid } from './LanguageSwitcher'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useT } from '../i18n/LocaleContext'
+import { stripLocalePrefix } from '../i18n/locale-path'
+import { useLocalePath } from '../i18n/useLocalePath'
 
 const logo = '/assets/logo.png'
 
@@ -13,6 +15,7 @@ function navLinkClass(isActive) {
 
 export default function Header({ forceScrolled = false }) {
   const t = useT()
+  const lp = useLocalePath()
   const location = useLocation()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -28,33 +31,33 @@ export default function Header({ forceScrolled = false }) {
 
   const SHOP_LINKS = useMemo(
     () => [
-      { to: '/shop', label: t('common.shopCategories.all'), className: 'all-products' },
-      { to: '/#semax', label: t('common.shopCategories.cognitive') },
-      { to: '/#tirzepatide', label: t('common.shopCategories.glp') },
-      { to: '/#bac-water', label: t('common.shopCategories.supplies') },
-      { to: '/#mots-c', label: t('common.shopCategories.longevity') },
-      { to: '/#bpc-157', label: t('common.shopCategories.recovery') },
-      { to: '/bundles', label: t('common.shopCategories.stacks') },
-      { to: '/#ghk-cu', label: t('common.shopCategories.skincare') },
+      { to: lp('/shop'), label: t('common.shopCategories.all'), className: 'all-products' },
+      { to: lp('/#semax'), label: t('common.shopCategories.cognitive') },
+      { to: lp('/#tirzepatide'), label: t('common.shopCategories.glp') },
+      { to: lp('/#bac-water'), label: t('common.shopCategories.supplies') },
+      { to: lp('/#mots-c'), label: t('common.shopCategories.longevity') },
+      { to: lp('/#bpc-157'), label: t('common.shopCategories.recovery') },
+      { to: lp('/bundles'), label: t('common.shopCategories.stacks') },
+      { to: lp('/#ghk-cu'), label: t('common.shopCategories.skincare') },
     ],
-    [t],
+    [t, lp],
   )
 
   const MAIN_LINKS = useMemo(
     () => [
       {
-        to: '/shop',
+        to: lp('/shop'),
         label: t('common.nav.products'),
-        isActive: ({ pathname }) => pathname === '/shop',
+        isActive: ({ pathname }) => stripLocalePrefix(pathname) === '/shop',
       },
-      { to: '/bundles', label: t('common.nav.bundles') },
-      { to: '/coa', label: t('common.nav.certificates') },
-      { to: '/calculator', label: t('common.nav.calculator') },
-      { to: '/faq', label: t('common.nav.faq') },
-      { to: '/blog', label: t('common.nav.blog') },
-      { to: '/contact', label: t('common.nav.contact') },
+      { to: lp('/bundles'), label: t('common.nav.bundles') },
+      { to: lp('/coa'), label: t('common.nav.certificates') },
+      { to: lp('/calculator'), label: t('common.nav.calculator') },
+      { to: lp('/faq'), label: t('common.nav.faq') },
+      { to: lp('/blog'), label: t('common.nav.blog') },
+      { to: lp('/contact'), label: t('common.nav.contact') },
     ],
-    [t],
+    [t, lp],
   )
 
   useEffect(() => {
@@ -97,7 +100,8 @@ export default function Header({ forceScrolled = false }) {
   const runSearch = (event) => {
     event.preventDefault()
     const q = term.trim()
-    const path = location.pathname === '/shop' ? '/shop' : '/'
+    const stripped = stripLocalePrefix(location.pathname)
+    const path = stripped === '/shop' ? lp('/shop') : lp('/')
     setSearchOpen(false)
     navigate({
       pathname: path,
@@ -130,14 +134,14 @@ export default function Header({ forceScrolled = false }) {
     return () => ro.disconnect()
   }, [])
 
-  const homeHref = '/'
-  const accountTo = user ? '/account' : '/login'
+  const homeHref = lp('/')
+  const accountTo = user ? lp('/account') : lp('/login')
   const accountLabel = user ? t('common.nav.myAccount') : t('common.nav.signIn')
 
   const closeNav = () => setNavOpen(false)
 
   const overHero =
-    location.pathname === '/' && !scrolled && !forceScrolled && !navOpen
+    stripLocalePrefix(location.pathname) === '/' && !scrolled && !forceScrolled && !navOpen
 
   const headerClass = [
     'vx-header',
@@ -165,10 +169,10 @@ export default function Header({ forceScrolled = false }) {
   const primaryNav = (
     <>
       <NavLink
-        to="/"
+        to={homeHref}
         end
         className={() =>
-          navLinkClass(location.pathname === '/' && location.hash !== '#catalogue')
+          navLinkClass(stripLocalePrefix(location.pathname) === '/' && location.hash !== '#catalogue')
         }
       >
         {t('common.nav.home')}
@@ -298,10 +302,12 @@ export default function Header({ forceScrolled = false }) {
 
         <nav className="drawer-nav mobile-drawer-nav">
           <NavLink
-            to="/"
+            to={homeHref}
             end
             className={() =>
-              drawerLinkClass(location.pathname === '/' && location.hash !== '#catalogue')
+              drawerLinkClass(
+                stripLocalePrefix(location.pathname) === '/' && location.hash !== '#catalogue',
+              )
             }
             onClick={closeNav}
           >

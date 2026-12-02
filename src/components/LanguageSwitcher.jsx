@@ -1,10 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { LOCALES, getLocaleDisplay } from '../i18n/locales'
 import { useLocale } from '../i18n/LocaleContext'
+import { localePath, stripLocalePrefix } from '../i18n/locale-path'
 
 /** Mobile nav drawer — 2×2 flag tiles (en, es, fr, nl). */
+function switchLocale(setLocale, navigate, location, code) {
+  setLocale(code)
+  const stripped = stripLocalePrefix(location.pathname)
+  navigate({
+    pathname: localePath(stripped, code),
+    search: location.search,
+    hash: location.hash,
+  })
+}
+
 export function MobileDrawerLanguageGrid() {
   const { locale, setLocale, t } = useLocale()
+  const navigate = useNavigate()
+  const location = useLocation()
 
   return (
     <div className="mobile-drawer-lang" role="group" aria-label={t('common.switchLanguage')}>
@@ -19,7 +33,7 @@ export function MobileDrawerLanguageGrid() {
               className={`mobile-drawer-lang__tile${active ? ' is-active' : ''}`}
               aria-label={t(`common.languages.${code}`)}
               aria-pressed={active}
-              onClick={() => setLocale(code)}
+              onClick={() => switchLocale(setLocale, navigate, location, code)}
             >
               <span className="mobile-drawer-lang__flag" aria-hidden="true">
                 {item.flag}
@@ -34,6 +48,8 @@ export function MobileDrawerLanguageGrid() {
 
 export default function LanguageSwitcher() {
   const { locale, setLocale, t } = useLocale()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [open, setOpen] = useState(false)
   const listId = useId()
   const rootRef = useRef(null)
@@ -88,7 +104,7 @@ export default function LanguageSwitcher() {
                   aria-selected={code === locale}
                   className={code === locale ? 'is-active' : undefined}
                   onClick={() => {
-                    setLocale(code)
+                    switchLocale(setLocale, navigate, location, code)
                     setOpen(false)
                   }}
                 >

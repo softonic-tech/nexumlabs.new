@@ -11,6 +11,54 @@
 const CURRENCY = 'EUR'
 const BRAND = 'Nexum Labs'
 
+/** ISO 3166-1 alpha-2 → E.164 country calling code (EU storefront). */
+const DIAL_CODE = {
+  BE: '32',
+  FR: '33',
+  DE: '49',
+  IT: '39',
+  LU: '352',
+  NL: '31',
+  PT: '351',
+  ES: '34',
+}
+
+export function formatPhoneE164(phone, countryCode = '') {
+  const raw = String(phone || '').trim()
+  if (!raw) return ''
+  let digits = raw.replace(/\D/g, '')
+  if (!digits) return ''
+
+  if (raw.startsWith('+')) {
+    return `+${digits}`
+  }
+
+  const iso = String(countryCode || '').trim().toUpperCase()
+  const dial = DIAL_CODE[iso]
+
+  if (dial && digits.startsWith(dial) && digits.length >= dial.length + 8) {
+    return `+${digits}`
+  }
+
+  if (dial) {
+    if (digits.startsWith('00')) digits = digits.slice(2)
+    if (digits.startsWith('0')) digits = digits.slice(1)
+    if (digits.length >= 8) return `+${dial}${digits}`
+  }
+
+  if (digits.length >= 11) return `+${digits}`
+  return ''
+}
+
+function createEventId(event, ecommerce = {}) {
+  const tx = ecommerce.transaction_id
+  if (event === 'purchase' && tx) return `purchase_${tx}`
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `${event}_${crypto.randomUUID()}`
+  }
+  return `${event}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
+}
+
 function ensureDataLayer() {
   if (typeof window === 'undefined') return null
   window.dataLayer = window.dataLayer || []
@@ -49,13 +97,21 @@ export function customerFromCheckout(source) {
   const city = String(ship.suburb || source.suburb || '').trim()
   const postal_code = String(ship.postcode || source.postcode || '').trim()
   const country = String(ship.country || ship.state || source.country || source.state || '').trim()
+  const region = String(ship.state || source.state || country || '').trim()
   const email = String(source.email || '').trim().toLowerCase()
-  const phone_number = String(source.phone || source.phone_number || '').trim()
+  const phoneRaw = String(source.phone || source.phone_number || '').trim()
+  const phone_number = formatPhoneE164(phoneRaw, country) || phoneRaw
   const { first_name, last_name } = splitFullName(source.name)
+  const external_id = String(
+    source.externalId || source.userId || source.user_id || source.orderId || '',
+  ).trim()
 
   const flat = {}
   if (email) flat.email = email
   if (phone_number) flat.phone_number = phone_number
+  if (region) flat.region = region
+  if (region) flat.state = region
+  if (external_id) flat.external_id = external_id
   if (first_name) flat.first_name = first_name
   if (last_name) flat.last_name = last_name
   if (address) flat.address = address
@@ -68,6 +124,7 @@ export function customerFromCheckout(source) {
   const user_data = {}
   if (email) user_data.email_address = email
   if (phone_number) user_data.phone_number = phone_number
+  if (external_id) user_data.external_id = external_id
 
   const addressBlock = {}
   if (first_name) addressBlock.first_name = first_name
@@ -76,21 +133,33 @@ export function customerFromCheckout(source) {
   if (city) addressBlock.city = city
   if (postal_code) addressBlock.postal_code = postal_code
   if (country) addressBlock.country = country
+  if (region) addressBlock.region = region
   if (Object.keys(addressBlock).length) user_data.address = addressBlock
 
   return { flat, user_data }
 }
 
-function pushEvent(event, ecommerce = {}, customer = null) {
+function pushEvent(event, ecommerce = {}, customer = null, options = {}) {
   const dl = ensureDataLayer()
   if (!dl) return
   dl.push({ ecommerce: null })
+  const eventId = options.eventId || createEventId(event, ecommerce)
   const payload = {
     event,
+    event_id: eventId,
     ecommerce: {
       currency: CURRENCY,
       ...ecommerce,
     },
+  }
+  if (options.externalId) payload.external_id = String(options.externalId)
+  if (options.paymentStatus) {
+    payload.payment_status = options.paymentStatus
+    payload.payment_confirmation = options.paymentStatus === 'paid'
+  }
+  if (options.customerConsent === true) {
+    payload.customer_data_consent = 'granted'
+    payload.customer_data_protection = 'verified'
   }
   if (customer?.flat) {
     Object.assign(payload, customer.flat)
@@ -98,9 +167,16 @@ function pushEvent(event, ecommerce = {}, customer = null) {
   if (customer?.user_data && Object.keys(customer.user_data).length) {
     payload.user_data = customer.user_data
   }
+  if (payload.external_id == null && customer?.flat?.external_id) {
+    payload.external_id = customer.flat.external_id
+  }
   dl.push(payload)
   if (import.meta.env.DEV) {
-    console.info('[dataLayer]', event, { ecommerce: payload.ecommerce, ...customer?.flat })
+    console.info('[dataLayer]', event, {
+      event_id: payload.event_id,
+      ecommerce: payload.ecommerce,
+      ...customer?.flat,
+    })
   }
 }
 
@@ -110,12 +186,18 @@ export function itemFromProduct(product, qty = 1) {
   const quantity = Math.max(1, Math.min(99, Number(qty) || 1))
   const itemId = String(product.id || product.dbId || '')
   const itemName = String(product.name || product.compound || 'Product')
+  const category = String(
+    product.category || product.categoryLabel || product.item_category || 'peptides',
+  )
+    .trim()
+    .toLowerCase()
   return {
     item_id: itemId,
     item_name: itemName,
     product_id: itemId,
     product_name: itemName,
-    item_category: String(product.category || ''),
+    item_category: category || 'peptides',
+    product_category: category || 'peptides',
     item_brand: BRAND,
     item_variant: String(product.size || product.variantKey || ''),
     price,
@@ -239,6 +321,8 @@ export function trackPurchase({
   coupon = '',
   items = [],
   customer: customerSource = null,
+  userId = '',
+  paymentStatus = 'paid',
 }) {
   if (!transactionId) return
   const key = `nexum.dl.purchase.${transactionId}`
@@ -265,7 +349,17 @@ export function trackPurchase({
       ).filter(Boolean)
     : []
 
-  const customer = customerFromCheckout(customerSource)
+  const customerSourceEnriched =
+    customerSource && typeof customerSource === 'object'
+      ? {
+          ...customerSource,
+          orderId: customerSource.orderId || transactionId,
+          userId: customerSource.userId || userId || '',
+          externalId: customerSource.externalId || userId || customerSource.orderId || transactionId,
+        }
+      : customerSource
+
+  const customer = customerFromCheckout(customerSourceEnriched)
 
   const purchaseValue = Number(value) || itemsValue(lineItems)
   const txId = String(transactionId)
@@ -289,5 +383,11 @@ export function trackPurchase({
       items: lineItems,
     },
     customerPayload,
+    {
+      eventId: `purchase_${txId}`,
+      externalId: userId || txId,
+      paymentStatus: paymentStatus || 'paid',
+      customerConsent: true,
+    },
   )
 }

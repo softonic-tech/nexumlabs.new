@@ -1,11 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, isLocale } from './locales'
+import { localeFromPathname } from './locale-path'
 import { MESSAGES } from './messages'
 
 const LocaleContext = createContext(null)
 
 function readInitialLocale() {
   if (typeof window === 'undefined') return DEFAULT_LOCALE
+  const fromPath = localeFromPathname(window.location.pathname)
+  if (fromPath) return fromPath
   const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
   if (isLocale(stored)) return stored
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
