@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import { LoadingBlock } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { affiliateRefUrl, savePartnerLogin } from '../lib/affiliate'
@@ -313,7 +314,13 @@ export default function AffiliateDetail() {
           </label>
         </div>
         <button type="submit" className="btn-primary" disabled={loginSaving}>
-          {loginSaving ? 'Saving login…' : dashboardOn ? 'Save login' : 'Turn dashboard off'}
+          {loginSaving ? (
+            <ShortLabel full="Saving login…" short="Saving…" />
+          ) : dashboardOn ? (
+            <ShortLabel full="Save login" short="Save" />
+          ) : (
+            <ShortLabel full="Turn dashboard off" short="Turn off" />
+          )}
         </button>
       </form>
 

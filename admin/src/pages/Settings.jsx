@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ShortLabel from '../components/ShortLabel'
 import { LoadingBlock } from '../components/ui'
 import { DEFAULT_SETTINGS, DEFAULT_SHIPPING_RATES, mergeSettings } from '../lib/settings'
 import { supabase } from '../lib/supabase'
@@ -607,7 +608,7 @@ export default function Settings() {
             Changes apply to the live storefront after save.
           </p>
           <button className="btn-primary" type="submit" disabled={saving}>
-            {saving ? 'Saving…' : 'Save settings'}
+            {saving ? 'Saving…' : <ShortLabel full="Save settings" short="Save" />}
           </button>
         </div>
       </form>

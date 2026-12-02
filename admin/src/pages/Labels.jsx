@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ShortLabel from '../components/ShortLabel'
 import { LoadingBlock } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { adminFetch } from '../lib/admin-api'
 import { formatDate, supabase } from '../lib/supabase'
+
+function shipmentTone(status) {
+  const value = String(status || '').toLowerCase()
+  if (value === 'failed' || value === 'cancelled') return 'danger'
+  if (value === 'delivered' || value === 'in_transit') return 'ok'
+  if (value === 'labelled' || value === 'pending') return 'info'
+  return ''
+}
 
 export default function Labels() {
   const { session } = useAuth()
@@ -83,59 +92,57 @@ export default function Labels() {
         ) : rows.length === 0 ? (
           <p className="muted">No labels yet. Open a paid order and choose Create label.</p>
         ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Status</th>
-                <th>Shipment ID</th>
-                <th>Parcel</th>
-                <th>Tracking</th>
-                <th>Created</th>
-                <th>Label</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => {
-                const canOpen =
-                  Boolean(row.sendcloud_parcel_id) && String(row.status).toLowerCase() !== 'failed'
-                return (
-                  <tr key={row.id}>
-                    <td>
+          <ul className="label-list">
+            {rows.map((row) => {
+              const canOpen =
+                Boolean(row.sendcloud_parcel_id) && String(row.status).toLowerCase() !== 'failed'
+              return (
+                <li key={row.id} className="label-card">
+                  <div className="label-card__top">
+                    <div className="label-card__order">
                       <Link to={`/orders/${row.order_id}`}>{row.order_id}</Link>
-                    </td>
-                    <td>{row.status}</td>
-                    <td>{row.sendcloud_shipment_id || '—'}</td>
-                    <td>{row.sendcloud_parcel_id || '—'}</td>
-                    <td>
-                      {row.tracking_url ? (
-                        <a href={row.tracking_url} target="_blank" rel="noreferrer">
-                          {row.tracking_number || 'Track'}
-                        </a>
-                      ) : (
-                        row.tracking_number || row.failure_reason || '—'
-                      )}
-                    </td>
-                    <td>{formatDate(row.created_at)}</td>
-                    <td>
-                      {canOpen ? (
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          disabled={busyId === row.id}
-                          onClick={() => openLabel(row)}
-                        >
-                          {busyId === row.id ? 'Opening…' : 'Label PDF'}
-                        </button>
-                      ) : (
-                        '—'
-                      )}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+                      <span>{formatDate(row.created_at)}</span>
+                    </div>
+                    <span className={`status-pill tone-${shipmentTone(row.status)}`}>{row.status || '—'}</span>
+                  </div>
+                  <dl className="label-card__facts">
+                    <div>
+                      <dt>Shipment</dt>
+                      <dd>{row.sendcloud_shipment_id || '—'}</dd>
+                    </div>
+                    <div>
+                      <dt>Parcel</dt>
+                      <dd>{row.sendcloud_parcel_id || '—'}</dd>
+                    </div>
+                    <div>
+                      <dt>Tracking</dt>
+                      <dd>
+                        {row.tracking_url ? (
+                          <a href={row.tracking_url} target="_blank" rel="noreferrer">
+                            {row.tracking_number || 'Track'}
+                          </a>
+                        ) : (
+                          row.tracking_number || '—'
+                        )}
+                      </dd>
+                    </div>
+                  </dl>
+                  {row.failure_reason ? <p className="form-error">{row.failure_reason}</p> : null}
+                  {canOpen ? (
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      disabled={busyId === row.id}
+                      onClick={() => openLabel(row)}
+                      aria-label="Open label PDF"
+                    >
+                      {busyId === row.id ? 'Opening…' : <ShortLabel full="Label PDF" short="PDF" />}
+                    </button>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
         )}
       </section>
     </div>

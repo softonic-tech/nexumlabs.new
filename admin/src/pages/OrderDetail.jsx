@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import StatusLabel from '../components/StatusLabel'
 import { useAuth } from '../context/AuthContext'
 import { adminFetch } from '../lib/admin-api'
@@ -364,10 +365,10 @@ export default function OrderDetail() {
   const showCreateLabel = Boolean(order && canCreateLabel(order.status) && !hasActiveLabel)
 
   const ACTION_LABELS = {
-    PAID: 'Mark paid',
-    FULFILLING: 'Mark as preparing',
-    SHIPPED: 'Mark as shipped',
-    DELIVERED: 'Mark as received',
+    PAID: ['Mark paid', 'Paid'],
+    FULFILLING: ['Mark as preparing', 'Preparing'],
+    SHIPPED: ['Mark as shipped', 'Shipped'],
+    DELIVERED: ['Mark as received', 'Received'],
   }
 
   const pipeline = useMemo(
@@ -423,8 +424,9 @@ export default function OrderDetail() {
             className="btn-danger"
             disabled={deleting}
             onClick={() => setConfirmDelete(true)}
+            aria-label="Delete order"
           >
-            Delete order
+            <ShortLabel full="Delete order" short="Delete" />
           </button>
           <span className={`status-pill lg tone-${statusTone(order.status)}`}>
             <StatusLabel status={order.status} />
@@ -527,7 +529,11 @@ export default function OrderDetail() {
                   disabled={creatingLabel}
                   onClick={createLabel}
                 >
-                  {creatingLabel ? 'Creating label…' : 'Create label'}
+                  {creatingLabel ? (
+                    <ShortLabel full="Creating label…" short="Creating…" />
+                  ) : (
+                    <ShortLabel full="Create label" short="Label" />
+                  )}
                 </button>
                 <p className="muted label-note">
                   {order.shipping?.shippingOptionCode
@@ -559,8 +565,8 @@ export default function OrderDetail() {
                         </a>
                       )}
                       {row.sendcloud_parcel_id && row.status !== 'failed' && (
-                        <button type="button" className="btn-ghost" onClick={() => downloadLabel(row.id)}>
-                          Label PDF
+                        <button type="button" className="btn-ghost" onClick={() => downloadLabel(row.id)} aria-label="Print label">
+                          <ShortLabel full="Label PDF" short="Print" />
                         </button>
                       )}
                     </div>
@@ -585,7 +591,7 @@ export default function OrderDetail() {
               {(notesDirty || savingNotes) && (
                 <div className="order-save-row">
                   <button className="btn-primary" type="submit" disabled={savingNotes}>
-                    {savingNotes ? 'Saving…' : 'Save notes'}
+                    {savingNotes ? 'Saving…' : <ShortLabel full="Save notes" short="Save" />}
                   </button>
                   <button
                     type="button"
@@ -738,7 +744,7 @@ export default function OrderDetail() {
                   </div>
                   <div className="ship-edit-actions">
                     <button type="submit" className="btn-primary" disabled={savingShip}>
-                      {savingShip ? 'Saving…' : 'Save address'}
+                      {savingShip ? 'Saving…' : <ShortLabel full="Save address" short="Save" />}
                     </button>
                     {hasActiveLabel && (
                       <span className="muted">An active label already used the previous address.</span>
@@ -836,7 +842,11 @@ export default function OrderDetail() {
                 disabled={savingStatus}
                 onClick={() => setOrderStatus(next.code)}
               >
-                {ACTION_LABELS[next.code] || `Mark as ${next.label}`}
+                {ACTION_LABELS[next.code] ? (
+                  <ShortLabel full={ACTION_LABELS[next.code][0]} short={ACTION_LABELS[next.code][1]} />
+                ) : (
+                  <ShortLabel full={`Mark as ${next.label}`} short={next.short || next.label} />
+                )}
               </button>
             )}
 
@@ -894,7 +904,7 @@ export default function OrderDetail() {
         busy={deleting}
         title="Delete this order?"
         message={`Order ${order.id} and all of its line items will be permanently removed. This cannot be undone.`}
-        confirmLabel="Delete order"
+        confirmLabel={<ShortLabel full="Delete order" short="Delete" />}
         cancelLabel="Keep order"
         onCancel={() => {
           if (!deleting) setConfirmDelete(false)
@@ -907,7 +917,7 @@ export default function OrderDetail() {
         busy={savingShip}
         title="Update address with an active label?"
         message="This order already has an active Sendcloud shipment. Saving only updates the order record — regenerate a label if the carrier needs the corrected address."
-        confirmLabel="Save address"
+        confirmLabel={<ShortLabel full="Save address" short="Save" />}
         cancelLabel="Cancel"
         onCancel={() => {
           if (!savingShip) setConfirmAddress(false)

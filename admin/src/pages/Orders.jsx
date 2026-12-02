@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import ShortLabel from '../components/ShortLabel'
 import StatusLabel from '../components/StatusLabel'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
@@ -290,16 +291,17 @@ export default function Orders() {
             <span>Select visible</span>
           </label>
           <span className="bulk-count">{selected.size} selected</span>
-          <button type="button" className="btn-primary" disabled={bulkBusy} onClick={generateLabels}>
-            {bulkBusy ? 'Working…' : 'Generate labels'}
+          <button type="button" className="btn-primary" disabled={bulkBusy} onClick={generateLabels} aria-label="Generate labels">
+            {bulkBusy ? 'Working…' : <ShortLabel full="Generate labels" short="Labels" />}
           </button>
           <button
             type="button"
             className="btn-ghost"
             disabled={bulkBusy || selectedOrders.length === 0}
             onClick={printLabels}
+            aria-label="Print labels"
           >
-            Print labels
+            <ShortLabel full="Print labels" short="Print" />
           </button>
           <button type="button" className="btn-ghost" disabled={bulkBusy} onClick={() => setSelected(new Set())}>
             Clear

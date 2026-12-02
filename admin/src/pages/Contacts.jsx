@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import {
   EmptyState,
   LoadingBlock,
@@ -264,8 +265,8 @@ export default function Contacts() {
             ? `Remove the message from ${pendingDelete.name || pendingDelete.email}? This cannot be undone.`
             : ''
         }
-        confirmLabel="Delete request"
-        cancelLabel="Keep request"
+        confirmLabel={<ShortLabel full="Delete request" short="Delete" />}
+        cancelLabel={<ShortLabel full="Keep request" short="Keep" />}
         onCancel={() => {
           if (!deleting) setPendingDelete(null)
         }}

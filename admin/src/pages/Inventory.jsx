@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ShortLabel from '../components/ShortLabel'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 
 const FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'low', label: 'Low stock' },
-  { id: 'out', label: 'Out of stock' },
+  { id: 'all', label: 'All', short: 'All' },
+  { id: 'low', label: 'Low stock', short: 'Low' },
+  { id: 'out', label: 'Out of stock', short: 'Out' },
 ]
 
 function stockState(stock, threshold) {
@@ -64,6 +65,17 @@ export default function Inventory() {
   useEffect(() => {
     load()
   }, [])
+
+  const summary = useMemo(() => {
+    let low = 0
+    let out = 0
+    for (const row of rows) {
+      const code = stockState(row.stock, row.low_stock_threshold).code
+      if (code === 'low') low += 1
+      if (code === 'out') out += 1
+    }
+    return { all: rows.length, low, out }
+  }, [rows])
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase()
@@ -147,20 +159,25 @@ export default function Inventory() {
         </button>
       </header>
 
+      <div className="order-summary-strip inventory-summary">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`order-summary-card${filter === item.id ? ' accent' : ''}${item.id === 'out' && summary.out ? ' is-alert' : ''}`}
+            aria-pressed={filter === item.id}
+            onClick={() => setFilter(item.id)}
+          >
+            <span>
+              <ShortLabel full={item.label} short={item.short} />
+            </span>
+            <strong>{summary[item.id]}</strong>
+          </button>
+        ))}
+      </div>
+
       <div className="order-filters">
-        <SearchInput value={q} onChange={setQ} placeholder="Search SKU, product, or variant…" />
-        <div className="status-chips" role="tablist">
-          {FILTERS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`status-chip${filter === item.id ? ' active' : ''}`}
-              onClick={() => setFilter(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <SearchInput value={q} onChange={setQ} placeholder="Search product or size…" />
       </div>
 
       {error && <p className="form-error banner">{error}</p>}
@@ -171,45 +188,32 @@ export default function Inventory() {
         ) : filtered.length === 0 ? (
           <EmptyState title="No variants match" body="Try another filter or add products first." />
         ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>SKU</th>
-                <th>Product</th>
-                <th>State</th>
-                <th>On hand</th>
-                <th>Threshold</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((row) => {
-                const state = stockState(row.stock, row.low_stock_threshold)
-                return (
-                  <tr key={row.id}>
-                    <td>
-                      <Link to={`/products/${row.product_id}`}>
-                        {row.product_id}/{row.variant_key || row.label}
-                      </Link>
-                    </td>
-                    <td>{row.products?.name || row.product_id}</td>
-                    <td>
-                      <span className={`status-pill tone-${state.tone}`}>{state.label}</span>
-                    </td>
-                    <td>
-                      <strong>{Number(row.stock) || 0}</strong>
-                    </td>
-                    <td>{Number(row.low_stock_threshold) || 5}</td>
-                    <td>
-                      <button type="button" className="btn-ghost" onClick={() => openAdjust(row)}>
-                        Adjust
-                      </button>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <ul className="inventory-list">
+            {filtered.map((row) => {
+              const state = stockState(row.stock, row.low_stock_threshold)
+              const onHand = Number(row.stock) || 0
+              const threshold = Number(row.low_stock_threshold) || 5
+              return (
+                <li key={row.id} className={`inventory-row is-${state.code}`}>
+                  <div className="inventory-row__main">
+                    <Link to={`/products/${row.product_id}`}>{row.products?.name || row.product_id}</Link>
+                    <span>{row.label || row.variant_key || 'Default'}</span>
+                  </div>
+                  <div className="inventory-row__meta">
+                    <span className={`status-pill tone-${state.tone}`}>{state.label}</span>
+                    <span className="inventory-row__count">
+                      <strong>{onHand}</strong>
+                      <em>on hand</em>
+                    </span>
+                    <span className="inventory-row__threshold">Low at {threshold}</span>
+                  </div>
+                  <button type="button" className="btn-ghost btn-sm" onClick={() => openAdjust(row)}>
+                    Adjust
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
         )}
       </section>
 
@@ -253,7 +257,7 @@ export default function Inventory() {
                 Cancel
               </button>
               <button type="button" className="btn-primary" disabled={busy} onClick={saveAdjust}>
-                {busy ? 'Saving…' : 'Save adjustment'}
+                {busy ? 'Saving…' : <ShortLabel full="Save adjustment" short="Save" />}
               </button>
             </div>
           </div>

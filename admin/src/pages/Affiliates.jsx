@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
+import ShortLabel from '../components/ShortLabel'
 import { useAuth } from '../context/AuthContext'
 import { affiliateRefUrl, savePartnerLogin } from '../lib/affiliate'
 import { fmtMoney, supabase } from '../lib/supabase'
@@ -195,7 +196,7 @@ export default function Affiliates() {
           </p>
         </div>
         <button type="button" className="btn-primary" onClick={() => setCreating(true)}>
-          + New affiliate
+          <ShortLabel full="+ New affiliate" short="+ New" />
         </button>
       </header>
 
@@ -359,7 +360,7 @@ export default function Affiliates() {
                 Cancel
               </button>
               <button type="submit" className="btn-primary" disabled={saving}>
-                {saving ? 'Saving…' : 'Create affiliate'}
+                {saving ? 'Saving…' : <ShortLabel full="Create affiliate" short="Create" />}
               </button>
             </div>
           </form>

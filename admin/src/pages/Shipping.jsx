@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ShortLabel from '../components/ShortLabel'
 import { LoadingBlock } from '../components/ui'
 import { supabase } from '../lib/supabase'
 
@@ -283,7 +284,7 @@ export default function Shipping() {
       <div className="settings-save-bar">
         <p className="muted">A country can belong to only one zone. Flat Settings tariffs stay as the fallback when no zones exist.</p>
         <button type="button" className="btn-primary" disabled={saving} onClick={save}>
-          {saving ? 'Saving…' : 'Save zones'}
+          {saving ? 'Saving…' : <ShortLabel full="Save zones" short="Save" />}
         </button>
       </div>
     </div>

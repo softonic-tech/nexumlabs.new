@@ -198,6 +198,11 @@ export default function Overview() {
     setTo(range.to)
   }
 
+  const activePreset = [7, 30, 90].find((daysBack) => {
+    const range = defaultRange(daysBack - 1)
+    return from === range.from && to === range.to
+  })
+
   return (
     <div className="page overview-page">
       <header className="page-head">
@@ -220,15 +225,17 @@ export default function Overview() {
           </label>
         </div>
         <div className="status-chips" role="group" aria-label="Revenue period presets">
-          <button type="button" className="status-chip" onClick={() => applyPreset(7)}>
-            7 days
-          </button>
-          <button type="button" className="status-chip" onClick={() => applyPreset(30)}>
-            30 days
-          </button>
-          <button type="button" className="status-chip" onClick={() => applyPreset(90)}>
-            90 days
-          </button>
+          {[7, 30, 90].map((daysBack) => (
+            <button
+              key={daysBack}
+              type="button"
+              className={`status-chip${activePreset === daysBack ? ' active' : ''}`}
+              aria-pressed={activePreset === daysBack}
+              onClick={() => applyPreset(daysBack)}
+            >
+              {daysBack} days
+            </button>
+          ))}
         </div>
       </div>
 
@@ -277,6 +284,7 @@ export default function Overview() {
               {daily.length === 0 ? (
                 <p className="muted">Pick a valid date range to see the chart.</p>
               ) : (
+                <div className="bar-chart-scroll">
                 <div className="bar-chart" role="img" aria-label="Revenue per day for the selected range">
                   {daily.map((day) => {
                     const height = day.total === 0 ? 6 : Math.max(12, (day.total / maxDailyRevenue) * 100)
@@ -294,6 +302,7 @@ export default function Overview() {
                       </div>
                     )
                   })}
+                </div>
                 </div>
               )}
             </section>
@@ -347,7 +356,7 @@ export default function Overview() {
             {recent.length === 0 ? (
               <p className="muted">No orders yet.</p>
             ) : (
-              <table className="data-table">
+              <table className="data-table overview-orders">
                 <thead>
                   <tr>
                     <th>Order</th>
@@ -359,16 +368,16 @@ export default function Overview() {
                 <tbody>
                   {recent.map((order) => (
                     <tr key={order.id}>
-                      <td>
+                      <td data-label="Order">
                         <Link to={`/orders/${order.id}`}>{order.id}</Link>
                       </td>
-                      <td>{order.customer_name || '—'}</td>
-                      <td>
+                      <td data-label="Customer">{order.customer_name || '—'}</td>
+                      <td data-label="Status">
                         <span className={`status-pill tone-${statusTone(order.status)}`}>
                           <StatusLabel status={order.status} />
                         </span>
                       </td>
-                      <td>{fmtMoney(order.total)}</td>
+                      <td data-label="Total">{fmtMoney(order.total)}</td>
                     </tr>
                   ))}
                 </tbody>

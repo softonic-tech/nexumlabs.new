@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import { EmptyState, LoadingBlock } from '../components/ui'
 import { coaDocumentUrl, uploadCoaDocument } from '../lib/storage'
 import { supabase } from '../lib/supabase'
@@ -138,7 +139,7 @@ export default function Certificates() {
           </p>
         </div>
         <button type="button" className="btn-primary" onClick={openNew}>
-          + New certificate
+          <ShortLabel full="+ New certificate" short="+ New" />
         </button>
       </header>
 
@@ -300,7 +301,7 @@ export default function Certificates() {
                 Cancel
               </button>
               <button type="submit" className="btn-primary" disabled={saving}>
-                {saving ? 'Saving…' : 'Save certificate'}
+                {saving ? 'Saving…' : <ShortLabel full="Save certificate" short="Save" />}
               </button>
             </div>
           </form>

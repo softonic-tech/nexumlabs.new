@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import CoaUpload from '../components/CoaUpload'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import ImageUpload from '../components/ImageUpload'
 import { adminFetch } from '../lib/admin-api'
 import { productImageUrl } from '../lib/storage'
@@ -429,7 +430,7 @@ export default function ProductForm() {
             </button>
           )}
           <button className="btn-primary" type="submit" form="product-form" disabled={saving}>
-            {saving ? 'Saving…' : 'Save product'}
+            {saving ? 'Saving…' : <ShortLabel full="Save product" short="Save" />}
           </button>
         </div>
       </header>
@@ -833,7 +834,7 @@ export default function ProductForm() {
                 </p>
               </div>
               <button className="btn-primary" type="submit" disabled={saving}>
-                {saving ? 'Saving…' : 'Save product'}
+                {saving ? 'Saving…' : <ShortLabel full="Save product" short="Save" />}
               </button>
             </div>
 
@@ -852,7 +853,7 @@ export default function ProductForm() {
         busy={deleting}
         title="Delete this product?"
         message={`"${form.name || id}" and all of its sizes will be permanently removed.`}
-        confirmLabel="Delete product"
+        confirmLabel={<ShortLabel full="Delete product" short="Delete" />}
         cancelLabel="Keep product"
         onCancel={() => {
           if (!deleting) setConfirmDelete(false)

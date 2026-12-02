@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
+import ShortLabel from '../components/ShortLabel'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
 import { formatDate, supabase } from '../lib/supabase'
+
+function sourceLabel(source) {
+  if (source === 'account+orders') return 'Account + orders'
+  if (source === 'account') return 'Account'
+  if (source === 'orders') return 'Orders'
+  return source || '—'
+}
 
 function normalizeEmail(value) {
   return String(value || '')
@@ -141,16 +149,17 @@ export default function MarketingEmails() {
           <button type="button" className="btn-ghost" onClick={load} disabled={loading}>
             Refresh
           </button>
-          <button type="button" className="btn-ghost" onClick={copyEmails} disabled={!filtered.length}>
-            {copied ? 'Copied' : 'Copy emails'}
+          <button type="button" className="btn-ghost" onClick={copyEmails} disabled={!filtered.length} aria-label="Copy emails">
+            {copied ? 'Copied' : <ShortLabel full="Copy emails" short="Copy" />}
           </button>
           <button
             type="button"
             className="btn-primary"
             onClick={() => downloadCsv(filtered)}
             disabled={!filtered.length}
+            aria-label="Export CSV"
           >
-            Export CSV
+            <ShortLabel full="Export CSV" short="CSV" />
           </button>
         </div>
       </header>
@@ -203,30 +212,23 @@ export default function MarketingEmails() {
             body="Customer emails appear after signup or checkout."
           />
         ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Email</th>
-                <th>Name</th>
-                <th>Source</th>
-                <th>Orders</th>
-                <th>Last order</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((row) => (
-                <tr key={row.email}>
-                  <td>
-                    <a href={`mailto:${row.email}`}>{row.email}</a>
-                  </td>
-                  <td>{row.name || '—'}</td>
-                  <td>{row.source}</td>
-                  <td>{row.orders}</td>
-                  <td>{row.last_order_at ? formatDate(row.last_order_at) : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="people-list">
+            {filtered.map((row) => (
+              <li key={row.email} className="people-row">
+                <div className="people-row__main">
+                  <a href={`mailto:${row.email}`}>{row.email}</a>
+                  <span>{row.name || 'No name'}</span>
+                </div>
+                <div className="people-row__meta">
+                  <span className="status-pill">{sourceLabel(row.source)}</span>
+                  <span>
+                    <strong>{row.orders}</strong> order{row.orders === 1 ? '' : 's'}
+                  </span>
+                  <span>{row.last_order_at ? formatDate(row.last_order_at) : 'No orders yet'}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
     </div>

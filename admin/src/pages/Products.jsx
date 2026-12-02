@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
 import { productImageUrl } from '../lib/storage'
 import { fmtMoney, supabase } from '../lib/supabase'
@@ -112,8 +113,8 @@ export default function Products() {
           <button type="button" className="btn-ghost" onClick={load}>
             Refresh
           </button>
-          <Link className="btn-primary" to="/products/new">
-            Add product
+          <Link className="btn-primary" to="/products/new" aria-label="Add product">
+            <ShortLabel full="Add product" short="Add" />
           </Link>
         </div>
       </header>
@@ -157,7 +158,7 @@ export default function Products() {
             action={
               products.length === 0 ? (
                 <Link className="btn-primary" to="/products/new">
-                  Add product
+                  <ShortLabel full="Add product" short="Add" />
                 </Link>
               ) : (
                 <button type="button" className="btn-ghost" onClick={() => setQ('')}>
@@ -259,8 +260,8 @@ export default function Products() {
             ? `"${pendingDelete.name}" and its sizes will be permanently removed.`
             : ''
         }
-        confirmLabel="Delete product"
-        cancelLabel="Keep product"
+        confirmLabel={<ShortLabel full="Delete product" short="Delete" />}
+        cancelLabel={<ShortLabel full="Keep product" short="Keep" />}
         onCancel={() => {
           if (!deleting) setPendingDelete(null)
         }}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import ShortLabel from '../components/ShortLabel'
 import {
   EmptyState,
   LoadingBlock,
@@ -212,7 +213,7 @@ export default function Reviews() {
             ? `Remove the review from ${pendingDelete.user_name || 'this customer'}? This cannot be undone.`
             : ''
         }
-        confirmLabel="Delete review"
+        confirmLabel={<ShortLabel full="Delete review" short="Delete" />}
         cancelLabel="Keep review"
         onCancel={() => {
           if (!deleting) setPendingDelete(null)
