@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import PremiumDropdown from './PremiumDropdown'
 import LanguageSwitcher, { MobileDrawerLanguageGrid } from './LanguageSwitcher'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
@@ -159,6 +158,10 @@ export default function Header({ forceScrolled = false }) {
     closeNav()
   }
 
+  const desktopLinks = MAIN_LINKS.filter(
+    (item) => item.to !== '/calculator' && item.to !== '/blog',
+  )
+
   const primaryNav = (
     <>
       <NavLink
@@ -170,15 +173,7 @@ export default function Header({ forceScrolled = false }) {
       >
         {t('common.nav.home')}
       </NavLink>
-      <PremiumDropdown
-        label={t('common.nav.shop')}
-        items={SHOP_LINKS}
-        openOnHover
-        className="nav-shop-dd"
-        triggerClassName="nav-link"
-        ariaLabel={t('common.nav.shop')}
-      />
-      {MAIN_LINKS.map((item) => (
+      {desktopLinks.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}

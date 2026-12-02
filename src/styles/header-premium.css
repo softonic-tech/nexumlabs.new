@@ -676,11 +676,14 @@ html {
 
   .mobile-drawer-shop-panel {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     gap: 2px;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
+    position: relative;
+    z-index: 4;
     transition:
       max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.28s ease,
@@ -689,10 +692,12 @@ html {
   }
 
   .mobile-drawer-shop-panel.is-open {
-    max-height: 420px;
+    max-height: none;
+    overflow: visible;
     opacity: 1;
     padding: 4px 0 10px 10px;
     border-bottom: 1px solid rgba(13, 15, 21, 0.08);
+    background: #fff;
   }
 
   .vx-header--premium .mobile-drawer-nav a.mobile-drawer-shop-link {

@@ -150,40 +150,50 @@ body.page-shop .scroll-story--home .hero-strong {
 
 body.page-shop .scroll-story--home .button {
   margin-top: 1.35rem;
+  gap: 10px !important;
+  justify-content: center;
+  width: fit-content;
+  max-width: none;
+  padding: 18px 32px !important;
+  font-size: 18px !important;
+  font-weight: 700;
+  line-height: 1.1;
   background: #2b2fd9 !important;
   color: #fff !important;
   clip-path: none !important;
   border-radius: 999px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px rgba(35, 38, 192, 0.32);
 }
 
 body.page-shop .scroll-story--home .button:hover {
   background: #5256ff !important;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 body.page-shop .scroll-story--home .button .hero-cta-icon {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-right: -6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
   color: #fff;
   font-size: 0 !important;
   line-height: 0;
   flex-shrink: 0;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 body.page-shop .scroll-story--home .button .hero-cta-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 body.page-shop .scroll-story--home .button:hover .hero-cta-icon {
-  background: #fff;
-  color: #2b2fd9;
+  background: transparent;
+  color: #fff;
   transform: translateY(2px);
 }
 
@@ -292,12 +302,12 @@ body.page-shop .signature--nexum img {
   }
 
   body.page-shop .scroll-story--home .button {
-    padding: 13px 18px !important;
-    gap: 20px !important;
-    font-size: 14px !important;
-    width: 100%;
-    max-width: 280px;
-    justify-content: space-between;
+    padding: 16px 28px !important;
+    gap: 10px !important;
+    font-size: 17px !important;
+    width: fit-content;
+    max-width: none;
+    justify-content: center;
   }
 
   body.page-shop .signature--nexum {
@@ -333,8 +343,8 @@ body.page-shop .signature--nexum img {
   }
 
   body.page-shop .scroll-story--home .button {
-    font-size: 14px !important;
-    padding: 14px 22px !important;
+    font-size: 18px !important;
+    padding: 18px 34px !important;
   }
 }
 

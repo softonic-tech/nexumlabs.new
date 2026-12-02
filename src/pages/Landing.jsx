@@ -1,16 +1,30 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import CoaHomeSection from '../components/CoaHomeSection'
+import HomeOfferStack from '../components/HomeOfferStack'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLocale, useT } from '../i18n/LocaleContext'
 
 const CATEGORY_HREFS = {
-  cognitive: '/#semax',
-  glp: '/#tirzepatide',
-  supplies: '/#bac-water',
-  longevity: '/#mots-c',
-  recovery: '/#bpc-157',
+  cognitive: '/shop?category=cognitive',
+  glp: '/shop?category=glp',
+  supplies: '/shop?category=lab',
+  longevity: '/shop?category=longevity',
+  recovery: '/shop?category=recovery',
   stacks: '/bundles',
-  skincare: '/#ghk-cu',
+  skincare: '/shop?category=skin',
   coa: '/coa',
+}
+
+function ShopIcon() {
+  return (
+    <span className="hero-cta-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </svg>
+    </span>
+  )
 }
 
 export default function Landing() {
@@ -20,20 +34,15 @@ export default function Landing() {
   useDocumentMeta({
     title: t('meta.title'),
     description: t('meta.description'),
-    bodyClass: 'page-home',
+    bodyClass: 'page-shop page-landing',
   })
-
-  const trustItems = useMemo(() => {
-    const items = t('landing.trustStrip')
-    return Array.isArray(items) ? items : []
-  }, [t, locale])
 
   const categories = useMemo(() => {
     const items = t('landing.categories')
     if (!Array.isArray(items)) return []
     return items.map((item) => ({
       ...item,
-      href: CATEGORY_HREFS[item.key] ?? '/',
+      href: CATEGORY_HREFS[item.key] ?? '/shop',
     }))
   }, [t, locale])
 
@@ -42,8 +51,8 @@ export default function Landing() {
       <a href="#categories" className="skip">
         {t('landing.skipCategories')}
       </a>
-      <main>
-        <section className="scroll-story" id="home" aria-label={t('landing.filmAria')}>
+      <main className="landing">
+        <section className="scroll-story scroll-story--home" id="home" aria-label={t('landing.filmAria')}>
           <div className="film-stage">
             <div className="scene scene-tiger">
               <picture>
@@ -51,26 +60,34 @@ export default function Landing() {
                 <img
                   className="tiger-visual"
                   src="/assets/hero-banner.jpg"
-                  alt={t('home.trustLabel')}
+                  alt={t('home.bannerImageAlt')}
                   width="1672"
                   height="941"
                   fetchPriority="high"
                 />
               </picture>
-              <div className="image-shade" />
+              <div className="image-shade" aria-hidden="true" />
               <div className="hero-copy">
-                <p className="eyebrow">
-                  <span /> {t('landing.heroEyebrow')}
-                </p>
                 <h1>
-                  {t('landing.heroTitle')}
-                  <br />
-                  <em>{t('landing.heroTitleEm')}</em>
+                  <span>{t('landing.heroTitle')}</span>
+                  <span>{t('landing.heroTitleEm')}</span>
                 </h1>
+                <div className="hero-rule" aria-hidden="true">
+                  <span />
+                  <i />
+                  <span />
+                </div>
                 <p className="hero-description">{t('landing.heroDescription')}</p>
-                <a className="button" href="/">
-                  {t('landing.heroCta')} <span aria-hidden="true">↗</span>
-                </a>
+                <p className="hero-strong">{t('home.bannerStrong')}</p>
+                <div className="landing-hero-actions">
+                  <Link className="button" to="/shop">
+                    {t('landing.shopAll')}
+                    <ShopIcon />
+                  </Link>
+                  <Link className="button button--ghost" to="/coa">
+                    {t('landing.viewLibrary')}
+                  </Link>
+                </div>
               </div>
             </div>
             <div className="film-progress" aria-hidden="true">
@@ -79,90 +96,42 @@ export default function Landing() {
           </div>
         </section>
 
-        <div className="home-body">
-          <section className="trust-strip" aria-label={t('home.trustLabel')}>
-            <div className="trust-track">
-              {trustItems.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </section>
+        <HomeOfferStack />
 
-          <section className="capabilities section-wrap" aria-label={t('home.trustLabel')}>
-            <ul className="capability-row">
-              <li>
-                <span className="cap-icon" aria-hidden="true">EU</span>
-                <span>{t('landing.capabilities.eu')}</span>
-              </li>
-              <li>
-                <span className="cap-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 7h13l5 5v5H3V7Z" /></svg>
-                </span>
-                <span>{t('landing.capabilities.dispatch')}</span>
-              </li>
-              <li>
-                <span className="cap-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-                </span>
-                <span>{t('landing.capabilities.secure')}</span>
-              </li>
-              <li>
-                <span className="cap-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 3h7l5 5v13H7V3Z" /></svg>
-                </span>
-                <span>{t('landing.capabilities.batch')}</span>
-              </li>
-              <li>
-                <span className="cap-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 19c2-4 5-6 8-6s6 2 8 6" /><circle cx="12" cy="8" r="3.5" /></svg>
-                </span>
-                <span>{t('landing.capabilities.support')}</span>
-              </li>
-              <li>
-                <span className="cap-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 3 14.5 8.5 20.5 9.3 16 13.4 17.2 19.4 12 16.6 6.8 19.4 8 13.4 3.5 9.3 9.5 8.5 12 3Z" /></svg>
-                </span>
-                <span>{t('landing.capabilities.packaging')}</span>
-              </li>
-            </ul>
-          </section>
+        <section className="landing-cats section-wrap" id="categories" aria-labelledby="categories-title">
+          <header className="landing-cats__head">
+            <p className="landing-cats__eyebrow">{t('landing.categoriesEyebrow')}</p>
+            <h2 id="categories-title">{t('landing.categoriesTitle')}</h2>
+            <p>{t('landing.categoriesLead')}</p>
+            <Link className="landing-cats__all" to="/shop">
+              {t('landing.shopAll')}
+            </Link>
+          </header>
+          <div className="landing-cats__grid">
+            {categories.map((cat) => (
+              <Link key={cat.key} className="landing-cat" to={cat.href}>
+                <h3>{cat.title}</h3>
+                <p>{cat.body}</p>
+                <span>{cat.key === 'coa' ? t('landing.viewLibrary') : t('landing.explore')}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-          <section className="categories section-wrap" id="categories" aria-labelledby="categories-title">
-            <header className="vx-heading">
-              <p className="eyebrow">{t('landing.categoriesEyebrow')}</p>
-              <h2 id="categories-title">{t('landing.categoriesTitle')}</h2>
-              <p className="vx-lead">{t('landing.categoriesLead')}</p>
-              <a className="vx-link" href="/">
-                {t('landing.shopAll')} <span aria-hidden="true">→</span>
-              </a>
-            </header>
-            <div className="category-grid">
-              {categories.map((cat) => (
-                <a key={cat.key} className="category-item" href={cat.href}>
-                  <h3 className="category-label">{cat.title}</h3>
-                  <p>{cat.body}</p>
-                  <span className="category-cta">
-                    {cat.key === 'coa' ? t('landing.viewLibrary') : t('landing.explore')}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
+        <CoaHomeSection />
 
-          <section className="research section-wrap" id="research" aria-labelledby="research-title">
-            <div className="research-index">
-              <span className="eyebrow">{t('landing.researchNotice')}</span>
-            </div>
-            <div>
-              <h2 id="research-title">
-                {t('landing.researchTitle')}
-                <br />
-                <span className="accent">{t('landing.researchTitleAccent')}</span>
-              </h2>
-              <p>{t('landing.researchBody')}</p>
-            </div>
-          </section>
-        </div>
+        <section className="landing-close section-wrap" aria-label={t('landing.researchNotice')}>
+          <p className="landing-cats__eyebrow">{t('landing.researchNotice')}</p>
+          <p>{t('landing.researchBody')}</p>
+          <div className="landing-close__actions">
+            <Link className="button" to="/shop">
+              {t('landing.shopAll')}
+            </Link>
+            <Link className="button button--line" to="/coa">
+              {t('landing.viewLibrary')}
+            </Link>
+          </div>
+        </section>
       </main>
     </>
   )

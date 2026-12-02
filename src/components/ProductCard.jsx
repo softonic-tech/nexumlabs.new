@@ -187,7 +187,6 @@ export default function ProductCard({ group, animateIn = false, staggerIndex = 0
         </div>
 
         <div className="pc-ruo-row">
-          <p className="pc-ruo-mobile">{ts('shop.researchUseOnly', 'Research use only')}</p>
           <Link
             to="/coa"
             className="pc-meta-link pc-meta-link--coa pc-meta-link--icon"

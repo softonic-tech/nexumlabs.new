@@ -23,7 +23,7 @@ async function fetchProfile(userId) {
   if (!supabase || !userId) return null
   const { data, error } = await supabase
     .from('profiles')
-    .select('id,email,full_name,phone,shipping,points,created_at')
+    .select('id,email,full_name,phone,shipping,created_at')
     .eq('id', userId)
     .maybeSingle()
   if (error) {
@@ -317,7 +317,7 @@ export function AuthProvider({ children }) {
       .from('profiles')
       .update(payload)
       .eq('id', session.user.id)
-      .select('id,email,full_name,phone,shipping,points,created_at')
+      .select('id,email,full_name,phone,shipping,created_at')
       .maybeSingle()
     if (error) return { ok: false, error: error.message }
     setProfile(data)

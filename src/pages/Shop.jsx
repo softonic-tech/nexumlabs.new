@@ -71,7 +71,7 @@ export default function Shop() {
         description: t('shop.pageIntro'),
         bodyClass: 'page-shop page-shop-listing',
       }}
-      catalogMode="all"
+      catalogMode="simple"
       listingHero
       eyebrow={t('shop.researchCatalogue')}
       title={t('shop.pageHeading')}
@@ -346,7 +346,7 @@ export function CataloguePage({
           </>
         )}
 
-        <Reveal as="section" className="compliance section-wrap" id="research" aria-labelledby="research-title">
+        <Reveal as="section" className="compliance section-wrap" id="research" aria-label={t('footer.disclaimer')}>
           <div className="compliance-panel">
             <div className="compliance-panel-glow" aria-hidden="true" />
 
@@ -357,7 +357,6 @@ export function CataloguePage({
                 </span>
                 {t('footer.disclaimer')}
               </span>
-              <h2 id="research-title">{t('shop.complianceTitle')}<br /><em>{t('shop.complianceEm')}</em></h2>
               <p>{t('shop.catalogueNote')}</p>
               <div className="compliance-links">
                 <Link className="compliance-link is-primary" to="/lab-standards">{t('common.nav.labStandards')}</Link>

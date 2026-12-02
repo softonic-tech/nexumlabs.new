@@ -26,6 +26,13 @@ function mfaTipStorageKey(userId) {
   return `nexum.mfaTip.dismissed.${userId}`
 }
 
+function orderStatusTone(status) {
+  const value = String(status || '').toLowerCase()
+  if (/(cancel|fail|refund|void)/.test(value)) return 'is-bad'
+  if (/(paid|ship|deliver|complete|process|receiv)/.test(value)) return 'is-good'
+  return 'is-wait'
+}
+
 function initials(name, email) {
   const fromName = String(name || '')
     .trim()
@@ -309,33 +316,6 @@ export default function Account() {
 
   return (
     <main id="content" className="content-page section-wrap account-page">
-      <header className="account-top">
-        <div className="account-identity">
-          <div className="account-avatar" aria-hidden="true">
-            {avatar}
-          </div>
-          <div className="account-identity__text">
-            <p className="account-kicker">{acct.kicker}</p>
-            <h1 className="account-name">{displayName}</h1>
-            <p className="account-email">{user.email}</p>
-          </div>
-        </div>
-
-        <div className="account-top__aside">
-          <div className="account-stat">
-            <span>{acct.points}</span>
-            <strong>{profile?.points ?? 0}</strong>
-          </div>
-          <div className="account-stat">
-            <span>{acct.ordersStat}</span>
-            <strong>{ordersLoading ? '—' : orders.length}</strong>
-          </div>
-          <button className="account-signout" type="button" onClick={onSignOut}>
-            {acct.signOut}
-          </button>
-        </div>
-      </header>
-
       {showMfaTip && (
         <aside className="account-mfa-tip" role="status">
           <div className="account-mfa-tip__copy">
@@ -353,34 +333,59 @@ export default function Account() {
         </aside>
       )}
 
-      <nav className="account-tabs" aria-label={acct.accountSections}>
-        <button
-          type="button"
-          className={activeTab === 'orders' ? 'is-active' : undefined}
-          aria-current={activeTab === 'orders' ? 'page' : undefined}
-          onClick={() => setTab('orders')}
-        >
-          {acct.tabOrders}
-          {!ordersLoading && orders.length > 0 ? <em>{orders.length}</em> : null}
-        </button>
-        <button
-          type="button"
-          className={activeTab === 'profile' ? 'is-active' : undefined}
-          aria-current={activeTab === 'profile' ? 'page' : undefined}
-          onClick={() => setTab('profile')}
-        >
-          {acct.tabProfile}
-        </button>
-        <button
-          type="button"
-          className={activeTab === 'security' ? 'is-active' : undefined}
-          aria-current={activeTab === 'security' ? 'page' : undefined}
-          onClick={() => setTab('security')}
-        >
-          {acct.tabSecurity}
-          {verifiedFactor ? <em className="is-on">{acct.twoFactorOn}</em> : null}
-        </button>
-      </nav>
+      <header className="account-hero">
+        <div className="account-hero__top">
+          <div className="account-identity">
+            <div className="account-avatar" aria-hidden="true">
+              {avatar}
+            </div>
+            <div className="account-identity__text">
+              <p className="account-kicker">{acct.kicker}</p>
+              <h1 className="account-name">{displayName}</h1>
+              <p className="account-email">{user.email}</p>
+            </div>
+          </div>
+
+          <div className="account-hero__actions">
+            <p className="account-metric">
+              <strong>{ordersLoading ? '—' : orders.length}</strong>
+              <span>{acct.ordersStat}</span>
+            </p>
+            <button className="account-hero-signout" type="button" onClick={onSignOut}>
+              {acct.signOut}
+            </button>
+          </div>
+        </div>
+
+        <nav className="account-tabs" aria-label={acct.accountSections}>
+          <button
+            type="button"
+            className={activeTab === 'orders' ? 'is-active' : undefined}
+            aria-current={activeTab === 'orders' ? 'page' : undefined}
+            onClick={() => setTab('orders')}
+          >
+            {acct.tabOrders}
+            {!ordersLoading && orders.length > 0 ? <em>{orders.length}</em> : null}
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'profile' ? 'is-active' : undefined}
+            aria-current={activeTab === 'profile' ? 'page' : undefined}
+            onClick={() => setTab('profile')}
+          >
+            {acct.tabProfile}
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'security' ? 'is-active' : undefined}
+            aria-current={activeTab === 'security' ? 'page' : undefined}
+            onClick={() => setTab('security')}
+          >
+            {acct.tabSecurity}
+            {verifiedFactor ? <em className="is-on">{acct.twoFactorOn}</em> : null}
+          </button>
+        </nav>
+      </header>
 
       {activeTab === 'orders' && (
         <section className="account-panel account-panel--solo" aria-labelledby="account-orders-title">
@@ -412,36 +417,58 @@ export default function Account() {
 
           {!ordersLoading && orders.length > 0 ? (
             <ul className="account-orders">
-              {orders.map((order) => (
-                <li key={order.id} className="account-order">
-                  <div className="account-order-head">
-                    <div>
-                      <strong>{order.id}</strong>
-                      <span>{new Date(order.created_at).toLocaleDateString(locale)}</span>
+              {orders.map((order) => {
+                const items = Array.isArray(order.order_items) ? order.order_items : []
+                return (
+                  <li key={order.id} className="account-order">
+                    <div className="account-order__main">
+                      <div className="account-order__id">
+                        <strong>{order.id}</strong>
+                        <time dateTime={order.created_at}>
+                          {new Date(order.created_at).toLocaleDateString(locale, {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </time>
+                      </div>
+                      {items.length > 0 ? (
+                        <div className="account-order__items">
+                          <div className="account-order__thumbs" aria-hidden="true">
+                            {items.slice(0, 3).map((item) =>
+                              item.img ? (
+                                <img key={item.id} src={item.img} alt="" />
+                              ) : (
+                                <span key={item.id} />
+                              ),
+                            )}
+                          </div>
+                          <ul className="account-order-items">
+                            {items.map((item) => (
+                              <li key={item.id}>
+                                <span>
+                                  {item.name}
+                                  {item.variant_label ? ` · ${item.variant_label}` : ''} × {item.qty}
+                                </span>
+                                <span>{money(item.price * item.qty)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <div className="account-order__items" />
+                      )}
+                      <div className="account-order-meta">
+                        <em className={orderStatusTone(order.status)}>{order.status}</em>
+                        <strong>{money(order.total)}</strong>
+                      </div>
                     </div>
-                    <div className="account-order-meta">
-                      <em>{order.status}</em>
-                      <strong>{money(order.total)}</strong>
-                    </div>
-                  </div>
-                  {Array.isArray(order.order_items) && order.order_items.length > 0 && (
-                    <ul className="account-order-items">
-                      {order.order_items.map((item) => (
-                        <li key={item.id}>
-                          <span>
-                            {item.name} {item.variant_label ? `· ${item.variant_label}` : ''} ×{' '}
-                            {item.qty}
-                          </span>
-                          <span>{money(item.price * item.qty)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <Link className="account-link" to={`/order/${order.id}`}>
-                    {acct.viewConfirmation}
-                  </Link>
-                </li>
-              ))}
+                    <Link className="account-link" to={`/order/${order.id}`}>
+                      {acct.viewConfirmation}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           ) : null}
         </section>

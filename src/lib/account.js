@@ -7,7 +7,7 @@ export async function fetchMyOrders() {
   const { data: orders, error } = await supabase
     .from('orders')
     .select(
-      'id,status,customer_name,customer_email,subtotal,shipping_fee,discount,total,points_earned,shipping,created_at,order_items(id,name,variant_label,qty,price,img)',
+      'id,status,customer_name,customer_email,subtotal,shipping_fee,discount,total,shipping,created_at,order_items(id,name,variant_label,qty,price,img)',
     )
     .order('created_at', { ascending: false })
 

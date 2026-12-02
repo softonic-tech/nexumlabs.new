@@ -142,18 +142,9 @@ body.page-shop .product-card-peplab .pc-name-row .pc-stock-inline.out {
 body.page-shop .product-card-peplab .pc-ruo-row {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
   margin-bottom: 8px;
-}
-
-body.page-shop .product-card-peplab .pc-ruo-row .pc-ruo-mobile {
-  display: block;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #c2410c;
-  opacity: 1;
 }
 
 body.page-shop .product-card-peplab .pc-meta-link--coa.pc-meta-link--icon {
@@ -375,16 +366,6 @@ body.page-shop .product-card-peplab .pc-cta.done {
 
   body.page-shop .product-card-peplab .pc-name-row .pc-stock-inline {
     font-size: 8px !important;
-  }
-
-  body.page-shop .product-card-peplab .pc-ruo-row .pc-ruo-mobile {
-    display: block !important;
-    font-size: 8px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #c2410c !important;
-    opacity: 1;
   }
 
   body.page-shop .product-card-peplab .pc-meta-link--coa.pc-meta-link--icon {

@@ -1,0 +1,168 @@
+body.page-landing .scroll-story--home .hero-copy h1 span {
+  white-space: normal;
+}
+
+body.page-landing .landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.35rem;
+}
+
+body.page-landing .scroll-story--home .landing-hero-actions .button {
+  margin-top: 0;
+}
+
+body.page-landing .scroll-story--home .button--ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+}
+
+body.page-landing .scroll-story--home .button--ghost:hover {
+  background: #fff !important;
+  color: #2b2fd9 !important;
+}
+
+body.page-landing .landing-cats {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+body.page-landing .landing-cats__head {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+body.page-landing .landing-cats__eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2b2fd9;
+}
+
+body.page-landing .landing-cats__head h2,
+body.page-landing .landing-close h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0d0f15;
+}
+
+body.page-landing .landing-cats__head p,
+body.page-landing .landing-close p {
+  margin: 0 auto;
+  max-width: 42rem;
+  color: #565b67;
+  line-height: 1.6;
+}
+
+body.page-landing .landing-cats__all {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #2b2fd9;
+  text-decoration: none;
+}
+
+body.page-landing .landing-cats__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+body.page-landing .landing-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(13, 15, 21, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(13, 15, 21, 0.04);
+}
+
+body.page-landing .landing-cat h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0d0f15;
+}
+
+body.page-landing .landing-cat p {
+  margin: 0;
+  flex: 1;
+  color: #565b67;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.page-landing .landing-cat span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b2fd9;
+}
+
+body.page-landing .landing-cat:hover {
+  border-color: rgba(43, 47, 217, 0.35);
+}
+
+body.page-landing .landing-close {
+  padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 80px);
+  text-align: center;
+}
+
+body.page-landing .landing-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+body.page-landing .landing-close .button {
+  margin: 0;
+  background: #2b2fd9 !important;
+  color: #fff !important;
+  border-radius: 999px;
+  clip-path: none !important;
+}
+
+body.page-landing .landing-close .button--line {
+  background: #fff !important;
+  color: #2b2fd9 !important;
+  border: 1.5px solid #2b2fd9;
+}
+
+@media (min-width: 720px) {
+  body.page-landing .landing-cats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  body.page-landing .landing-cats__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  body.page-landing .landing-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+  }
+
+  body.page-landing .scroll-story--home .landing-hero-actions .button {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+  }
+}

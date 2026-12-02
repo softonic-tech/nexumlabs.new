@@ -153,6 +153,7 @@
 .pc-ruo-row {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
   margin-bottom: 6px;
   min-width: 0;
