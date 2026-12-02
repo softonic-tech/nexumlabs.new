@@ -18,7 +18,7 @@ import { ProductDetailSkeleton } from '../components/Skeleton'
 import ProductImage from '../components/ProductImage'
 import PdpOrderUpsell, { defaultBacSelection, findWipeProduct } from '../components/PdpOrderUpsell'
 import PdpVolumeTierPicker from '../components/PdpVolumeTierPicker'
-import { VolumeAwarePrice, VolumeQuickAdd } from '../components/VolumeDiscountOffer'
+import { VolumeAwarePrice } from '../components/VolumeDiscountOffer'
 import { groupProducts } from '../data/catalogue'
 import { hasResolvableProductImage } from '../lib/product-image-guard'
 import { useReviews } from '../context/ReviewsContext'
@@ -32,7 +32,7 @@ export default function ProductDetail() {
   const { slug } = useParams()
   const t = useT()
   const { locale } = useLocale()
-  const { addItem, justAdded, openCart } = useCart()
+  const { addItem, justAdded } = useCart()
   const { products, loading: catalogueLoading, findProduct } = useCatalogue()
   const { getSummary, summaries, loading: reviewsLoading } = useReviews()
 
@@ -361,6 +361,7 @@ export default function ProductDetail() {
                 strength={product.strength}
                 researchGradeLabel={t('shop.researchGrade')}
               />
+              {plainDescription ? <p className="pdp-panel__lede">{plainDescription}</p> : null}
 
               {variants.length > 1 ? (
                 <section className="pdp-panel__section" aria-labelledby="pdp-size-label">
@@ -391,14 +392,6 @@ export default function ProductDetail() {
                   {product.lowStock ? <span className="pc-stock pc-low">{t('shop.lowStock')}</span> : null}
                 </div>
                 <PromoBanner className="promo-black-month--pdp-desktop" />
-                <VolumeQuickAdd
-                  className="pdp-panel__volume"
-                  layout="bar"
-                  productId={product.id}
-                  findProduct={findProduct}
-                  addItem={addItem}
-                  openCart={openCart}
-                />
                 {bundleEligible ? (
                   <PdpBundleSave
                     unitPrice={product.price}
@@ -446,6 +439,18 @@ export default function ProductDetail() {
                 </div>
                 {detail.hasCoa ? <PdpCertificateCta href={coaHref} /> : null}
               </section>
+
+              {product.dbId !== 'bac-water' && product.slug !== 'bac-water' ? (
+                <PdpOrderUpsell
+                  bacValue={bacUpsellId}
+                  onBacChange={setBacUpsellId}
+                  wipesChecked={wipesChecked}
+                  onWipesChange={setWipesChecked}
+                  mainProductId={product.id}
+                  titleId="bac-upsell-title-desktop"
+                  radioName="bac-water-upsell-desktop"
+                />
+              ) : null}
 
               <footer className="pdp-panel__foot">
                 <Link className="pdp-panel__lab-link" to="/lab-standards">

@@ -7,3 +7,4 @@ dist
 .env.local
 backend/.env
 .cache/
+config.bat

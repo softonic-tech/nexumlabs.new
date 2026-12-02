@@ -15,6 +15,8 @@ export default function PdpOrderUpsell({
   wipesChecked,
   onWipesChange,
   mainProductId,
+  titleId = 'bac-upsell-title',
+  radioName = 'bac-water-upsell',
 }) {
   const t = useT()
   const { products } = useCatalogue()
@@ -33,6 +35,8 @@ export default function PdpOrderUpsell({
           onChange={onBacChange}
           products={products}
           excludeProductId={mainProductId}
+          titleId={titleId}
+          radioName={radioName}
         />
       ) : null}
 

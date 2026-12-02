@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS = {
   site: {
     tagline:
       'Precision, purity and uncompromising standards. Shipped across Europe.',
-    supportNote: 'AU research peptides — verified purity, discreet shipping.',
+    supportNote: 'EU research peptides — verified purity, discreet shipping.',
     storefrontLive: true,
     comingSoonHeadline: 'COMING SOON',
     comingSoonBody:

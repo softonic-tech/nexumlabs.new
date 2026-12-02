@@ -23,9 +23,10 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 }
 
+const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+
 function money(value) {
-  const amount = Number(value) || 0
-  return `A$${amount.toFixed(2)}`
+  return euro.format(Number(value) || 0)
 }
 
 function escapeHtml(value) {
@@ -134,7 +135,7 @@ function renderEmail({ status, order, items, bank }) {
     ship.line1,
     ship.line2,
     [ship.suburb, ship.state, ship.postcode].filter(Boolean).join(' '),
-    ship.country || 'Australia',
+    ship.country,
   ]
     .filter(Boolean)
     .map(escapeHtml)

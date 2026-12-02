@@ -26,6 +26,16 @@ function titleLines(t) {
   return Array.isArray(lines) && lines.length ? lines : [t('home.bannerTitle')]
 }
 
+function CatalogCtaIcon() {
+  return (
+    <span className="hero-cta-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 9.5 12 15.5 18 9.5" />
+      </svg>
+    </span>
+  )
+}
+
 function HeroLockup({ t }) {
   return (
     <>
@@ -88,7 +98,8 @@ export default function HomeHero() {
             <div className="hero-copy">
               <HeroLockup t={t} />
               <a className="button" href="#catalogue">
-                {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
+                {t('home.ctaCatalog')}
+                <CatalogCtaIcon />
               </a>
             </div>
           ) : (
@@ -97,7 +108,8 @@ export default function HomeHero() {
                 <HeroLockup t={t} />
               </motion.div>
               <motion.a className="button" href="#catalogue" variants={heroLine}>
-                {t('home.ctaCatalog')} <span aria-hidden="true">↗</span>
+                {t('home.ctaCatalog')}
+                <CatalogCtaIcon />
               </motion.a>
             </motion.div>
           )}

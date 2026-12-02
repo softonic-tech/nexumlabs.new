@@ -62,8 +62,8 @@ insert into public.site_settings (
     "phone": ""
   }'::jsonb,
   '{
-    "tagline": "Premium research products. Manufacturer COA. Fast Australian dispatch.",
-    "supportNote": "AU research peptides — verified purity, discreet shipping.",
+    "tagline": "Premium research products. Manufacturer COA. Fast EU dispatch.",
+    "supportNote": "EU research peptides — verified purity, discreet shipping.",
     "storefrontLive": true,
     "comingSoonHeadline": "COMING SOON",
     "comingSoonBody": "Tigerlabz is preparing the next drop. Leave your email and we will notify you when the catalogue goes live."

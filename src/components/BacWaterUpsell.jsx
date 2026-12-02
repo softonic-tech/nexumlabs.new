@@ -14,6 +14,7 @@ export default function BacWaterUpsell({
   showHeading = true,
   className = '',
   radioName = 'bac-water-upsell',
+  titleId = 'bac-upsell-title',
 }) {
   const t = useT()
   const options = getBacWaterOptions(products, excludeProductId)
@@ -23,11 +24,11 @@ export default function BacWaterUpsell({
   return (
     <section
       className={`bac-upsell pdp-upsell${className ? ` ${className}` : ''}`}
-      aria-labelledby={showHeading ? 'bac-upsell-title' : undefined}
+      aria-labelledby={showHeading ? titleId : undefined}
     >
       {showHeading ? (
         <div className="pdp-upsell__divider">
-          <span id="bac-upsell-title">{t('shop.pdpCompleteOrder')}</span>
+          <span id={titleId}>{t('shop.pdpCompleteOrder')}</span>
           <span className="pdp-upsell__opt">{t('shop.pdpCompleteOrderOptional')}</span>
         </div>
       ) : null}

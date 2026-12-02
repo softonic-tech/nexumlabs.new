@@ -208,7 +208,7 @@ for (const { product, variants } of groups) {
     } else {
       variantsOk += 1
       console.log(
-        `  ✓ variant ${variant.variant_key} A$${variant.price} (${variant.storefrontId})`,
+        `  ✓ variant ${variant.variant_key} €${Number(variant.price).toFixed(2)} (${variant.storefrontId})`,
       )
     }
   }

@@ -113,9 +113,11 @@ export const PRODUCT_TAGS = [
   { value: 'PACK', label: 'PACK (bundle)' },
 ]
 
+const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+
 export function fmtMoney(n) {
   const num = Number(n || 0)
-  return `$${num.toFixed(2)}`
+  return euro.format(Number.isFinite(num) ? num : 0)
 }
 
 export function formatDate(iso) {

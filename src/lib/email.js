@@ -104,7 +104,7 @@ function formatShipAddress(shipping) {
     shipping.line1,
     shipping.line2,
     [shipping.suburb, shipping.state, shipping.postcode].filter(Boolean).join(' '),
-    shipping.country || 'Australia',
+    shipping.country,
   ].filter(Boolean)
   return lines.join('\n')
 }

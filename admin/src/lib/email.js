@@ -109,7 +109,7 @@ export async function sendPaymentReceived({ to, orderId, total }) {
         'success',
       )}
       <p style="margin:0;text-align:center;font-size:15px;color:${MUTED};line-height:1.6;">
-        Your order is now <strong style="color:${PAPER};">being prepared</strong>. We aim to pack and dispatch from Sydney within <strong style="color:${PAPER};">24 hours</strong> of cleared funds.
+        Your order is now <strong style="color:${PAPER};">being prepared</strong>. We aim to pack and dispatch from the EU within <strong style="color:${PAPER};">24 hours</strong> of cleared funds.
       </p>
       <p style="margin:16px 0 0;text-align:center;font-size:14px;color:${MUTED};">
         You’ll get a separate email when your order has shipped.
@@ -156,7 +156,7 @@ export async function sendOrderShipped({ to, orderId }) {
       ${callout(
         `<span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};">Status</span><br>
          <span style="font-size:22px;font-weight:800;color:${PAPER};">Shipped</span><br>
-         <span style="font-size:14px;color:${MUTED};margin-top:6px;display:inline-block;">Order <strong style="font-family:ui-monospace,Menlo,Consolas,monospace;color:${PAPER};">${on}</strong> has left our Sydney facility.</span>`,
+         <span style="font-size:14px;color:${MUTED};margin-top:6px;display:inline-block;">Order <strong style="font-family:ui-monospace,Menlo,Consolas,monospace;color:${PAPER};">${on}</strong> has left our EU facility.</span>`,
       )}
       <p style="margin:0;text-align:center;font-size:15px;color:${MUTED};line-height:1.6;">
         Your parcel is on the way. Typical delivery is <strong style="color:${PAPER};">1–3 business days</strong> (Express) or <strong style="color:${PAPER};">3–7</strong> (Standard).

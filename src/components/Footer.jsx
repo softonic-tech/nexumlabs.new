@@ -42,7 +42,7 @@ export default function Footer() {
           <h4>{t('footer.infoHeading')}</h4>
           <Link to="/privacy">{t('footer.privacy')}</Link>
           <Link to="/terms">{t('footer.terms')}</Link>
-          <Link to="/lab-standards">{t('footer.disclaimer')}</Link>
+          <Link to="/lab-standards">{t('footer.researchOnly')}</Link>
         </div>
       </div>
       <FooterPaymentBanner />
