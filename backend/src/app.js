@@ -9,6 +9,13 @@ import { shippingRouter } from './shipping/routes.js'
 import { adminRouter } from './admin/routes.js'
 import { sendcloudEnabled } from './shipping/sendcloud-client.js'
 
+/** Always allowed in production, even if CORS_ORIGIN is only localhost. */
+const PRODUCTION_ORIGINS = [
+  'https://nexum-labs.eu',
+  'https://www.nexum-labs.eu',
+  'https://admin.nexum-labs.eu',
+]
+
 export function createApp() {
   const app = express()
 
@@ -17,7 +24,12 @@ export function createApp() {
   // Stripe webhook MUST use the raw body (before express.json).
   app.use('/payments', stripeWebhookRouter)
 
-  const allowedOrigins = env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
+  const allowedOrigins = [
+    ...new Set([
+      ...PRODUCTION_ORIGINS,
+      ...env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean),
+    ]),
+  ]
   app.use(
     cors({
       origin(origin, callback) {
