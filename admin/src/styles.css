@@ -248,7 +248,10 @@ img{display:block;max-width:100%}
 .rate-switch{
   display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute);cursor:pointer;
 }
-.rate-switch input{width:16px;height:16px;accent-color:var(--accent)}
+.rate-switch input{
+  width:16px;height:16px;margin:0;padding:0;flex:none;
+  accent-color:var(--accent);appearance:auto;-webkit-appearance:auto;border-radius:4px;
+}
 .rate-remove{padding:6px 10px}
 .rate-card-grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
@@ -342,7 +345,7 @@ img{display:block;max-width:100%}
 .panel-head h2{margin:0}
 
 .toolbar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.search-input,.toolbar select,label input,label select,label textarea,.stack-form input,.stack-form select,.stack-form textarea,
+.search-input,.toolbar select,label input:not([type="checkbox"]):not([type="radio"]),label select,label textarea,.stack-form input,.stack-form select,.stack-form textarea,
 .settings-field input,.settings-field textarea,.ui-select-wrap select,.points-editor input{
   width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;
   padding:12px 14px;outline:none;appearance:none;-webkit-appearance:none;color:var(--text);

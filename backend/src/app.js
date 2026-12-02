@@ -8,6 +8,7 @@ import { nestSyncRouter } from './services/nest-sync-routes.js'
 import { shippingRouter } from './shipping/routes.js'
 import { sendcloudWebhookRouter } from './shipping/sendcloud-webhook.js'
 import { adminRouter } from './admin/routes.js'
+import { partnerRouter } from './partner/routes.js'
 import { sendcloudEnabled } from './shipping/sendcloud-client.js'
 
 /** Always allowed in production, even if CORS_ORIGIN is only localhost. */
@@ -93,6 +94,8 @@ export function createApp() {
 
   // Admin label creation: POST /api/admin/orders/:id/labels
   app.use('/api/admin', adminRouter)
+  // Influencer dashboard: GET /api/partner/me
+  app.use('/api/partner', partnerRouter)
 
   app.use((err, _req, res, _next) => {
     const status = err instanceof AppError ? err.status : 500

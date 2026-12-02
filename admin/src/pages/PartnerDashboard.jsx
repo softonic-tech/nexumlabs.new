@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LoadingBlock } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
+import { adminFetch } from '../lib/admin-api'
 import { affiliateRefUrl } from '../lib/affiliate'
 import { fmtMoney, formatDate, supabase } from '../lib/supabase'
 
@@ -39,26 +40,37 @@ export default function PartnerDashboard() {
   useEffect(() => {
     let alive = true
     ;(async () => {
-      const email = session?.user?.email
-      if (!email) {
+      const token = session?.access_token
+      if (!token) {
         setLoading(false)
         return
       }
+      const response = await adminFetch('/api/partner/me', { token }).catch(() => null)
+      const body = response ? await response.json().catch(() => ({})) : {}
+      if (!alive) return
+      if (response?.ok && body.affiliate) {
+        setAffiliate(body.affiliate)
+        setOrders(body.orders || [])
+        setLinks(body.links || [])
+        setLoading(false)
+        return
+      }
+
+      const email = String(session.user?.email || '').trim().toLowerCase()
       const { data, error: err } = await supabase
         .from('affiliates')
         .select('*')
-        .ilike('email', email)
+        .eq('email', email)
         .is('deleted_at', null)
         .eq('login_enabled', true)
         .maybeSingle()
       if (!alive) return
-      if (err) {
-        setError(err.message)
-        setLoading(false)
-        return
-      }
-      if (!data) {
-        setError('No partner access for this account. Ask admin to enable login on your affiliate profile.')
+      if (err || !data) {
+        setError(
+          body.error ||
+            err?.message ||
+            'No partner access for this account. Turn on partner login, save, and use a Supabase user with this email.',
+        )
         setLoading(false)
         return
       }
@@ -67,7 +79,7 @@ export default function PartnerDashboard() {
         supabase
           .from('orders')
           .select('id, total, status, created_at')
-          .ilike('affiliate_code', data.code)
+          .eq('affiliate_code', data.code)
           .order('created_at', { ascending: false }),
         supabase.from('affiliate_links').select('slug').eq('affiliate_id', data.id).is('deleted_at', null),
       ])

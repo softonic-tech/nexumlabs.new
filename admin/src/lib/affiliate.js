@@ -1,3 +1,21 @@
+import { adminFetch } from './admin-api'
+
+/** Create, update, or turn off a partner's admin email/password login. */
+export async function savePartnerLogin({ token, id, enabled, email, password }) {
+  const response = await adminFetch(`/api/admin/affiliates/${encodeURIComponent(id)}/login`, {
+    method: 'POST',
+    token,
+    body: JSON.stringify({
+      enabled: Boolean(enabled),
+      email: String(email || '').trim(),
+      password: password || '',
+    }),
+  })
+  const body = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(body.error || 'Could not save partner login')
+  return body
+}
+
 /** Public shop origin used for influencer invite links. */
 export function storefrontOrigin() {
   const fromEnv = String(import.meta.env.VITE_STOREFRONT_URL || '')

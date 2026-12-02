@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { LoadingBlock } from '../components/ui'
-import { affiliateRefUrl } from '../lib/affiliate'
+import { useAuth } from '../context/AuthContext'
+import { affiliateRefUrl, savePartnerLogin } from '../lib/affiliate'
 import { fmtMoney, formatDate, supabase } from '../lib/supabase'
 
 function CopyButton({ value, label = 'Copy' }) {
@@ -31,6 +32,7 @@ function CopyButton({ value, label = 'Copy' }) {
 export default function AffiliateDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { session } = useAuth()
   const [row, setRow] = useState(null)
   const [orders, setOrders] = useState([])
   const [links, setLinks] = useState([])
@@ -41,10 +43,13 @@ export default function AffiliateDetail() {
   const [saving, setSaving] = useState(false)
   const [slug, setSlug] = useState('')
   const [confirmArchive, setConfirmArchive] = useState(false)
+  const [dashboardOn, setDashboardOn] = useState(false)
+  const [password, setPassword] = useState('')
+  const [loginSaving, setLoginSaving] = useState(false)
 
-  const load = async () => {
-    setLoading(true)
-    setError('')
+  const load = async ({ silent = false } = {}) => {
+    if (!silent) setLoading(true)
+    if (!silent) setError('')
     const { data, error: err } = await supabase.from('affiliates').select('*').eq('id', id).maybeSingle()
     if (err || !data) {
       setError(err?.message || 'Affiliate not found')
@@ -52,6 +57,7 @@ export default function AffiliateDetail() {
       return
     }
     setRow(data)
+    setDashboardOn(Boolean(data.login_enabled))
     const [ord, lnk] = await Promise.all([
       supabase
         .from('orders')
@@ -103,7 +109,8 @@ export default function AffiliateDetail() {
     setSaving(true)
     setError('')
     setOk('')
-    const { error: err } = await supabase
+    const loginEnabled = Boolean(row.login_enabled)
+    const { data: saved, error: err } = await supabase
       .from('affiliates')
       .update({
         name: row.name.trim(),
@@ -112,15 +119,56 @@ export default function AffiliateDetail() {
         email: row.email.trim().toLowerCase(),
         code: String(row.code || '').trim().toLowerCase(),
         commission_bps: Math.min(10000, Math.max(0, Number(row.commission_bps) || 0)),
-        login_enabled: Boolean(row.login_enabled),
+        login_enabled: loginEnabled,
         notes: row.notes || '',
       })
       .eq('id', id)
+      .select('login_enabled')
+      .maybeSingle()
     setSaving(false)
     if (err) setError(err.message)
-    else {
-      setOk('Affiliate saved')
+    else if (Boolean(saved?.login_enabled) !== loginEnabled) {
+      setError('Partner login did not save. Check that the affiliates table has a login_enabled column.')
+    } else {
+      setOk('Profile saved')
       await load()
+    }
+  }
+
+  const saveLogin = async (e) => {
+    e.preventDefault()
+    if (!row) return
+    const token = session?.access_token
+    if (!token) {
+      setError('Sign in again to manage partner logins.')
+      return
+    }
+    setLoginSaving(true)
+    setError('')
+    setOk('')
+    try {
+      const result = await savePartnerLogin({
+        token,
+        id,
+        enabled: dashboardOn,
+        email: row.email,
+        password,
+      })
+      setPassword('')
+      setOk(
+        result.auth === 'created'
+          ? 'Login created. They can sign in on the admin login page.'
+          : result.auth === 'password-updated'
+            ? 'Password updated. Their dashboard is on.'
+            : result.login_enabled
+              ? 'Dashboard is on.'
+              : 'Dashboard is off. Their password was left as it is.',
+      )
+      await load({ silent: true })
+    } catch (err) {
+      setError(err.message || 'Could not save partner login')
+    } finally {
+      setLoginSaving(false)
     }
   }
 
@@ -228,6 +276,47 @@ export default function AffiliateDetail() {
         </div>
       </section>
 
+      <form className="panel" onSubmit={saveLogin}>
+        <h2>Partner login</h2>
+        <p className="panel-help">
+          {dashboardOn ? 'Dashboard is on.' : 'Dashboard is off.'} They sign in on the admin login page with this
+          email and password, then land on their own dashboard.
+        </p>
+        <div className="form-grid">
+          <label className="settings-field">
+            <span>Login email</span>
+            <input
+              type="email"
+              value={row.email}
+              onChange={(e) => patch('email', e.target.value)}
+              required
+              autoComplete="off"
+            />
+          </label>
+          <label className="settings-field">
+            <span>Password</span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={row.login_enabled ? 'Leave blank to keep the current password' : 'At least 8 characters'}
+              autoComplete="new-password"
+            />
+          </label>
+          <label className="rate-switch">
+            <input
+              type="checkbox"
+              checked={dashboardOn}
+              onChange={(e) => setDashboardOn(e.target.checked)}
+            />
+            <span>{dashboardOn ? 'Dashboard enabled' : 'Dashboard disabled'}</span>
+          </label>
+        </div>
+        <button type="submit" className="btn-primary" disabled={loginSaving}>
+          {loginSaving ? 'Saving login…' : dashboardOn ? 'Save login' : 'Turn dashboard off'}
+        </button>
+      </form>
+
       <div className="detail-grid">
         <form className="panel" onSubmit={save}>
           <h2>Profile</h2>
@@ -263,19 +352,7 @@ export default function AffiliateDetail() {
                 onChange={(e) => patch('commission_bps', Math.round(Number(e.target.value || 0) * 100))}
               />
             </label>
-            <label className="rate-switch">
-              <input
-                type="checkbox"
-                checked={Boolean(row.login_enabled)}
-                onChange={(e) => patch('login_enabled', e.target.checked)}
-              />
-              <span>Partner dashboard login enabled</span>
-            </label>
           </div>
-          <p className="panel-help">
-            Partner signs in at admin <code>/partner</code> with this email (create the Auth user in Supabase if
-            needed).
-          </p>
           <button type="submit" className="btn-primary" disabled={saving}>
             {saving ? 'Saving…' : 'Save changes'}
           </button>

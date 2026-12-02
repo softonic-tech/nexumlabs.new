@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState, LoadingBlock, SearchInput } from '../components/ui'
-import { affiliateRefUrl } from '../lib/affiliate'
+import { useAuth } from '../context/AuthContext'
+import { affiliateRefUrl, savePartnerLogin } from '../lib/affiliate'
 import { fmtMoney, supabase } from '../lib/supabase'
 
 function CopyLinkButton({ code }) {
@@ -38,6 +39,7 @@ const emptyForm = {
   commission_bps: 1500,
   login_enabled: false,
   notes: '',
+  password: '',
 }
 
 function codeFromName(name) {
@@ -51,6 +53,7 @@ function codeFromName(name) {
 
 export default function Affiliates() {
   const navigate = useNavigate()
+  const { session } = useAuth()
   const [rows, setRows] = useState([])
   const [orders, setOrders] = useState([])
   const [q, setQ] = useState('')
@@ -138,15 +141,47 @@ export default function Affiliates() {
       notes: form.notes.trim(),
     }
     const { data, error: err } = await supabase.from('affiliates').insert(payload).select('id').maybeSingle()
-    setSaving(false)
     if (err) {
+      setSaving(false)
       setError(err.message)
       return
     }
+    if (data?.id && form.login_enabled) {
+      try {
+        await savePartnerLogin({
+          token: session?.access_token,
+          id: data.id,
+          enabled: true,
+          email: payload.email,
+          password: form.password,
+        })
+      } catch (loginErr) {
+        setSaving(false)
+        setError(loginErr.message || 'Affiliate was created, but the login was not.')
+        navigate(`/affiliates/${data.id}`)
+        return
+      }
+    }
+    setSaving(false)
     setCreating(false)
     setForm(emptyForm)
     if (data?.id) navigate(`/affiliates/${data.id}`)
     else await load()
+  }
+
+  const toggleDashboard = async (row) => {
+    setError('')
+    try {
+      await savePartnerLogin({
+        token: session?.access_token,
+        id: row.id,
+        enabled: !row.login_enabled,
+        email: row.email,
+      })
+      await load()
+    } catch (err) {
+      setError(err.message || 'Could not update the dashboard')
+    }
   }
 
   return (
@@ -228,7 +263,15 @@ export default function Affiliates() {
                     </td>
                     <td>{fmtMoney(stats.revenue)}</td>
                     <td>{fmtMoney(commission)}</td>
-                    <td>{row.login_enabled ? 'Enabled' : 'Off'}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={row.login_enabled ? 'btn-ghost' : 'btn-primary'}
+                        onClick={() => toggleDashboard(row)}
+                      >
+                        {row.login_enabled ? 'Turn off' : 'Turn on'}
+                      </button>
+                    </td>
                     <td>{row.deleted_at ? 'Archived' : 'Active'}</td>
                   </tr>
                 )
@@ -294,8 +337,22 @@ export default function Affiliates() {
                   checked={form.login_enabled}
                   onChange={(e) => patch('login_enabled', e.target.checked)}
                 />
-                <span>Enable partner dashboard login</span>
+                <span>Create dashboard login</span>
               </label>
+              {form.login_enabled ? (
+                <label className="settings-field">
+                  <span>Password</span>
+                  <input
+                    type="password"
+                    value={form.password}
+                    onChange={(e) => patch('password', e.target.value)}
+                    placeholder="At least 8 characters"
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                  />
+                </label>
+              ) : null}
             </div>
             <div className="ship-edit-actions">
               <button type="button" className="btn-ghost" disabled={saving} onClick={() => setCreating(false)}>

@@ -6,6 +6,7 @@ import {
   useMemo,
   useState,
 } from 'react'
+import { adminFetch } from '../lib/admin-api'
 import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext(null)
@@ -17,26 +18,36 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const checkAccess = useCallback(async (user) => {
+  const checkAccess = useCallback(async (user, accessToken) => {
     if (!user) {
       setIsAdmin(false)
       setIsPartner(false)
       return { admin: false, partner: false }
     }
 
+    const email = String(user.email || '').trim().toLowerCase()
     const [{ data: adminRow }, { data: affiliateRow }] = await Promise.all([
       supabase.from('admin_users').select('id').eq('email', user.email).maybeSingle(),
       supabase
         .from('affiliates')
         .select('id')
-        .ilike('email', user.email)
+        .eq('email', email)
         .eq('login_enabled', true)
         .is('deleted_at', null)
         .maybeSingle(),
     ])
 
+    let partner = Boolean(affiliateRow)
+    if (!partner && accessToken) {
+      try {
+        const response = await adminFetch('/api/partner/me', { token: accessToken })
+        partner = response.ok
+      } catch {
+        partner = false
+      }
+    }
+
     const admin = Boolean(adminRow)
-    const partner = Boolean(affiliateRow)
     setIsAdmin(admin)
     setIsPartner(partner)
     return { admin, partner }
@@ -48,14 +59,19 @@ export function AuthProvider({ children }) {
     supabase.auth.getSession().then(async ({ data }) => {
       if (!mounted) return
       setSession(data.session)
-      await checkAccess(data.session?.user)
-      setLoading(false)
+      await checkAccess(data.session?.user, data.session?.access_token)
+      if (mounted) setLoading(false)
     })
 
-    const { data: sub } = supabase.auth.onAuthStateChange(async (_event, next) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
       setSession(next)
-      await checkAccess(next?.user)
-      setLoading(false)
+      // Don't query Supabase inside this callback — it deadlocks the auth lock
+      // and the partner lookup comes back empty.
+      setTimeout(() => {
+        checkAccess(next?.user, next?.access_token).finally(() => {
+          if (mounted) setLoading(false)
+        })
+      }, 0)
     })
 
     return () => {
@@ -75,7 +91,7 @@ export function AuthProvider({ children }) {
         setError(authErr.message)
         return { ok: false, error: authErr.message }
       }
-      const access = await checkAccess(data.user)
+      const access = await checkAccess(data.user, data.session?.access_token)
       if (!access.admin && !access.partner) {
         await supabase.auth.signOut()
         const msg = 'This account is not authorised for admin or partner access.'

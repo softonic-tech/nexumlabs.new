@@ -5,6 +5,7 @@ import { requireAdmin } from '../middleware/require-admin.js'
 import { createOrderLabel, labelPdfForShipment } from './labels.js'
 import { bulkCreateLabels, printLabelsPdf } from './bulk-labels.js'
 import { syncViteProductToNest } from '../services/nest-product-sync.js'
+import { setAffiliateLogin } from './partner-login.js'
 
 const labelBody = z.object({
   weightGrams: z.coerce.number().int().positive().max(30000).optional(),
@@ -19,6 +20,12 @@ const bulkLabelBody = z.object({
 
 const printLabelBody = z.object({
   orderIds: z.array(z.string().trim().min(1).max(80)).min(1).max(200),
+})
+
+const partnerLoginBody = z.object({
+  enabled: z.boolean(),
+  email: z.string().trim().email().max(200),
+  password: z.string().max(72).optional(),
 })
 
 const idempotency = new Map()
@@ -81,6 +88,16 @@ adminRouter.post(
       return
     }
     res.status(result.created ? 201 : 200).json(result)
+  }),
+)
+
+adminRouter.post(
+  '/affiliates/:id/login',
+  wrap(async (req, res) => {
+    const parsed = partnerLoginBody.safeParse(req.body || {})
+    if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message || 'Invalid partner login')
+    const result = await setAffiliateLogin(req.params.id, parsed.data)
+    res.json(result)
   }),
 )
 
