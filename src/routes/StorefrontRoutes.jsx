@@ -25,9 +25,9 @@ import UpdatePassword from '../pages/UpdatePassword'
 import AuthCallback from '../pages/AuthCallback'
 import Account from '../pages/Account'
 
-export function StorefrontRouteElements() {
-  return (
-    <>
+/** Must be JSX passed as `{children}` — not `<Component />` (React Router requires direct `<Route>` children). */
+export const storefrontRouteElements = (
+  <>
       <Route index element={<Home />} />
       <Route path="landing" element={<Landing />} />
       <Route path="shop" element={<Shop />} />
@@ -55,6 +55,5 @@ export function StorefrontRouteElements() {
       <Route path="privacy" element={<Privacy />} />
       <Route path="terms" element={<Terms />} />
       <Route path="returns" element={<Returns />} />
-    </>
-  )
-}
+  </>
+)

@@ -4,7 +4,7 @@ import { captureAffiliateRefFromLocation } from './lib/affiliate'
 import Layout from './components/Layout'
 import LocaleFromParams from './i18n/LocaleFromParams'
 import { LangQueryRedirect, LocalePathSync } from './i18n/LocalePathSync'
-import { StorefrontRouteElements } from './routes/StorefrontRoutes'
+import { storefrontRouteElements } from './routes/StorefrontRoutes'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { CatalogueProvider } from './context/CatalogueContext'
@@ -54,11 +54,11 @@ export default function App() {
                 <FeedbackUI />
                 <Routes>
                   <Route element={<Layout />}>
-                    <StorefrontRouteElements />
+                    {storefrontRouteElements}
                   </Route>
                   <Route path=":locale" element={<LocaleFromParams />}>
                     <Route element={<Layout />}>
-                      <StorefrontRouteElements />
+                      {storefrontRouteElements}
                     </Route>
                   </Route>
                 </Routes>
