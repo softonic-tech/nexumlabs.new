@@ -4,8 +4,10 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useCatalogue } from '../context/CatalogueContext'
+import { getAffiliateRef } from '../lib/affiliate'
 import {
   calculateTotals,
+  fetchShipMethods,
   money,
   quantityVolumePercent,
   SHIP_METHODS,
@@ -152,6 +154,7 @@ export default function Checkout() {
 
   const [form, setForm] = useState(readForm)
   const [errors, setErrors] = useState({})
+  const [shipMethods, setShipMethods] = useState(SHIP_METHODS)
   const [shipMethodId, setShipMethodId] = useState(SHIP_METHODS[0]?.id || 'pickup')
   const [legalAck, setLegalAck] = useState(true)
   const [submitError, setSubmitError] = useState('')
@@ -164,9 +167,49 @@ export default function Checkout() {
   const [pendingOrderId, setPendingOrderId] = useState('')
   const [servicePoint, setServicePoint] = useState(null)
 
+  useEffect(() => {
+    let alive = true
+    ;(async () => {
+      try {
+        const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+        const url = base ? `${base}/api/shipping/quote` : '/api/shipping/quote'
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ countryCode: form.country || 'ES' }),
+        })
+        const payload = await response.json().catch(() => ({}))
+        if (!alive) return
+        const quoted = Array.isArray(payload?.rates) ? payload.rates : []
+        const methods = payload?.destinationServed === false
+          ? []
+          : quoted.length
+            ? quoted.map((rate) => ({
+                id: rate.id,
+                name: rate.name,
+                eta: rate.eta || '',
+                price: Math.max(0, Number(rate.price) || 0),
+                deliveryType: rate.deliveryType || 'SERVICE_POINT',
+              }))
+            : await fetchShipMethods()
+        if (!alive) return
+        setShipMethods(methods.length ? methods : SHIP_METHODS)
+        setShipMethodId((prev) => (methods.some((method) => method.id === prev) ? prev : (methods[0] || SHIP_METHODS[0]).id))
+        setSubmitError(payload?.destinationServed === false ? 'Shipping is not available for this country.' : '')
+      } catch {
+        const methods = await fetchShipMethods()
+        if (!alive) return
+        setShipMethods(methods)
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [form.country])
+
   const totals = useMemo(
-    () => calculateTotals(items, promoCode, shipMethodId),
-    [items, promoCode, shipMethodId],
+    () => calculateTotals(items, promoCode, shipMethodId, shipMethods),
+    [items, promoCode, shipMethodId, shipMethods],
   )
 
   // Drop the chosen point when method or destination changes (same as nexumlabs).
@@ -311,6 +354,7 @@ export default function Checkout() {
           totals,
           userId: user?.id || null,
           currency: 'eur',
+          affiliateCode: getAffiliateRef() || null,
           servicePoint: servicePoint
             ? {
                 id: servicePoint.id,
@@ -495,7 +539,7 @@ export default function Checkout() {
               <p className="cart-ship-hint is-active">{flow.freeShippingOnOrder}</p>
             ) : null}
             <div className="ship-method-list">
-              {SHIP_METHODS.map((method) => (
+              {shipMethods.map((method) => (
                 <label key={method.id} className={`ship-method${shipMethodId === method.id ? ' is-on' : ''}`}>
                   <input
                     type="radio"

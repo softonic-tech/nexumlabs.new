@@ -98,11 +98,20 @@ export async function uploadCoaDocument(file, { productId } = {}) {
     .from(COA_DOCUMENTS_BUCKET)
     .upload(path, file, {
       cacheControl: '3600',
-      upsert: true,
+      upsert: false,
       contentType: 'application/pdf',
     })
 
-  if (error) return { error: error.message }
+  if (error) {
+    const msg = error.message || 'Upload failed'
+    if (/row-level security|rls|policy/i.test(msg)) {
+      return {
+        error:
+          'COA upload blocked by storage RLS. Run admin/supabase/certificates-rls-fix.sql in Supabase, then retry.',
+      }
+    }
+    return { error: msg }
+  }
 
   const { data } = supabase.storage
     .from(COA_DOCUMENTS_BUCKET)

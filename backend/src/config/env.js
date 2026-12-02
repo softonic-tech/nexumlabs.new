@@ -46,6 +46,8 @@ const envSchema = z.object({
   SENDCLOUD_CARRIER_UPS: z.string().optional().default('ups'),
   SENDCLOUD_SENDER_ADDRESS_ID: z.string().optional().default(''),
   SENDCLOUD_SHIPPING_OPTION_CODE: z.string().optional().default(''),
+  /** Optional dedicated webhook HMAC secret; falls back to SENDCLOUD_SECRET_KEY. */
+  SENDCLOUD_WEBHOOK_SECRET: z.string().optional().default(''),
 
   NEST_ORDER_SYNC_ENABLED: z
     .string()

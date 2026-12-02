@@ -2,9 +2,13 @@ import express from 'express'
 import { z } from 'zod'
 import { wrap, badRequest } from '../lib/errors.js'
 import { env } from '../config/env.js'
-import { getShippingRates } from './rates.js'
+import { getShippingRates, quoteShipping } from './rates.js'
 import { searchServicePointsForRate } from './service-points.service.js'
 import { sendcloudEnabled } from './sendcloud-client.js'
+
+const quoteSchema = z.object({
+  countryCode: z.string().trim().length(2),
+})
 
 const searchSchema = z.object({
   rateId: z.string().min(1),
@@ -18,9 +22,32 @@ export const shippingRouter = express.Router()
 shippingRouter.get(
   '/rates',
   wrap(async (_req, res) => {
+    const allRates = await getShippingRates(env)
     res.json({
       sendcloud: sendcloudEnabled(),
-      rates: getShippingRates(env).map((rate) => ({
+      rates: allRates
+        .filter((rate) => rate.enabled !== false)
+        .map((rate) => ({
+          id: rate.id,
+          name: rate.name,
+          eta: rate.eta,
+          price: rate.price,
+          deliveryType: rate.deliveryType,
+        })),
+    })
+  }),
+)
+
+shippingRouter.post(
+  '/quote',
+  wrap(async (req, res) => {
+    const parsed = quoteSchema.safeParse(req.body || {})
+    if (!parsed.success) throw badRequest('Country code is required')
+    const quote = await quoteShipping(parsed.data.countryCode, env)
+    res.json({
+      destinationServed: quote.destinationServed,
+      zone: quote.zone,
+      rates: quote.rates.map((rate) => ({
         id: rate.id,
         name: rate.name,
         eta: rate.eta,

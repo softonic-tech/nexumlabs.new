@@ -27,8 +27,31 @@ export const SHIP_METHODS = [
   },
 ]
 
-export function shipMethodById(id) {
-  return SHIP_METHODS.find((method) => method.id === id) || SHIP_METHODS[0]
+export function shipMethodById(id, methods = SHIP_METHODS) {
+  const list = Array.isArray(methods) && methods.length ? methods : SHIP_METHODS
+  return list.find((method) => method.id === id) || list[0]
+}
+
+/** Fetch enabled tariffs from the backend; falls back to SHIP_METHODS. */
+export async function fetchShipMethods() {
+  try {
+    const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+    const url = base ? `${base}/api/shipping/rates` : '/api/shipping/rates'
+    const response = await fetch(url)
+    if (!response.ok) return SHIP_METHODS
+    const payload = await response.json()
+    const rates = Array.isArray(payload?.rates) ? payload.rates : []
+    if (!rates.length) return SHIP_METHODS
+    return rates.map((rate) => ({
+      id: rate.id,
+      name: rate.name,
+      eta: rate.eta || '',
+      price: Math.max(0, Number(rate.price) || 0),
+      deliveryType: rate.deliveryType || 'SERVICE_POINT',
+    }))
+  } catch {
+    return SHIP_METHODS
+  }
 }
 
 export const PROMO_CODES = {
@@ -108,14 +131,14 @@ export function lookupPromo(code) {
   return PROMO_CODES[normalized] || null
 }
 
-export function calculateTotals(items, promoCode, shipMethodId = 'pickup') {
+export function calculateTotals(items, promoCode, shipMethodId = 'pickup', shipMethods = SHIP_METHODS) {
   const subtotal = round2(
     items.reduce((sum, item) => sum + item.price * item.qty, 0),
   )
 
   const volumeDiscount = cartVolumeDiscount(items)
   const promo = lookupPromo(promoCode)
-  const method = shipMethodById(shipMethodId)
+  const method = shipMethodById(shipMethodId, shipMethods)
 
   let discount = 0
   let discountPercent = 0

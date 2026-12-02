@@ -1,0 +1,368 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import ConfirmDialog from '../components/ConfirmDialog'
+import { LoadingBlock } from '../components/ui'
+import { affiliateRefUrl } from '../lib/affiliate'
+import { fmtMoney, formatDate, supabase } from '../lib/supabase'
+
+function CopyButton({ value, label = 'Copy' }) {
+  const [done, setDone] = useState(false)
+  if (!value) return null
+  return (
+    <button
+      type="button"
+      className="copy-btn"
+      onClick={async (e) => {
+        e.preventDefault()
+        try {
+          await navigator.clipboard.writeText(String(value))
+          setDone(true)
+          setTimeout(() => setDone(false), 1500)
+        } catch {
+          /* ignore */
+        }
+      }}
+    >
+      {done ? 'Copied' : label}
+    </button>
+  )
+}
+
+export default function AffiliateDetail() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [row, setRow] = useState(null)
+  const [orders, setOrders] = useState([])
+  const [links, setLinks] = useState([])
+  const [clicks, setClicks] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [ok, setOk] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [slug, setSlug] = useState('')
+  const [confirmArchive, setConfirmArchive] = useState(false)
+
+  const load = async () => {
+    setLoading(true)
+    setError('')
+    const { data, error: err } = await supabase.from('affiliates').select('*').eq('id', id).maybeSingle()
+    if (err || !data) {
+      setError(err?.message || 'Affiliate not found')
+      setLoading(false)
+      return
+    }
+    setRow(data)
+    const [ord, lnk] = await Promise.all([
+      supabase
+        .from('orders')
+        .select('id, total, status, affiliate_code, created_at, customer_email')
+        .ilike('affiliate_code', data.code)
+        .order('created_at', { ascending: false }),
+      supabase.from('affiliate_links').select('*').eq('affiliate_id', id).is('deleted_at', null),
+    ])
+    setOrders(ord.data || [])
+    setLinks(lnk.data || [])
+    if ((lnk.data || []).length) {
+      const { data: clickRows } = await supabase
+        .from('affiliate_link_clicks')
+        .select('id, link_id, created_at')
+        .in(
+          'link_id',
+          lnk.data.map((item) => item.id),
+        )
+      setClicks(clickRows || [])
+    } else {
+      setClicks([])
+    }
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    load()
+  }, [id])
+
+  const paidOrders = useMemo(
+    () =>
+      orders.filter((order) =>
+        ['Payment received', 'PAID', 'Processing', 'FULFILLING', 'Shipped', 'Delivered'].includes(order.status),
+      ),
+    [orders],
+  )
+  const isPaidStatus = (status) =>
+    ['Payment received', 'PAID', 'Processing', 'FULFILLING', 'Shipped', 'Delivered'].includes(status)
+  const revenue = paidOrders.reduce((sum, order) => sum + (Number(order.total) || 0), 0)
+  const commission = (revenue * (Number(row?.commission_bps) || 0)) / 10000
+  const clickCount = (linkId) => clicks.filter((click) => click.link_id === linkId).length
+  const shareUrl = affiliateRefUrl(row?.code)
+
+  const patch = (key, value) => setRow((prev) => ({ ...prev, [key]: value }))
+
+  const save = async (e) => {
+    e.preventDefault()
+    if (!row) return
+    setSaving(true)
+    setError('')
+    setOk('')
+    const { error: err } = await supabase
+      .from('affiliates')
+      .update({
+        name: row.name.trim(),
+        country: String(row.country || 'ES').toUpperCase().slice(0, 2),
+        social_handle: row.social_handle.trim(),
+        email: row.email.trim().toLowerCase(),
+        code: String(row.code || '').trim().toLowerCase(),
+        commission_bps: Math.min(10000, Math.max(0, Number(row.commission_bps) || 0)),
+        login_enabled: Boolean(row.login_enabled),
+        notes: row.notes || '',
+      })
+      .eq('id', id)
+    setSaving(false)
+    if (err) setError(err.message)
+    else {
+      setOk('Affiliate saved')
+      await load()
+    }
+  }
+
+  const addLink = async (e) => {
+    e.preventDefault()
+    const value = slug.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')
+    if (value.length < 2) {
+      setError('Slug must be at least 2 characters')
+      return
+    }
+    const { error: err } = await supabase.from('affiliate_links').insert({
+      affiliate_id: id,
+      slug: value,
+    })
+    if (err) setError(err.message)
+    else {
+      setSlug('')
+      await load()
+    }
+  }
+
+  const removeLink = async (linkId) => {
+    await supabase.from('affiliate_links').update({ deleted_at: new Date().toISOString() }).eq('id', linkId)
+    await load()
+  }
+
+  const archive = async () => {
+    setSaving(true)
+    await supabase.from('affiliates').update({ deleted_at: new Date().toISOString(), login_enabled: false }).eq('id', id)
+    setSaving(false)
+    setConfirmArchive(false)
+    navigate('/affiliates')
+  }
+
+  if (loading) {
+    return (
+      <div className="page">
+        <LoadingBlock label="Loading affiliate…" />
+      </div>
+    )
+  }
+
+  if (!row) {
+    return (
+      <div className="page">
+        <p className="form-error banner">{error || 'Not found'}</p>
+        <Link to="/affiliates">Back</Link>
+      </div>
+    )
+  }
+
+  return (
+    <div className="page">
+      <header className="page-head">
+        <div>
+          <p className="kicker">
+            <Link to="/affiliates">Affiliates</Link>
+          </p>
+          <h1>{row.name}</h1>
+          <p className="page-sub muted">
+            Code <code>{row.code}</code> · {row.social_handle}
+          </p>
+        </div>
+        <button type="button" className="btn-danger" onClick={() => setConfirmArchive(true)}>
+          Archive
+        </button>
+      </header>
+
+      {error && <p className="form-error banner">{error}</p>}
+      {ok && <p className="form-ok banner">{ok}</p>}
+
+      <div className="overview-stats">
+        <div className="stat-card overview-stat">
+          <span>Attributed orders</span>
+          <strong>{orders.length}</strong>
+          <em>All statuses</em>
+        </div>
+        <div className="stat-card overview-stat">
+          <span>Paid orders</span>
+          <strong>{paidOrders.length}</strong>
+        </div>
+        <div className="stat-card overview-stat">
+          <span>Paid revenue</span>
+          <strong>{fmtMoney(revenue)}</strong>
+        </div>
+        <div className="stat-card overview-stat">
+          <span>Commission ({(Number(row.commission_bps) || 0) / 100}%)</span>
+          <strong>{fmtMoney(commission)}</strong>
+          <em>On paid only</em>
+        </div>
+      </div>
+
+      <section className="panel affiliate-share-panel">
+        <h2>Invite / share link</h2>
+        <p className="panel-help">
+          Send this URL to the influencer. Anyone who opens it and checks out is attributed to{' '}
+          <code>{row.code}</code>.
+        </p>
+        <div className="affiliate-share-row">
+          <input className="affiliate-share-input" readOnly value={shareUrl} onFocus={(e) => e.target.select()} />
+          <CopyButton value={shareUrl} label="Copy link" />
+          <a className="btn-ghost" href={shareUrl} target="_blank" rel="noreferrer">
+            Open
+          </a>
+        </div>
+      </section>
+
+      <div className="detail-grid">
+        <form className="panel" onSubmit={save}>
+          <h2>Profile</h2>
+          <div className="form-grid">
+            <label className="settings-field">
+              <span>Name</span>
+              <input value={row.name} onChange={(e) => patch('name', e.target.value)} required />
+            </label>
+            <label className="settings-field">
+              <span>Country</span>
+              <input value={row.country} maxLength={2} onChange={(e) => patch('country', e.target.value)} />
+            </label>
+            <label className="settings-field">
+              <span>Social handle</span>
+              <input value={row.social_handle} onChange={(e) => patch('social_handle', e.target.value)} />
+            </label>
+            <label className="settings-field">
+              <span>Email</span>
+              <input type="email" value={row.email} onChange={(e) => patch('email', e.target.value)} required />
+            </label>
+            <label className="settings-field">
+              <span>Tracking code</span>
+              <input value={row.code} onChange={(e) => patch('code', e.target.value.toLowerCase())} required />
+            </label>
+            <label className="settings-field">
+              <span>Commission %</span>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step="0.1"
+                value={(Number(row.commission_bps) || 0) / 100}
+                onChange={(e) => patch('commission_bps', Math.round(Number(e.target.value || 0) * 100))}
+              />
+            </label>
+            <label className="rate-switch">
+              <input
+                type="checkbox"
+                checked={Boolean(row.login_enabled)}
+                onChange={(e) => patch('login_enabled', e.target.checked)}
+              />
+              <span>Partner dashboard login enabled</span>
+            </label>
+          </div>
+          <p className="panel-help">
+            Partner signs in at admin <code>/partner</code> with this email (create the Auth user in Supabase if
+            needed).
+          </p>
+          <button type="submit" className="btn-primary" disabled={saving}>
+            {saving ? 'Saving…' : 'Save changes'}
+          </button>
+        </form>
+
+        <section className="panel">
+          <h2>Vanity links</h2>
+          <form className="ship-edit-actions" onSubmit={addLink}>
+            <input
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              placeholder="influencer-name"
+              style={{ flex: 1 }}
+            />
+            <button type="submit" className="btn-ghost">
+              Add link
+            </button>
+          </form>
+          <ul className="plain-list">
+            {links.map((link) => (
+              <li key={link.id} className="affiliate-link-row">
+                <span>
+                  <code>/{link.slug}</code> · {clickCount(link.id)} clicks
+                </span>
+                <CopyButton value={shareUrl} label="Copy ref" />
+                <button type="button" className="btn-ghost" onClick={() => removeLink(link.id)}>
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Attributed orders</h2>
+        </div>
+        {orders.length === 0 ? (
+          <p className="muted">
+            No orders with code <code>{row.code}</code> yet. Open the invite link on the storefront, place an order,
+            then refresh this page.
+          </p>
+        ) : (
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Commission</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((order) => (
+                <tr key={order.id}>
+                  <td>
+                    <Link to={`/orders/${order.id}`}>{order.id}</Link>
+                  </td>
+                  <td>{order.status}</td>
+                  <td>{order.customer_email}</td>
+                  <td>{fmtMoney(order.total)}</td>
+                  <td>
+                    {isPaidStatus(order.status)
+                      ? fmtMoney((Number(order.total) * (Number(row.commission_bps) || 0)) / 10000)
+                      : '—'}
+                  </td>
+                  <td>{formatDate(order.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <ConfirmDialog
+        open={confirmArchive}
+        danger
+        busy={saving}
+        title="Archive this affiliate?"
+        message="They disappear from the active list and partner login is turned off."
+        confirmLabel="Archive"
+        onCancel={() => !saving && setConfirmArchive(false)}
+        onConfirm={archive}
+      />
+    </div>
+  )
+}

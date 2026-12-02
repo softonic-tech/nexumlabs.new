@@ -6,9 +6,14 @@ const NAV = [
   { to: '/', label: 'Overview', short: 'Home', end: true, icon: OverviewIcon },
   { to: '/orders', label: 'Orders', short: 'Orders', icon: OrdersIcon },
   { to: '/products', label: 'Products', short: 'Products', icon: ProductsIcon },
+  { to: '/inventory', label: 'Inventory', short: 'Stock', icon: ProductsIcon },
+  { to: '/certificates', label: 'Certificates', short: 'COA', icon: ReviewsIcon },
+  { to: '/affiliates', label: 'Affiliates', short: 'Partners', icon: UsersIcon },
   { to: '/users', label: 'Users', short: 'Users', icon: UsersIcon },
+  { to: '/marketing-emails', label: 'Email list', short: 'Emails', icon: ContactsIcon },
   { to: '/contacts', label: 'Contact requests', short: 'Contact', icon: ContactsIcon },
   { to: '/labels', label: 'Labels & tracking', short: 'Labels', icon: LabelsIcon },
+  { to: '/shipping', label: 'Shipping zones', short: 'Shipping', icon: LabelsIcon },
 ]
 
 const ACCOUNT_LINKS = [

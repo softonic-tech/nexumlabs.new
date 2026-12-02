@@ -3,12 +3,13 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
-  const { login, isAdmin, loading, error, setError } = useAuth()
+  const { login, isAdmin, isPartner, loading, error, setError } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
 
   if (!loading && isAdmin) return <Navigate to="/" replace />
+  if (!loading && isPartner) return <Navigate to="/partner" replace />
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -24,7 +25,7 @@ export default function Login() {
         <div className="login-brand">
           <img src="/logo.png" alt="Nexum Labs" />
           <h1>Nexum Labs</h1>
-          <p>Admin — sign in to manage orders and products.</p>
+          <p>Admin & partner sign-in.</p>
         </div>
 
         <label>

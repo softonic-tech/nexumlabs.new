@@ -45,7 +45,27 @@ insert into public.site_settings (
   }'::jsonb,
   '{
     "freeThreshold": 150,
-    "freeBacThreshold": 300
+    "freeBacThreshold": 300,
+    "rates": [
+      {
+        "id": "pickup",
+        "name": "InPost pickup point",
+        "eta": "3–5 days after dispatch",
+        "price": 8.95,
+        "deliveryType": "SERVICE_POINT",
+        "enabled": true,
+        "carrierPreset": "pickup"
+      },
+      {
+        "id": "ups",
+        "name": "UPS pickup point",
+        "eta": "2–4 days after dispatch",
+        "price": 19.99,
+        "deliveryType": "SERVICE_POINT",
+        "enabled": true,
+        "carrierPreset": "ups"
+      }
+    ]
   }'::jsonb,
   '{
     "perDollar": 2

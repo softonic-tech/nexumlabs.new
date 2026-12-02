@@ -59,8 +59,47 @@ const PRODUCT_COA_SELECT =
   'id, name, lot, purity, coa_url, coa_verification_key, coa_verification_url, coa_laboratory'
 const PRODUCT_COA_SELECT_LEGACY = 'id, name, lot, purity, coa_url'
 
+async function fetchRegisterCertificates() {
+  if (!isSupabaseConfigured || !supabasePublic) return []
+  const { data, error } = await supabasePublic
+    .from('certificates')
+    .select(
+      'id, product_id, sample, lot_code, purity_percent, laboratory, verification_key, verification_url, file_url, sort_order, products(name)',
+    )
+    .eq('published', true)
+    .neq('file_url', '')
+    .order('sort_order', { ascending: true })
+  if (error) {
+    if (!String(error.message || '').includes('certificates')) {
+      console.warn('Supabase certificates register failed:', error.message)
+    }
+    return []
+  }
+  return (data || []).map((row) => {
+    const url = resolveCoaDocumentUrl(row.file_url)
+    if (!url) return null
+    return {
+      id: `sb-cert-${row.id}`,
+      source: 'supabase-register',
+      sample: row.sample,
+      lotCode: row.lot_code || null,
+      purityPercent: row.purity_percent == null ? null : Number(row.purity_percent),
+      laboratory: row.laboratory || 'Independent lab',
+      verificationKey: row.verification_key || null,
+      verificationUrl: row.verification_url || null,
+      fileType: 'application/pdf',
+      productSlug: row.product_id || null,
+      productName: row.products?.name || row.sample,
+      fileUrl: url,
+      downloadUrl: url,
+      previewUrl: null,
+    }
+  }).filter(Boolean)
+}
+
 async function fetchSupabaseCertificates() {
   if (!isSupabaseConfigured || !supabasePublic) return []
+  const fromRegister = await fetchRegisterCertificates()
   let productsQuery = supabasePublic
     .from('products')
     .select(PRODUCT_COA_SELECT)
@@ -120,7 +159,7 @@ async function fetchSupabaseCertificates() {
     })
   }
 
-  return [...bySlug.values()]
+  return mergeCertificateLists(fromRegister, [...bySlug.values()])
 }
 
 function slugKey(row) {

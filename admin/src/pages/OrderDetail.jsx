@@ -73,9 +73,39 @@ export default function OrderDetail() {
   const [savingNotes, setSavingNotes] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [confirmAddress, setConfirmAddress] = useState(false)
   const [statusFlash, setStatusFlash] = useState('')
   const [notesFlash, setNotesFlash] = useState('')
+  const [shipFlash, setShipFlash] = useState('')
+  const [savingShip, setSavingShip] = useState(false)
+  const [editingShip, setEditingShip] = useState(false)
+  const [shipForm, setShipForm] = useState({
+    customer_name: '',
+    customer_phone: '',
+    line1: '',
+    line2: '',
+    houseNumber: '',
+    suburb: '',
+    postcode: '',
+    country: '',
+    servicePointId: '',
+  })
   const [error, setError] = useState('')
+
+  const hydrateShipForm = (ord) => {
+    const ship = ord?.shipping || {}
+    setShipForm({
+      customer_name: ord?.customer_name || '',
+      customer_phone: ord?.customer_phone || ship.phone || '',
+      line1: ship.line1 || ship.address || '',
+      line2: ship.line2 || '',
+      houseNumber: ship.houseNumber || '',
+      suburb: ship.suburb || ship.city || '',
+      postcode: ship.postcode || '',
+      country: ship.country || ship.countryCode || ship.state || '',
+      servicePointId: ship.servicePointId || '',
+    })
+  }
 
   useEffect(() => {
     let alive = true
@@ -105,6 +135,8 @@ export default function OrderDetail() {
       }
       setOrder(ord)
       setAdminNotes(ord.admin_notes || '')
+      hydrateShipForm(ord)
+      setEditingShip(false)
       setItems(lines || [])
       setShipments(ships.error ? [] : ships.data || [])
       setLoading(false)
@@ -197,6 +229,72 @@ export default function OrderDetail() {
     navigate('/orders')
   }
 
+  const patchShipField = (key, value) => {
+    setShipForm((prev) => ({ ...prev, [key]: value }))
+  }
+
+  const persistShipAddress = async () => {
+    if (!order || savingShip) return
+    setSavingShip(true)
+    setError('')
+    setShipFlash('')
+    const nextShipping = {
+      ...(order.shipping || {}),
+      line1: shipForm.line1.trim(),
+      address: shipForm.line1.trim(),
+      line2: shipForm.line2.trim(),
+      houseNumber: shipForm.houseNumber.trim(),
+      suburb: shipForm.suburb.trim(),
+      city: shipForm.suburb.trim(),
+      postcode: shipForm.postcode.trim(),
+      country: ship.country || ship.countryCode || ship.state || '',
+      countryCode: ship.countryCode || (String(ship.country || '').trim().length === 2 ? String(ship.country).trim().toUpperCase() : ship.countryCode || ''),
+      servicePointId: shipForm.servicePointId.trim() || order.shipping?.servicePointId || null,
+    }
+    const { error: err } = await supabase
+      .from('orders')
+      .update({
+        customer_name: shipForm.customer_name.trim(),
+        customer_phone: shipForm.customer_phone.trim(),
+        shipping: nextShipping,
+      })
+      .eq('id', id)
+    setSavingShip(false)
+    setConfirmAddress(false)
+    if (err) {
+      setError(err.message)
+      return
+    }
+    const updated = {
+      ...order,
+      customer_name: shipForm.customer_name.trim(),
+      customer_phone: shipForm.customer_phone.trim(),
+      shipping: nextShipping,
+    }
+    setOrder(updated)
+    hydrateShipForm(updated)
+    setEditingShip(false)
+    setShipFlash('Delivery address saved')
+    setTimeout(() => setShipFlash(''), 2500)
+  }
+
+  const requestSaveShip = () => {
+    if (!order || savingShip) return
+    const active = shipments.some((row) =>
+      ['pending', 'labelled', 'in_transit'].includes(String(row.status || '').toLowerCase()),
+    )
+    const code = dashboardStatus(order.status).code
+    if (code !== 'PAID' && code !== 'FULFILLING') {
+      setError('Address can be corrected only while the order is paid or fulfilling.')
+      return
+    }
+    if (active) {
+      setError('Cancel the existing label before changing the address.')
+      return
+    }
+    persistShipAddress()
+  }
+
   const createLabel = async () => {
     if (!order || creatingLabel) return
     setCreatingLabel(true)
@@ -261,13 +359,15 @@ export default function OrderDetail() {
   const hasActiveLabel = shipments.some((row) =>
     ['pending', 'labelled', 'in_transit'].includes(String(row.status || '').toLowerCase()),
   )
+  const statusCode = order ? dashboardStatus(order.status).code : ''
+  const canEditAddress = (statusCode === 'PAID' || statusCode === 'FULFILLING') && !hasActiveLabel
   const showCreateLabel = Boolean(order && canCreateLabel(order.status) && !hasActiveLabel)
 
   const ACTION_LABELS = {
     PAID: 'Mark paid',
-    FULFILLING: 'Start fulfilling',
+    FULFILLING: 'Mark as preparing',
     SHIPPED: 'Mark as shipped',
-    DELIVERED: 'Mark as delivered',
+    DELIVERED: 'Mark as received',
   }
 
   const pipeline = useMemo(
@@ -532,44 +632,174 @@ export default function OrderDetail() {
             </div>
 
             <div className="ship-block">
-              <span className="ship-block-label">Ship to</span>
-              <p>
-                {[ship.line1, ship.line2].filter(Boolean).join(', ') || '—'}
-                {cityLine && (
-                  <>
-                    <br />
-                    {cityLine}
-                  </>
+              <div className="panel-head" style={{ marginBottom: 8 }}>
+                <span className="ship-block-label">Ship to</span>
+                {!editingShip ? (
+                  canEditAddress ? (
+                    <button type="button" className="btn-ghost" onClick={() => setEditingShip(true)}>
+                      Edit address
+                    </button>
+                  ) : (
+                    <span className="muted">
+                      {hasActiveLabel
+                        ? 'Address locked — a label already exists'
+                        : 'Address can be edited on paid or fulfilling orders'}
+                    </span>
+                  )
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => {
+                      hydrateShipForm(order)
+                      setEditingShip(false)
+                    }}
+                  >
+                    Cancel
+                  </button>
                 )}
-                {countryName && (
-                  <>
-                    <br />
-                    {countryName}
-                  </>
-                )}
-              </p>
-              {(ship.method || ship.servicePointName) && (
-                <dl className="ship-meta">
-                  {ship.method && (
-                    <div>
-                      <dt>Method</dt>
-                      <dd>{ship.methodLabel || ship.method}</dd>
-                    </div>
+              </div>
+
+              {editingShip ? (
+                <form
+                  className="ship-edit-form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    requestSaveShip()
+                  }}
+                >
+                  <div className="ship-edit-grid">
+                    <label>
+                      Customer name
+                      <input
+                        value={shipForm.customer_name}
+                        onChange={(e) => patchShipField('customer_name', e.target.value)}
+                        required
+                      />
+                    </label>
+                    <label>
+                      Phone
+                      <input
+                        value={shipForm.customer_phone}
+                        onChange={(e) => patchShipField('customer_phone', e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Address line 1
+                      <input
+                        value={shipForm.line1}
+                        onChange={(e) => patchShipField('line1', e.target.value)}
+                        required
+                      />
+                    </label>
+                    <label>
+                      House number
+                      <input
+                        value={shipForm.houseNumber}
+                        onChange={(e) => patchShipField('houseNumber', e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Address line 2
+                      <input
+                        value={shipForm.line2}
+                        onChange={(e) => patchShipField('line2', e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      City / suburb
+                      <input
+                        value={shipForm.suburb}
+                        onChange={(e) => patchShipField('suburb', e.target.value)}
+                        required
+                      />
+                    </label>
+                    <label>
+                      Postcode
+                      <input
+                        value={shipForm.postcode}
+                        onChange={(e) => patchShipField('postcode', e.target.value)}
+                        required
+                      />
+                    </label>
+                    <label>
+                      Country
+                      <input value={shipForm.country} readOnly />
+                    </label>
+                    {ship.servicePointId || ship.servicePointName ? (
+                      <label className="span-2">
+                        Service point ID
+                        <input
+                          value={shipForm.servicePointId}
+                          onChange={(e) => patchShipField('servicePointId', e.target.value)}
+                        />
+                      </label>
+                    ) : null}
+                  </div>
+                  <div className="ship-edit-actions">
+                    <button type="submit" className="btn-primary" disabled={savingShip}>
+                      {savingShip ? 'Saving…' : 'Save address'}
+                    </button>
+                    {hasActiveLabel && (
+                      <span className="muted">An active label already used the previous address.</span>
+                    )}
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <p>
+                    {[ship.line1, ship.line2].filter(Boolean).join(', ') || '—'}
+                    {cityLine && (
+                      <>
+                        <br />
+                        {cityLine}
+                      </>
+                    )}
+                    {countryName && (
+                      <>
+                        <br />
+                        {countryName}
+                      </>
+                    )}
+                  </p>
+                  {(ship.method || ship.servicePointName) && (
+                    <dl className="ship-meta">
+                      {ship.method && (
+                        <div>
+                          <dt>Method</dt>
+                          <dd>{ship.methodLabel || ship.method}</dd>
+                        </div>
+                      )}
+                      {ship.servicePointName && (
+                        <div>
+                          <dt>Pickup</dt>
+                          <dd>{ship.servicePointName}</dd>
+                        </div>
+                      )}
+                    </dl>
                   )}
-                  {ship.servicePointName && (
-                    <div>
-                      <dt>Pickup</dt>
-                      <dd>{ship.servicePointName}</dd>
-                    </div>
-                  )}
-                </dl>
+                </>
               )}
+              {shipFlash && <p className="form-ok">{shipFlash}</p>}
             </div>
 
             <dl className="order-facts">
               <div>
                 <dt>Payment</dt>
                 <dd>{paymentLabel(order.payment_method)}</dd>
+              </div>
+              <div>
+                <dt>Affiliate</dt>
+                <dd>
+                  {order.affiliate_code ? (
+                    <>
+                      <code>{order.affiliate_code}</code>
+                      <CopyButton value={order.affiliate_code} />
+                    </>
+                  ) : (
+                    <span className="muted">None</span>
+                  )}
+                </dd>
               </div>
               <div>
                 <dt>Refunded</dt>
@@ -670,6 +900,19 @@ export default function OrderDetail() {
           if (!deleting) setConfirmDelete(false)
         }}
         onConfirm={deleteOrder}
+      />
+
+      <ConfirmDialog
+        open={confirmAddress}
+        busy={savingShip}
+        title="Update address with an active label?"
+        message="This order already has an active Sendcloud shipment. Saving only updates the order record — regenerate a label if the carrier needs the corrected address."
+        confirmLabel="Save address"
+        cancelLabel="Cancel"
+        onCancel={() => {
+          if (!savingShip) setConfirmAddress(false)
+        }}
+        onConfirm={persistShipAddress}
       />
     </div>
   )

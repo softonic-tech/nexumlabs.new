@@ -1,5 +1,6 @@
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { captureAffiliateRefFromLocation } from './lib/affiliate'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Landing from './pages/Landing'
@@ -35,7 +36,11 @@ import { LocaleProvider } from './i18n/LocaleContext'
 import FeedbackUI from './components/FeedbackUI'
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, search } = useLocation()
+
+  useEffect(() => {
+    captureAffiliateRefFromLocation(search)
+  }, [search])
 
   useLayoutEffect(() => {
     if (hash) {

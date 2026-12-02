@@ -16,5 +16,6 @@ server.listen(env.PORT, () => {
   console.log(`[backend] sendcloud: ${sendcloudEnabled() ? 'yes' : 'NO — set SENDCLOUD_PUBLIC_KEY + SENDCLOUD_SECRET_KEY'}`)
   console.log(`[backend] POST /api/payments/stripe/payment-intent`)
   console.log(`[backend] POST /payments/stripe/webhook`)
+  console.log(`[backend] POST /webhooks/sendcloud`)
   console.log(`[backend] POST /api/shipping/service-points`)
 })

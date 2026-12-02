@@ -4,8 +4,6 @@ import StatusLabel from '../components/StatusLabel'
 import { LoadingBlock } from '../components/ui'
 import { fmtMoney, ORDER_STATUSES, statusTone, supabase } from '../lib/supabase'
 
-const CHART_DAYS = 14
-
 const STATUS_COLOR = {
   'Awaiting payment': '#e0a24a',
   'Payment received': '#2b2fd9',
@@ -14,6 +12,8 @@ const STATUS_COLOR = {
   Delivered: '#1f7a45',
   Cancelled: '#d9756a',
 }
+
+const CANCELLED = new Set(['Cancelled', 'CANCELLED'])
 
 function slicePath(cx, cy, r, start, sweep) {
   const point = (deg) => {
@@ -36,14 +36,30 @@ function dayKey(date) {
   return `${y}-${m}-${d}`
 }
 
-function lastDays(count) {
+function toDateInput(date) {
+  return dayKey(date)
+}
+
+function startOfDay(date) {
+  const d = new Date(date)
+  d.setHours(0, 0, 0, 0)
+  return d
+}
+
+function endOfDay(date) {
+  const d = new Date(date)
+  d.setHours(23, 59, 59, 999)
+  return d
+}
+
+function daysInRange(fromStr, toStr) {
   const days = []
-  const start = new Date()
-  start.setHours(0, 0, 0, 0)
-  for (let i = count - 1; i >= 0; i -= 1) {
-    const date = new Date(start)
-    date.setDate(start.getDate() - i)
-    days.push(date)
+  const cursor = startOfDay(fromStr)
+  const end = startOfDay(toStr)
+  if (Number.isNaN(cursor.getTime()) || Number.isNaN(end.getTime()) || cursor > end) return days
+  while (cursor <= end) {
+    days.push(new Date(cursor))
+    cursor.setDate(cursor.getDate() + 1)
   }
   return days
 }
@@ -52,7 +68,30 @@ function shortDay(date) {
   return date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })
 }
 
+function defaultRange(daysBack = 13) {
+  const to = new Date()
+  to.setHours(0, 0, 0, 0)
+  const from = new Date(to)
+  from.setDate(to.getDate() - daysBack)
+  return { from: toDateInput(from), to: toDateInput(to) }
+}
+
+function monthRange() {
+  const now = new Date()
+  const from = new Date(now.getFullYear(), now.getMonth(), 1)
+  const to = new Date()
+  to.setHours(0, 0, 0, 0)
+  return { from: toDateInput(from), to: toDateInput(to) }
+}
+
+function isRevenueOrder(order) {
+  return !CANCELLED.has(order.status)
+}
+
 export default function Overview() {
+  const initial = defaultRange(29)
+  const [from, setFrom] = useState(initial.from)
+  const [to, setTo] = useState(initial.to)
   const [orders, setOrders] = useState([])
   const [productCount, setProductCount] = useState(0)
   const [userCount, setUserCount] = useState(0)
@@ -63,8 +102,22 @@ export default function Overview() {
   useEffect(() => {
     let alive = true
     ;(async () => {
+      setLoading(true)
+      setError('')
+
+      const rangeFrom = startOfDay(from)
+      const rangeTo = endOfDay(to)
+      const validRange = !Number.isNaN(rangeFrom.getTime()) && !Number.isNaN(rangeTo.getTime()) && rangeFrom <= rangeTo
+
+      let ordersQuery = supabase.from('orders').select('id, total, status, created_at')
+      if (validRange) {
+        ordersQuery = ordersQuery
+          .gte('created_at', rangeFrom.toISOString())
+          .lte('created_at', rangeTo.toISOString())
+      }
+
       const [ordersRes, productsRes, usersRes, recentRes] = await Promise.all([
-        supabase.from('orders').select('id, total, status, created_at'),
+        ordersQuery,
         supabase.from('products').select('id', { count: 'exact', head: true }),
         supabase.from('profiles').select('id', { count: 'exact', head: true }),
         supabase
@@ -92,13 +145,15 @@ export default function Overview() {
     return () => {
       alive = false
     }
-  }, [])
+  }, [from, to])
 
-  const days = useMemo(() => lastDays(CHART_DAYS), [])
+  const days = useMemo(() => daysInRange(from, to), [from, to])
+
+  const revenueOrders = useMemo(() => orders.filter(isRevenueOrder), [orders])
 
   const daily = useMemo(() => {
     const buckets = new Map(days.map((date) => [dayKey(date), { date, count: 0, total: 0 }]))
-    for (const order of orders) {
+    for (const order of revenueOrders) {
       if (!order.created_at) continue
       const key = dayKey(new Date(order.created_at))
       const bucket = buckets.get(key)
@@ -107,12 +162,12 @@ export default function Overview() {
       bucket.total += Number(order.total || 0)
     }
     return days.map((date) => buckets.get(dayKey(date)))
-  }, [days, orders])
+  }, [days, revenueOrders])
 
-  const maxDaily = Math.max(1, ...daily.map((day) => day.count))
+  const maxDailyRevenue = Math.max(1, ...daily.map((day) => day.total))
   const periodOrders = daily.reduce((sum, day) => sum + day.count, 0)
   const periodValue = daily.reduce((sum, day) => sum + day.total, 0)
-  const orderValue = orders.reduce((sum, order) => sum + Number(order.total || 0), 0)
+  const averageOrder = periodOrders > 0 ? periodValue / periodOrders : 0
 
   const byStatus = useMemo(() => {
     const counts = Object.fromEntries(ORDER_STATUSES.map((status) => [status, 0]))
@@ -131,6 +186,18 @@ export default function Overview() {
     return { status, count, start, sweep }
   })
 
+  const applyPreset = (preset) => {
+    if (preset === 'month') {
+      const range = monthRange()
+      setFrom(range.from)
+      setTo(range.to)
+      return
+    }
+    const range = defaultRange(preset - 1)
+    setFrom(range.from)
+    setTo(range.to)
+  }
+
   return (
     <div className="page overview-page">
       <header className="page-head">
@@ -141,6 +208,30 @@ export default function Overview() {
         </div>
       </header>
 
+      <div className="overview-range panel">
+        <div className="overview-range-fields">
+          <label>
+            From
+            <input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+          </label>
+          <label>
+            To
+            <input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+          </label>
+        </div>
+        <div className="status-chips" role="group" aria-label="Revenue period presets">
+          <button type="button" className="status-chip" onClick={() => applyPreset(7)}>
+            7 days
+          </button>
+          <button type="button" className="status-chip" onClick={() => applyPreset(30)}>
+            30 days
+          </button>
+          <button type="button" className="status-chip" onClick={() => applyPreset(90)}>
+            90 days
+          </button>
+        </div>
+      </div>
+
       {loading ? (
         <LoadingBlock label="Loading overview…" />
       ) : error ? (
@@ -148,11 +239,21 @@ export default function Overview() {
       ) : (
         <>
           <div className="overview-stats">
-            <Link to="/orders" className="stat-card overview-stat">
-              <span>Orders</span>
-              <strong>{orders.length}</strong>
-              <em>{fmtMoney(orderValue)} total</em>
-            </Link>
+            <div className="stat-card overview-stat">
+              <span>Orders in range</span>
+              <strong>{periodOrders}</strong>
+              <em>Excludes cancelled</em>
+            </div>
+            <div className="stat-card overview-stat">
+              <span>Revenue</span>
+              <strong>{fmtMoney(periodValue)}</strong>
+              <em>Net sales in this period (cancelled excluded)</em>
+            </div>
+            <div className="stat-card overview-stat">
+              <span>Average order</span>
+              <strong>{fmtMoney(averageOrder)}</strong>
+              <em>In selected range</em>
+            </div>
             <Link to="/products" className="stat-card overview-stat">
               <span>Products</span>
               <strong>{productCount}</strong>
@@ -168,29 +269,33 @@ export default function Overview() {
           <div className="overview-charts">
             <section className="panel">
               <div className="panel-head">
-                <h2>Orders · last {CHART_DAYS} days</h2>
+                <h2>Revenue by day</h2>
                 <span className="muted">
                   {periodOrders} orders · {fmtMoney(periodValue)}
                 </span>
               </div>
-              <div className="bar-chart" role="img" aria-label="Orders per day for the last 14 days">
-                {daily.map((day) => {
-                  const height = day.count === 0 ? 6 : Math.max(12, (day.count / maxDaily) * 100)
-                  return (
-                    <div key={dayKey(day.date)} className="bar-col">
-                      <span className="bar-value">{day.count || ''}</span>
-                      <div className="bar-track">
-                        <div
-                          className={`bar-fill${day.count === 0 ? ' is-empty' : ''}`}
-                          style={{ height: `${height}%` }}
-                          title={`${shortDay(day.date)}: ${day.count} orders, ${fmtMoney(day.total)}`}
-                        />
+              {daily.length === 0 ? (
+                <p className="muted">Pick a valid date range to see the chart.</p>
+              ) : (
+                <div className="bar-chart" role="img" aria-label="Revenue per day for the selected range">
+                  {daily.map((day) => {
+                    const height = day.total === 0 ? 6 : Math.max(12, (day.total / maxDailyRevenue) * 100)
+                    return (
+                      <div key={dayKey(day.date)} className="bar-col">
+                        <span className="bar-value">{day.total ? fmtMoney(day.total) : ''}</span>
+                        <div className="bar-track">
+                          <div
+                            className={`bar-fill${day.total === 0 ? ' is-empty' : ''}`}
+                            style={{ height: `${height}%` }}
+                            title={`${shortDay(day.date)}: ${day.count} orders, ${fmtMoney(day.total)}`}
+                          />
+                        </div>
+                        <span className="bar-label">{shortDay(day.date)}</span>
                       </div>
-                      <span className="bar-label">{shortDay(day.date)}</span>
-                    </div>
-                  )
-                })}
-              </div>
+                    )
+                  })}
+                </div>
+              )}
             </section>
 
             <section className="panel">
@@ -199,7 +304,7 @@ export default function Overview() {
                 <Link to="/orders">View all</Link>
               </div>
               {statusSlices.length === 0 ? (
-                <p className="muted">No orders yet. This fills in as soon as one is placed.</p>
+                <p className="muted">No orders in this range.</p>
               ) : (
                 <div className="status-pie">
                   <svg viewBox="0 0 160 160" role="img" aria-label="Orders by status">

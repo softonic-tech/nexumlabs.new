@@ -1,3 +1,24 @@
+export const DEFAULT_SHIPPING_RATES = [
+  {
+    id: 'pickup',
+    name: 'InPost pickup point',
+    eta: '3–5 days after dispatch',
+    price: 8.95,
+    deliveryType: 'SERVICE_POINT',
+    enabled: true,
+    carrierPreset: 'pickup',
+  },
+  {
+    id: 'ups',
+    name: 'UPS pickup point',
+    eta: '2–4 days after dispatch',
+    price: 19.99,
+    deliveryType: 'SERVICE_POINT',
+    enabled: true,
+    carrierPreset: 'ups',
+  },
+]
+
 export const DEFAULT_SETTINGS = {
   bank: {
     accountName: '',
@@ -10,6 +31,8 @@ export const DEFAULT_SETTINGS = {
   shipping: {
     freeThreshold: 150,
     freeBacThreshold: 300,
+    rates: structuredClone(DEFAULT_SHIPPING_RATES),
+    zones: [],
   },
   points: {
     perDollar: 2,
@@ -36,6 +59,35 @@ export const DEFAULT_SETTINGS = {
   },
 }
 
+function normalizeRates(rates) {
+  const source = Array.isArray(rates) && rates.length ? rates : DEFAULT_SHIPPING_RATES
+  return source.map((rate, index) => {
+    const preset =
+      rate.carrierPreset === 'ups' || rate.id === 'ups'
+        ? 'ups'
+        : rate.carrierPreset === 'pickup' || rate.id === 'pickup'
+          ? 'pickup'
+          : rate.carrierPreset === 'ups'
+            ? 'ups'
+            : 'pickup'
+    const id =
+      String(rate.id || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '') || `rate-${index + 1}`
+    return {
+      id,
+      name: String(rate.name || id).trim() || id,
+      eta: String(rate.eta || '').trim(),
+      price: Math.max(0, Number(rate.price) || 0),
+      deliveryType: rate.deliveryType === 'SERVICE_POINT' ? 'SERVICE_POINT' : 'SERVICE_POINT',
+      enabled: rate.enabled !== false,
+      carrierPreset: preset === 'ups' ? 'ups' : 'pickup',
+    }
+  })
+}
+
 export function mergeSettings(row) {
   if (!row) return structuredClone(DEFAULT_SETTINGS)
   return {
@@ -55,6 +107,8 @@ export function mergeSettings(row) {
         row.shipping?.freeBacThreshold ??
           DEFAULT_SETTINGS.shipping.freeBacThreshold,
       ),
+      rates: normalizeRates(row.shipping?.rates),
+      zones: Array.isArray(row.shipping?.zones) ? row.shipping.zones : [],
     },
     points: {
       ...DEFAULT_SETTINGS.points,

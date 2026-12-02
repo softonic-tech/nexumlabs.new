@@ -6,6 +6,7 @@ import { stripeEnabled } from './payments/stripe-service.js'
 import { stripeCheckoutRouter, stripeWebhookRouter } from './payments/routes.js'
 import { nestSyncRouter } from './services/nest-sync-routes.js'
 import { shippingRouter } from './shipping/routes.js'
+import { sendcloudWebhookRouter } from './shipping/sendcloud-webhook.js'
 import { adminRouter } from './admin/routes.js'
 import { sendcloudEnabled } from './shipping/sendcloud-client.js'
 
@@ -23,6 +24,9 @@ export function createApp() {
 
   // Stripe webhook MUST use the raw body (before express.json).
   app.use('/payments', stripeWebhookRouter)
+  // Sendcloud parcel status → Preparing / Shipped / Received
+  app.use('/webhooks/sendcloud', sendcloudWebhookRouter)
+  app.use('/api/webhooks/sendcloud', sendcloudWebhookRouter)
 
   const allowedOrigins = [
     ...new Set([
@@ -45,6 +49,13 @@ export function createApp() {
         return callback(null, false)
       },
       credentials: true,
+      allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'Idempotency-Key',
+        'X-Requested-With',
+      ],
+      exposedHeaders: ['x-labels-count', 'x-labels-skipped', 'Content-Disposition'],
     }),
   )
   app.use(express.json({ limit: '1mb' }))
@@ -67,6 +78,7 @@ export function createApp() {
       health: '/health',
       paymentIntent: 'POST /api/payments/stripe/payment-intent',
       webhook: 'POST /payments/stripe/webhook',
+      sendcloudWebhook: 'POST /webhooks/sendcloud',
       servicePoints: 'POST /api/shipping/service-points',
     })
   })

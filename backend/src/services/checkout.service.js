@@ -127,6 +127,7 @@ export async function createPaymentIntentOrder(body) {
     total: round2(body.total),
     points_earned: Math.max(0, Math.floor(body.points_redeemed ? 0 : body.subtotal || 0)),
     notes: body.customer_notes || '',
+    affiliate_code: String(body.affiliate_code || '').trim().toLowerCase(),
     ...(body.user_id ? { user_id: body.user_id } : {}),
   }
 

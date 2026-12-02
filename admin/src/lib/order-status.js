@@ -20,9 +20,11 @@ export const DASHBOARD_ORDER_STATUSES = [
     short: 'Mismatch',
     tone: 'danger',
   },
-  { code: 'FULFILLING', db: 'Processing', label: 'Fulfilling', short: 'Fulfilling', tone: 'info' },
+  // Maya / Sendcloud: label created → Preparing (DB: Processing)
+  { code: 'FULFILLING', db: 'Processing', label: 'Preparing', short: 'Preparing', tone: 'info' },
   { code: 'SHIPPED', db: 'Shipped', label: 'Shipped', short: 'Shipped', tone: 'ok' },
-  { code: 'DELIVERED', db: 'Delivered', label: 'Delivered', short: 'Delivered', tone: 'ok' },
+  // Pickup received / home delivered (DB: Delivered)
+  { code: 'DELIVERED', db: 'Delivered', label: 'Received', short: 'Received', tone: 'ok' },
   { code: 'CANCELLED', db: 'Cancelled', label: 'Cancelled', short: 'Cancelled', tone: 'danger' },
   { code: 'REFUNDED', db: 'REFUNDED', label: 'Refunded', short: 'Refunded', tone: 'danger' },
   {

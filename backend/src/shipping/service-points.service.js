@@ -56,7 +56,7 @@ function toPublicPoint(point) {
  * Same contract as nexumlabs: always 200 with a status the UI can render.
  */
 export async function searchServicePointsForRate({ rateId, countryCode, postalCode, city = null }) {
-  const rate = findShippingRate(rateId, env)
+  const rate = await findShippingRate(rateId, env)
   if (!rate) {
     const error = new Error('Shipping method not available')
     error.status = 404

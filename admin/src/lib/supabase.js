@@ -24,9 +24,9 @@ export const ORDER_STATUSES = [
 export const STATUS_SHORT = {
   'Awaiting payment': 'Awaiting',
   'Payment received': 'Paid',
-  Processing: 'Processing',
+  Processing: 'Preparing',
   Shipped: 'Shipped',
-  Delivered: 'Delivered',
+  Delivered: 'Received',
   Cancelled: 'Cancelled',
 }
 

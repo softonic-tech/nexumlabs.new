@@ -211,7 +211,7 @@ export async function handleOrderEmail(req, res, env = process.env) {
     const [orders, items, settings] = await Promise.all([
       supabaseGet(env, `orders?id=eq.${encodeURIComponent(orderId)}&select=*`),
       supabaseGet(env, `order_items?order_id=eq.${encodeURIComponent(orderId)}&select=*`),
-      supabaseGet(env, 'site_settings?id=eq.1&select=bank,contact'),
+      supabaseGet(env, 'site_settings?select=bank,contact&limit=1'),
     ])
 
     const order = orders?.[0]

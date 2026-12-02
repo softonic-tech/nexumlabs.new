@@ -33,7 +33,7 @@ export async function fetchPaymentDetails() {
   const { data, error } = await supabase
     .from('site_settings')
     .select('bank')
-    .eq('id', 1)
+    .limit(1)
     .maybeSingle()
 
   if (error || !data?.bank) return FALLBACK_PAYMENT
