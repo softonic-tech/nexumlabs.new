@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext'
 import { useCatalogue } from '../context/CatalogueContext'
 import { getAffiliateRef } from '../lib/affiliate'
 import {
+  bogoFreeQty,
   calculateTotals,
   fetchShipMethods,
   money,
@@ -22,8 +23,6 @@ import { buildStripePaymentIntentPayload, createStripePaymentIntent } from '../l
 import { formatServicePointLocality, formatServicePointStreet } from '../lib/shipping'
 import StripeElementsPay, { isStripeElementsConfigured } from '../components/StripeElementsPay'
 import ServicePointPicker from '../components/ServicePointPicker'
-import CartBacWaterUpsell from '../components/CartBacWaterUpsell'
-import CartDrawerSuggestion from '../components/CartDrawerSuggestion'
 import OrderDealsSummary from '../components/OrderDealsSummary'
 import { localizeCountries } from '../lib/eu-countries'
 import { useT } from '../i18n/LocaleContext'
@@ -394,15 +393,30 @@ export default function Checkout() {
           name: form.name.trim(),
           shipping,
           userId: user?.id || null,
-          items: items.map((i) => ({
-            id: i.id,
-            compound: i.compound,
-            size: i.size,
-            qty: i.qty,
-            price: i.price,
-            category: i.category || '',
-            categoryLabel: i.categoryLabel || '',
-          })),
+          items: items.flatMap((i) => {
+            const paid = {
+              id: i.id,
+              compound: i.compound,
+              size: i.size,
+              qty: i.qty,
+              price: i.price,
+              category: i.category || '',
+              categoryLabel: i.categoryLabel || '',
+              isFree: false,
+            }
+            const freeQty = bogoFreeQty(i.qty)
+            if (!freeQty) return [paid]
+            return [
+              paid,
+              {
+                ...paid,
+                id: `${i.id}-bogo`,
+                qty: freeQty,
+                price: 0,
+                isFree: true,
+              },
+            ]
+          }),
           totals,
           paymentMethod: 'stripe',
           paymentIntentId: intent.payment_intent_id,
@@ -458,12 +472,13 @@ export default function Checkout() {
           <section className="checkout-block">
             <h2>{flow.cartHeading}</h2>
             <ul className="checkout-lines">
-              {items.map((item) => {
+              {items.flatMap((item) => {
                 const volumePct = promoCode ? 0 : quantityVolumePercent(item.qty)
                 const unit = promoCode ? item.price : unitPriceWithVolume(item.price, item.qty)
                 const lineTotal = unit * item.qty
                 const listTotal = item.price * item.qty
-                return (
+                const freeQty = bogoFreeQty(item.qty)
+                const paidLine = (
                   <li key={item.id}>
                     <span className="summary-thumb">
                       <img src={item.image} alt="" width="56" height="84" loading="lazy" />
@@ -488,6 +503,23 @@ export default function Checkout() {
                     </span>
                   </li>
                 )
+                if (!freeQty) return [paidLine]
+                return [
+                  paidLine,
+                  <li key={`${item.id}-bogo`}>
+                    <span className="summary-thumb">
+                      <img src={item.image} alt="" width="56" height="84" loading="lazy" />
+                    </span>
+                    <span className="summary-info">
+                      <span className="summary-cat">{categoryLabels[item.category]}</span>
+                      <strong>{item.compound}</strong>
+                      <span>
+                        {item.size} · ×{freeQty}
+                      </span>
+                    </span>
+                    <span className="summary-price">{cart.free}</span>
+                  </li>,
+                ]
               })}
             </ul>
           </section>
@@ -636,12 +668,6 @@ export default function Checkout() {
         <aside className="checkout-summary">
           <h2>{formCopy.summaryHeading}</h2>
           <OrderDealsSummary items={items} totals={totals} className="order-deals--checkout" />
-          <CartDrawerSuggestion className="cart-suggest--checkout" />
-          <CartBacWaterUpsell
-            showHeading
-            className="bac-upsell--checkout"
-            radioName="bac-water-checkout"
-          />
           {promoCode ? (
             <div className="cart-promo-applied">
               <span>{t('cart.discount.applied', { code: promoCode })}</span>

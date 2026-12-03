@@ -79,6 +79,12 @@ export function quantityVolumePercent(qty) {
   return 0
 }
 
+/** One complimentary unit of the same product for each unit paid. */
+export function bogoFreeQty(paidQty) {
+  const n = Math.floor(Number(paidQty) || 0)
+  return n > 0 ? n : 0
+}
+
 export function unitPriceWithVolume(unitPrice, qty) {
   const pct = quantityVolumePercent(qty)
   const base = Number(unitPrice) || 0

@@ -672,7 +672,8 @@
       "qualified": "Gratis verzending"
     },
     "checkoutShort": "Afrekenen",
-    "promoBlackMonth": "Black Month 2×1 — koop 1, krijg 2 op geldige producten",
+    "promoBlackMonth": "1+1 gratis — hetzelfde product wordt gratis toegevoegd",
+    "free": "Gratis",
     "saving": "Je bespaart {amount}",
     "shippingTaxNote": "Verzending en belastingen worden bij het afrekenen berekend",
     "subtotal": "Subtotaal",

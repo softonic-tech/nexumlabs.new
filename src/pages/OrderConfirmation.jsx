@@ -190,7 +190,9 @@ export default function OrderConfirmation() {
                       {item.size} · ×{item.qty}
                     </span>
                   </span>
-                  <span className="summary-price">{money(item.price * item.qty)}</span>
+                  <span className="summary-price">
+                    {item.isFree ? t('cart.free') : money(item.price * item.qty)}
+                  </span>
                 </li>
               ))}
             </ul>

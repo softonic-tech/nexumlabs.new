@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { money, unitPriceWithVolume } from '../lib/pricing'
+import { bogoFreeQty, money, unitPriceWithVolume } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
 import ProductImage from './ProductImage'
-import CartBacWaterUpsell from './CartBacWaterUpsell'
 import CartDrawerProgress from './CartDrawerProgress'
-import CartDrawerSuggestion from './CartDrawerSuggestion'
 import { trackViewCart } from '../lib/data-layer'
 
 export default function CartDrawer() {
@@ -78,6 +76,9 @@ export default function CartDrawer() {
       promoCode ? item.price * item.qty : unitPriceWithVolume(item.price, item.qty) * item.qty,
     )
 
+  const freeCount = items.reduce((sum, item) => sum + bogoFreeQty(item.qty), 0)
+  const displayCount = totals.itemCount + freeCount
+
   return (
     <>
       <button
@@ -95,9 +96,9 @@ export default function CartDrawer() {
         <header className="cart-drawer__header">
           <h2 className="cart-drawer__title">
             {cart.yourCart}
-            {totals.itemCount > 0 ? (
-              <span className="cart-drawer__badge" aria-label={String(totals.itemCount)}>
-                {totals.itemCount}
+            {displayCount > 0 ? (
+              <span className="cart-drawer__badge" aria-label={String(displayCount)}>
+                {displayCount}
               </span>
             ) : null}
           </h2>
@@ -155,62 +156,83 @@ export default function CartDrawer() {
               <CartDrawerProgress totals={totals} />
 
               <ul className="cart-drawer__lines">
-                {items.map((item) => (
-                  <li className="cart-drawer-card" key={item.id}>
-                    <button
-                      type="button"
-                      className="cart-drawer-card__remove"
-                      aria-label={cart.remove}
-                      onClick={() => removeItem(item.id)}
-                    >
-                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                        <path
-                          d="M6 6l12 12M18 6 6 18"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </button>
-                    <div className="cart-drawer-card__media">
-                      <ProductImage
-                        src={item.image}
-                        alt=""
-                        width="80"
-                        height="110"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="cart-drawer-card__body">
-                      <strong className="cart-drawer-card__name">{item.compound}</strong>
-                      <span className="cart-drawer-card__size">{item.size}</span>
-                      <div className="qty-stepper cart-drawer-card__qty">
+                {items.map((item) => {
+                  const freeQty = bogoFreeQty(item.qty)
+                  return (
+                    <li key={item.id} className="cart-drawer__line-group">
+                      <article className="cart-drawer-card">
                         <button
                           type="button"
-                          aria-label={cart.decrease}
-                          disabled={item.qty <= 1}
-                          onClick={() => setQty(item.id, item.qty - 1)}
+                          className="cart-drawer-card__remove"
+                          aria-label={cart.remove}
+                          onClick={() => removeItem(item.id)}
                         >
-                          −
+                          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path
+                              d="M6 6l12 12M18 6 6 18"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                            />
+                          </svg>
                         </button>
-                        <span aria-live="polite">{item.qty}</span>
-                        <button
-                          type="button"
-                          aria-label={cart.increase}
-                          onClick={() => setQty(item.id, item.qty + 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                    <div className="cart-drawer-card__price">{lineTotal(item)}</div>
-                  </li>
-                ))}
+                        <div className="cart-drawer-card__media">
+                          <ProductImage
+                            src={item.image}
+                            alt=""
+                            width="80"
+                            height="110"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="cart-drawer-card__body">
+                          <strong className="cart-drawer-card__name">{item.compound}</strong>
+                          <span className="cart-drawer-card__size">{item.size}</span>
+                          <div className="qty-stepper cart-drawer-card__qty">
+                            <button
+                              type="button"
+                              aria-label={cart.decrease}
+                              disabled={item.qty <= 1}
+                              onClick={() => setQty(item.id, item.qty - 1)}
+                            >
+                              −
+                            </button>
+                            <span aria-live="polite">{item.qty}</span>
+                            <button
+                              type="button"
+                              aria-label={cart.increase}
+                              onClick={() => setQty(item.id, item.qty + 1)}
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                        <div className="cart-drawer-card__price">{lineTotal(item)}</div>
+                      </article>
+                      {freeQty > 0 ? (
+                        <article className="cart-drawer-card cart-drawer-card--free">
+                          <div className="cart-drawer-card__media">
+                            <ProductImage
+                              src={item.image}
+                              alt=""
+                              width="80"
+                              height="110"
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="cart-drawer-card__body">
+                            <strong className="cart-drawer-card__name">{item.compound}</strong>
+                            <span className="cart-drawer-card__size">{item.size}</span>
+                            <span className="cart-drawer-card__free-qty">×{freeQty}</span>
+                          </div>
+                          <div className="cart-drawer-card__price">{cart.free}</div>
+                        </article>
+                      ) : null}
+                    </li>
+                  )
+                })}
               </ul>
-
-              <CartDrawerSuggestion />
-              <CartBacWaterUpsell className="bac-upsell--cart-drawer" showHeading={false} />
             </div>
 
             <footer className="cart-foot cart-drawer__footer">

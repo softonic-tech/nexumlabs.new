@@ -685,7 +685,8 @@
     "checkout": "Proceed to checkout",
     "checkoutShort": "Checkout",
     "shippingTaxNote": "Shipping and taxes calculated at checkout",
-    "promoBlackMonth": "Black Month 2×1 — buy 1, get 2 on eligible products",
+    "promoBlackMonth": "Buy 1, get 1 free — the same product is added free",
+    "free": "Free",
     "saving": "Saving {amount}",
     "deals": {
       "heading": "Deals on your order",

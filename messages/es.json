@@ -672,7 +672,8 @@
       "qualified": "Envío gratis"
     },
     "checkoutShort": "Pagar",
-    "promoBlackMonth": "Black Month 2×1 — compra 1 y llévate 2 en productos elegibles",
+    "promoBlackMonth": "Compra 1 y llévate 1 gratis — el mismo producto se añade gratis",
+    "free": "Gratis",
     "saving": "Ahorras {amount}",
     "shippingTaxNote": "El envío y los impuestos se calculan al finalizar la compra",
     "subtotal": "Subtotal",
