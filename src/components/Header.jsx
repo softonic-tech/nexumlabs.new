@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext'
 import { useT } from '../i18n/LocaleContext'
 import { stripLocalePrefix } from '../i18n/locale-path'
 import { useLocalePath } from '../i18n/useLocalePath'
+import { bogoFreeQty } from '../lib/pricing'
 
 const logo = '/assets/logo.png'
 
@@ -19,7 +20,9 @@ export default function Header({ forceScrolled = false }) {
   const location = useLocation()
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { totals, openCart, justAdded } = useCart()
+  const { items, totals, openCart, justAdded } = useCart()
+  const cartCount =
+    totals.itemCount + items.reduce((sum, item) => sum + bogoFreeQty(item.qty), 0)
   const [searchOpen, setSearchOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
   const [drawerShopOpen, setDrawerShopOpen] = useState(false)
@@ -246,12 +249,12 @@ export default function Header({ forceScrolled = false }) {
             <button
               className={`icon-button cart-button${justAdded ? ' is-bumped' : ''}`}
               type="button"
-              aria-label={`${t('common.cart')} — ${totals.itemCount}`}
+              aria-label={`${t('common.cart')} — ${cartCount}`}
               title={t('common.cart')}
               onClick={openCart}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6" /><circle cx="9" cy="21" r="1" /><circle cx="18" cy="21" r="1" /></svg>
-              {totals.itemCount > 0 && <span className="cart-count">{totals.itemCount}</span>}
+              {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
             </button>
             <button
               className="icon-button menu-toggle"

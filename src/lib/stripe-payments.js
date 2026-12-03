@@ -3,6 +3,8 @@
  * Calls POST /api/payments/stripe/payment-intent on the Node backend.
  */
 
+import { bogoFreeQty } from './pricing'
+
 export async function createStripePaymentIntent(payload) {
   const res = await fetch('/api/payments/stripe/payment-intent', {
     method: 'POST',
@@ -67,15 +69,29 @@ export function buildStripePaymentIntentPayload({
     customer_notes: String(form.notes || '').trim(),
     affiliate_code: affiliateCode,
     user_id: userId,
-    items: items.map((item) => ({
-      product_id: String(item.dbId || item.id || ''),
-      name: item.compound || item.name,
-      dosage: item.size || '',
-      price: Number(item.price || 0),
-      quantity: Number(item.qty || item.quantity || 1),
-      is_free: false,
-      is_preorder: false,
-    })),
+    items: items.flatMap((item) => {
+      const paid = {
+        product_id: String(item.dbId || item.id || ''),
+        name: item.compound || item.name,
+        dosage: item.size || '',
+        price: Number(item.price || 0),
+        quantity: Number(item.qty || item.quantity || 1),
+        is_free: false,
+        is_preorder: false,
+      }
+      const freeQty = bogoFreeQty(item.qty || item.quantity)
+      if (!freeQty) return [paid]
+      return [
+        paid,
+        {
+          ...paid,
+          price: 0,
+          quantity: freeQty,
+          is_free: true,
+          name: paid.name,
+        },
+      ]
+    }),
     is_preorder: false,
   }
 }
