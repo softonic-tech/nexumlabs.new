@@ -20,6 +20,7 @@ import PdpOrderUpsell, { defaultBacSelection, findWipeProduct } from '../compone
 import PdpVolumeTierPicker from '../components/PdpVolumeTierPicker'
 import { VolumeAwarePrice } from '../components/VolumeDiscountOffer'
 import { groupProducts } from '../data/catalogue'
+import { isBacWaterProduct } from '../lib/bac-water-upsell'
 import { hasResolvableProductImage } from '../lib/product-image-guard'
 import { useReviews } from '../context/ReviewsContext'
 import ProductReviews from '../components/ProductReviews'
@@ -152,6 +153,7 @@ export default function ProductDetail() {
   }, [slug, products, variants])
 
   const product = variants.find((v) => v.id === selectedId) || variants[0]
+  const showBlackMonthPromo = product ? !isBacWaterProduct(product) : false
   const added = product && justAdded === product.id
 
   useEffect(() => {
@@ -316,7 +318,7 @@ export default function ProductDetail() {
                   <VolumeAwarePrice unitPrice={product.price} qty={qty} />
                 </p>
 
-                <PromoBanner className="promo-black-month--pdp" />
+                {showBlackMonthPromo ? <PromoBanner className="promo-black-month--pdp" /> : null}
 
                 {variants.length > 1 ? (
                   <section className="pdp-mobile-sizes" aria-labelledby="pdp-size-label-mobile">
@@ -397,7 +399,9 @@ export default function ProductDetail() {
                   <VolumeAwarePrice unitPrice={product.price} qty={qty} />
                   {product.lowStock ? <span className="pc-stock pc-low">{t('shop.lowStock')}</span> : null}
                 </div>
-                <PromoBanner className="promo-black-month--pdp-desktop" />
+                {showBlackMonthPromo ? (
+                  <PromoBanner className="promo-black-month--pdp-desktop" />
+                ) : null}
                 {bundleEligible ? (
                   <PdpBundleSave
                     unitPrice={product.price}

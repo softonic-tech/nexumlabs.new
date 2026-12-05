@@ -15,6 +15,7 @@ import {
   optionCodeForMethod,
   splitHouseNumber,
 } from '../shipping/sendcloud-options.js'
+import { applyBlackMonthToCheckout } from '../lib/black-month.js'
 
 function round2(n) {
   return Math.round(Number(n || 0) * 100) / 100
@@ -37,12 +38,20 @@ function generateOrderId() {
  * @returns {Promise<{ client_secret: string, payment_intent_id: string, order_number: string, order_id: string }>}
  */
 export async function createPaymentIntentOrder(body) {
-  const currency = body.currency || env.STRIPE_CURRENCY || 'eur'
+  const blackMonth = applyBlackMonthToCheckout(body)
+  const checkoutBody = {
+    ...body,
+    items: blackMonth.items,
+    subtotal: blackMonth.subtotal,
+    total: blackMonth.total,
+  }
+
+  const currency = checkoutBody.currency || env.STRIPE_CURRENCY || 'eur'
   const currencyRate = currencyRateFor(currency)
   const orderId = generateOrderId()
   const supabase = getSupabase()
 
-  const customerName = [body.customer_first_name, body.customer_last_name]
+  const customerName = [checkoutBody.customer_first_name, checkoutBody.customer_last_name]
     .filter(Boolean)
     .join(' ')
     .trim()
@@ -121,11 +130,11 @@ export async function createPaymentIntentOrder(body) {
     customer_name: customerName,
     customer_phone: body.customer_phone || '',
     shipping,
-    subtotal: round2(body.subtotal),
-    shipping_fee: round2(body.shipping_cost),
-    discount: round2(body.discount_amount || 0),
-    total: round2(body.total),
-    points_earned: Math.max(0, Math.floor(body.points_redeemed ? 0 : body.subtotal || 0)),
+    subtotal: round2(checkoutBody.subtotal),
+    shipping_fee: round2(checkoutBody.shipping_cost),
+    discount: round2(checkoutBody.discount_amount || 0),
+    total: round2(checkoutBody.total),
+    points_earned: Math.max(0, Math.floor(checkoutBody.points_redeemed ? 0 : checkoutBody.subtotal || 0)),
     notes: body.customer_notes || '',
     affiliate_code: String(body.affiliate_code || '').trim().toLowerCase(),
     ...(body.user_id ? { user_id: body.user_id } : {}),
@@ -137,7 +146,7 @@ export async function createPaymentIntentOrder(body) {
     throw badRequest(orderError.message, 'order_create_failed')
   }
 
-  const itemRows = (body.items || []).map((it) => ({
+  const itemRows = (checkoutBody.items || []).map((it) => ({
     order_id: orderId,
     product_id: it.product_id || null,
     name: it.name,

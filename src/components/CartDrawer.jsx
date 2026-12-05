@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { bogoFreeQty, money, unitPriceWithVolume } from '../lib/pricing'
+import { bogoFreeQtyForItem } from '../lib/black-month'
+import { money, unitPriceWithVolume } from '../lib/pricing'
 import { useT } from '../i18n/LocaleContext'
 import ProductImage from './ProductImage'
 import CartDrawerProgress from './CartDrawerProgress'
@@ -76,7 +77,7 @@ export default function CartDrawer() {
       promoCode ? item.price * item.qty : unitPriceWithVolume(item.price, item.qty) * item.qty,
     )
 
-  const freeCount = items.reduce((sum, item) => sum + bogoFreeQty(item.qty), 0)
+  const freeCount = items.reduce((sum, item) => sum + bogoFreeQtyForItem(item, item.qty), 0)
   const displayCount = totals.itemCount + freeCount
 
   return (
@@ -157,7 +158,7 @@ export default function CartDrawer() {
 
               <ul className="cart-drawer__lines">
                 {items.map((item) => {
-                  const freeQty = bogoFreeQty(item.qty)
+                  const freeQty = bogoFreeQtyForItem(item, item.qty)
                   return (
                     <li key={item.id} className="cart-drawer__line-group">
                       <article className="cart-drawer-card">

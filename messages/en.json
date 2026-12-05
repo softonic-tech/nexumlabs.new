@@ -515,7 +515,7 @@
     "productAbout": "About this compound",
     "pdpSizeLabel": "Vial size",
     "pdpPriceLabel": "Price",
-    "promoBlackMonth": "🎁 Black Month 2×1 — buy 1, get 2. The free unit is added to your basket automatically.",
+    "promoBlackMonth": "🎁 Black Month 2×1 — buy 1, get 2 on eligible peptides. BAC water is excluded.",
     "promoBlackMonthHome": {
       "enabled": true,
       "limitedOffer": "LIMITED OFFER",
@@ -685,7 +685,7 @@
     "checkout": "Proceed to checkout",
     "checkoutShort": "Checkout",
     "shippingTaxNote": "Shipping and taxes calculated at checkout",
-    "promoBlackMonth": "Buy 1, get 1 free — the same product is added free",
+    "promoBlackMonth": "Buy 1, get 1 free on eligible peptides (BAC water excluded)",
     "free": "Free",
     "saving": "Saving {amount}",
     "deals": {
