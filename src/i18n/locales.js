@@ -1,5 +1,5 @@
 export const LOCALES = ['en', 'es', 'fr', 'nl']
-export const DEFAULT_LOCALE = 'en'
+export const DEFAULT_LOCALE = 'fr'
 export const LOCALE_STORAGE_KEY = 'nexum_locale'
 
 /** Region prefix + flag for the language switcher (ISO-style codes, e.g. ES). */

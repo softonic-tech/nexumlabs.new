@@ -19,7 +19,7 @@ export function stripLocalePrefix(pathname = '') {
   return pathname || '/'
 }
 
-/** Prefix paths for shareable locale URLs (`/fr`, `/fr/shop`). English stays unprefixed. */
+/** Prefix paths for shareable locale URLs. Default locale (FR) stays unprefixed; `/en`, `/es`, `/nl` are prefixed. */
 export function localePath(path, locale) {
   const loc = isLocale(locale) ? locale : DEFAULT_LOCALE
   const raw = String(path || '/').trim()
