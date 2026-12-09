@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext'
 import { useT } from '../i18n/LocaleContext'
 import { stripLocalePrefix } from '../i18n/locale-path'
 import { useLocalePath } from '../i18n/useLocalePath'
-import { bogoFreeQty } from '../lib/pricing'
+import { bogoFreeQtyForItem } from '../lib/black-month'
 
 const logo = '/assets/logo.png'
 
@@ -22,7 +22,7 @@ export default function Header({ forceScrolled = false }) {
   const { user } = useAuth()
   const { items, totals, openCart, justAdded } = useCart()
   const cartCount =
-    totals.itemCount + items.reduce((sum, item) => sum + bogoFreeQty(item.qty), 0)
+    totals.itemCount + items.reduce((sum, item) => sum + bogoFreeQtyForItem(item, item.qty), 0)
   const [searchOpen, setSearchOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
   const [drawerShopOpen, setDrawerShopOpen] = useState(false)

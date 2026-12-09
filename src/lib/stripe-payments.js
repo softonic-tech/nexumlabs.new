@@ -3,7 +3,7 @@
  * Calls POST /api/payments/stripe/payment-intent on the Node backend.
  */
 
-import { bogoFreeQty } from './pricing'
+import { bogoFreeQtyForItem } from './black-month'
 
 export async function createStripePaymentIntent(payload) {
   const res = await fetch('/api/payments/stripe/payment-intent', {
@@ -79,7 +79,7 @@ export function buildStripePaymentIntentPayload({
         is_free: false,
         is_preorder: false,
       }
-      const freeQty = bogoFreeQty(item.qty || item.quantity)
+      const freeQty = bogoFreeQtyForItem(item, item.qty || item.quantity)
       if (!freeQty) return [paid]
       return [
         paid,

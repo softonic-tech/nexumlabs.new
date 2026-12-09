@@ -11,7 +11,6 @@ import { useAuth } from '../context/AuthContext'
 import { useCatalogue } from '../context/CatalogueContext'
 import { getAffiliateRef } from '../lib/affiliate'
 import {
-  bogoFreeQty,
   calculateTotals,
   fetchShipMethods,
   money,
@@ -24,6 +23,7 @@ import { formatServicePointLocality, formatServicePointStreet } from '../lib/shi
 import StripeElementsPay, { isStripeElementsConfigured } from '../components/StripeElementsPay'
 import ServicePointPicker from '../components/ServicePointPicker'
 import OrderDealsSummary from '../components/OrderDealsSummary'
+import { bogoFreeQtyForItem } from '../lib/black-month'
 import { localizeCountries } from '../lib/eu-countries'
 import { useT } from '../i18n/LocaleContext'
 
@@ -404,7 +404,7 @@ export default function Checkout() {
               categoryLabel: i.categoryLabel || '',
               isFree: false,
             }
-            const freeQty = bogoFreeQty(i.qty)
+            const freeQty = bogoFreeQtyForItem(i, i.qty)
             if (!freeQty) return [paid]
             return [
               paid,
@@ -477,7 +477,7 @@ export default function Checkout() {
                 const unit = promoCode ? item.price : unitPriceWithVolume(item.price, item.qty)
                 const lineTotal = unit * item.qty
                 const listTotal = item.price * item.qty
-                const freeQty = bogoFreeQty(item.qty)
+                const freeQty = bogoFreeQtyForItem(item, item.qty)
                 const paidLine = (
                   <li key={item.id}>
                     <span className="summary-thumb">

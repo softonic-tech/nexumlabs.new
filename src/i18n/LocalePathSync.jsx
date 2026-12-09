@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { isLocale } from './locales'
+import { DEFAULT_LOCALE, isLocale } from './locales'
 import { localeFromPathname, localePath, stripLocalePrefix } from './locale-path'
 import { useLocale } from './LocaleContext'
 
@@ -10,8 +10,8 @@ export function LocalePathSync() {
   const { locale, setLocale } = useLocale()
 
   useEffect(() => {
-    const fromPath = localeFromPathname(pathname)
-    if (fromPath && fromPath !== locale) setLocale(fromPath)
+    const fromPath = localeFromPathname(pathname) || DEFAULT_LOCALE
+    if (fromPath !== locale) setLocale(fromPath)
   }, [pathname, locale, setLocale])
 
   return null
