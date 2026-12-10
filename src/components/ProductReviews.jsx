@@ -78,10 +78,10 @@ export default function ProductReviews({ productId, compound = '', className = '
       return
     }
     setLoading(true)
-    const list = await fetchProductReviews(productId)
+    const list = await fetchProductReviews(productId, locale)
     setRows(list)
     setLoading(false)
-  }, [productId, configured])
+  }, [productId, configured, locale])
 
   useEffect(() => {
     loadReviews()
@@ -120,6 +120,7 @@ export default function ProductReviews({ productId, compound = '', className = '
       userName: name,
       rating,
       body,
+      locale,
     })
     setSubmitBusy(false)
     if (!result.ok) {

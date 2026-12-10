@@ -13,7 +13,17 @@ import {
   previewAutoStorefrontCount,
   previewShownCount,
 } from '../lib/storefront-review-count-preview'
+import { reviewBodyForLocale } from '../../../src/lib/review-locale.js'
 import { formatDate, formatRelative, supabase } from '../lib/supabase'
+
+const REVIEW_LOCALES = [
+  { code: 'fr', label: 'French' },
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Spanish' },
+  { code: 'nl', label: 'Dutch' },
+]
+
+const EMPTY_BODY_I18N = { fr: '', en: '', es: '', nl: '' }
 
 const EMPTY_DRAFT = {
   id: '',
@@ -21,7 +31,7 @@ const EMPTY_DRAFT = {
   user_id: '',
   user_name: '',
   rating: '5',
-  body: '',
+  body_i18n: { ...EMPTY_BODY_I18N },
 }
 
 export default function Reviews() {
@@ -113,9 +123,13 @@ export default function Reviews() {
       if (rating !== 'all' && String(r.rating) !== rating) return false
       if (!term) return true
       const pname = (products[r.product_id] || '').toLowerCase()
+      const i18nText =
+        r.body_i18n && typeof r.body_i18n === 'object'
+          ? Object.values(r.body_i18n).join(' ')
+          : r.body || ''
       return (
         (r.user_name || '').toLowerCase().includes(term) ||
-        (r.body || '').toLowerCase().includes(term) ||
+        i18nText.toLowerCase().includes(term) ||
         pname.includes(term) ||
         (r.product_id || '').toLowerCase().includes(term)
       )
@@ -175,13 +189,17 @@ export default function Reviews() {
   }
 
   const openEdit = (row) => {
+    const fromRow =
+      row.body_i18n && typeof row.body_i18n === 'object'
+        ? { ...EMPTY_BODY_I18N, ...row.body_i18n }
+        : { ...EMPTY_BODY_I18N, fr: row.body || '' }
     setDraft({
       id: row.id,
       product_id: row.product_id,
       user_id: row.user_id,
       user_name: row.user_name || '',
       rating: String(row.rating || 5),
-      body: row.body || '',
+      body_i18n: fromRow,
     })
     setEditorOpen(true)
   }
@@ -198,10 +216,19 @@ export default function Reviews() {
     const productId = draft.product_id.trim()
     const userId = draft.user_id.trim()
     const userName = draft.user_name.trim()
-    const body = draft.body.trim()
+    const bodyI18n = { ...EMPTY_BODY_I18N, ...draft.body_i18n }
+    for (const { code } of REVIEW_LOCALES) {
+      bodyI18n[code] = String(bodyI18n[code] || '').trim()
+    }
+    const primary =
+      bodyI18n.fr ||
+      bodyI18n.en ||
+      bodyI18n.es ||
+      bodyI18n.nl ||
+      ''
     const ratingNum = Math.min(5, Math.max(1, Number(draft.rating) || 5))
-    if (!productId || !userId || !userName || !body) {
-      setError('Product, reviewer, name, and review text are required.')
+    if (!productId || !userId || !userName || !primary) {
+      setError('Product, reviewer, name, and at least one localized review text are required.')
       return
     }
     setSaving(true)
@@ -213,7 +240,8 @@ export default function Reviews() {
         .update({
           user_name: userName,
           rating: ratingNum,
-          body,
+          body: primary,
+          body_i18n: bodyI18n,
         })
         .eq('id', draft.id))
     } else {
@@ -223,7 +251,8 @@ export default function Reviews() {
           user_id: userId,
           user_name: userName,
           rating: ratingNum,
-          body,
+          body: primary,
+          body_i18n: bodyI18n,
         },
         { onConflict: 'product_id,user_id' },
       ))
@@ -441,7 +470,9 @@ export default function Reviews() {
                     </button>
                   </div>
                 </div>
-                <p className="review-admin-body">{r.body || '—'}</p>
+                <p className="review-admin-body">
+                  {reviewBodyForLocale(r, 'fr') || '—'}
+                </p>
                 {r.order_id && (
                   <p className="muted tiny">
                     Order{' '}
@@ -530,15 +561,24 @@ export default function Reviews() {
                 onChange={(v) => setDraft((d) => ({ ...d, rating: v }))}
                 options={['5', '4', '3', '2', '1'].map((n) => ({ value: n, label: `${n} stars` }))}
               />
-              <label className="settings-field settings-field--full">
-                <span>Review text</span>
-                <textarea
-                  rows={5}
-                  value={draft.body}
-                  onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))}
-                  required
-                />
-              </label>
+              <div className="settings-field settings-field--full review-locale-fields">
+                <span>Review text by language</span>
+                {REVIEW_LOCALES.map(({ code, label }) => (
+                  <label key={code} className="settings-field">
+                    <span>{label} ({code})</span>
+                    <textarea
+                      rows={3}
+                      value={draft.body_i18n[code] || ''}
+                      onChange={(e) =>
+                        setDraft((d) => ({
+                          ...d,
+                          body_i18n: { ...d.body_i18n, [code]: e.target.value },
+                        }))
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
             </div>
             <div className="ship-edit-actions">
               <button type="button" className="btn-ghost" onClick={closeEditor} disabled={saving}>

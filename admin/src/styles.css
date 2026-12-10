@@ -849,6 +849,7 @@ a.btn-primary,a.btn-ghost,a.btn-danger{text-decoration:none}
 .review-display-panel .panel-title{margin:0 0 6px;font-size:1.05rem}
 .review-display-table input.review-display-input{max-width:7rem}
 .review-display-preview{display:block;margin-top:4px}
+.review-locale-fields{display:grid;gap:12px}
 .review-admin-body{margin:12px 0 0;line-height:1.55;color:var(--text)}
 .contact-request-card.is-new{
   border-color:rgba(43,47,217,.28);
