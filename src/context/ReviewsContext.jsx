@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import { fetchReviewSummaries, publicReviewSummary } from '../lib/reviews'
+import { applyReviewDisplayBoost } from '../lib/review-display-boost'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { REVIEW_LOAD_TEST_COUNT, loadTestSummary } from '../lib/review-load-test'
 
@@ -43,8 +44,10 @@ export function ReviewsProvider({ children }) {
   const getSummary = useCallback(
     (productId) => {
       if (!productId) return null
-      if (REVIEW_LOAD_TEST_COUNT) return publicReviewSummary(loadTestSummary(productId))
-      return publicReviewSummary(summaries[productId])
+      const hit = REVIEW_LOAD_TEST_COUNT
+        ? publicReviewSummary(loadTestSummary(productId))
+        : publicReviewSummary(summaries[productId])
+      return applyReviewDisplayBoost(productId, hit)
     },
     [summaries],
   )

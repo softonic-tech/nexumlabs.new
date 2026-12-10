@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useReviews } from '../context/ReviewsContext'
+import { applyReviewDisplayBoost } from '../lib/review-display-boost'
 import { fetchProductReviews, upsertProductReview } from '../lib/reviews'
 import { PREVIEW_REVIEWS } from '../lib/preview-reviews'
 import { useLocale, useT } from '../i18n/LocaleContext'
@@ -56,10 +57,10 @@ export default function ProductReviews({ productId, compound = '', className = '
     if (fromCtx?.count) return fromCtx
     if (!visibleRows.length) return null
     const sum = visibleRows.reduce((s, r) => s + (Number(r.rating) || 0), 0)
-    return {
+    return applyReviewDisplayBoost(productId, {
       count: visibleRows.length,
       avg: Math.round((sum / visibleRows.length) * 10) / 10,
-    }
+    })
   }, [getSummary, productId, rows.length, visibleRows])
 
   const displayAvg = summary?.avg ?? 0
