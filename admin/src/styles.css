@@ -844,6 +844,7 @@ a.btn-primary,a.btn-ghost,a.btn-danger{text-decoration:none}
 }
 .review-admin-top h3{margin:6px 0 4px;font-size:1.05rem}
 .review-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.review-editor .ship-edit-actions{justify-content:flex-end;margin-top:4px}
 .review-admin-body{margin:12px 0 0;line-height:1.55;color:var(--text)}
 .contact-request-card.is-new{
   border-color:rgba(43,47,217,.28);

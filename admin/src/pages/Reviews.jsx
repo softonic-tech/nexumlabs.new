@@ -211,7 +211,7 @@ export default function Reviews() {
           </p>
         </div>
         <div className="head-actions">
-          <button type="button" className="btn" onClick={openCreate} disabled={!productOptions.length}>
+          <button type="button" className="btn-primary" onClick={openCreate} disabled={!productOptions.length}>
             Add review
           </button>
           <button type="button" className="btn-ghost" onClick={load}>
@@ -408,11 +408,11 @@ export default function Reviews() {
                 />
               </label>
             </div>
-            <div className="modal-actions">
+            <div className="ship-edit-actions">
               <button type="button" className="btn-ghost" onClick={closeEditor} disabled={saving}>
                 Cancel
               </button>
-              <button type="submit" className="btn" disabled={saving}>
+              <button type="submit" className="btn-primary" disabled={saving}>
                 {saving ? 'Saving…' : draft.id ? 'Save changes' : 'Add review'}
               </button>
             </div>
