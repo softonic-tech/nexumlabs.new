@@ -2,15 +2,16 @@
  * FAQs + product copy — read-only from Supabase (faq_entry, product, product_translation).
  * No backend API required; uses the same publishable key as the catalogue.
  */
+import { DEFAULT_LOCALE } from '../i18n/locales'
 import { isSupabaseConfigured, supabasePublic } from './supabase'
 
 const FAQ_LOCALES = new Set(['en', 'es', 'fr', 'nl'])
 
 export function normalizeContentLocale(locale) {
-  const raw = String(locale || 'en')
+  const raw = String(locale || DEFAULT_LOCALE)
     .trim()
     .toLowerCase()
-  return FAQ_LOCALES.has(raw) ? raw : 'en'
+  return FAQ_LOCALES.has(raw) ? raw : DEFAULT_LOCALE
 }
 
 function mapFaqRows(rows) {
@@ -32,7 +33,17 @@ async function resolveProductUuid(slug) {
     console.warn('product slug lookup failed:', error.message)
     return null
   }
-  return data?.id ?? null
+  if (data?.id) return data.id
+  const { data: byId, error: idErr } = await supabasePublic
+    .from('product')
+    .select('id')
+    .eq('id', slug)
+    .maybeSingle()
+  if (idErr) {
+    console.warn('product id lookup failed:', idErr.message)
+    return null
+  }
+  return byId?.id ?? null
 }
 
 export async function fetchFaqByScopeFromSupabase(scope, locale) {
@@ -81,16 +92,13 @@ function pickTranslationDescription(rows, locale) {
   if (!Array.isArray(rows) || !rows.length) return ''
   const loc = normalizeContentLocale(locale)
   const byLocale = new Map(rows.map((row) => [row.locale, row.description]))
-  if (byLocale.has(loc)) {
-    const html = byLocale.get(loc)
-    return typeof html === 'string' ? html : ''
-  }
-  if (byLocale.has('es')) {
-    const html = byLocale.get('es')
-    return typeof html === 'string' ? html : ''
+  const order = [...new Set([loc, DEFAULT_LOCALE, 'en', 'es', 'nl'])]
+  for (const code of order) {
+    const html = byLocale.get(code)
+    if (typeof html === 'string' && html.trim()) return html.trim()
   }
   const first = rows.find((row) => typeof row.description === 'string' && row.description.trim())
-  return first?.description ?? ''
+  return first?.description?.trim() ?? ''
 }
 
 export async function fetchProductDescriptionFromSupabase(productSlug, locale) {

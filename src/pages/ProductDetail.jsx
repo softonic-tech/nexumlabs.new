@@ -9,6 +9,7 @@ import { useCatalogue } from '../context/CatalogueContext'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLocale, useT } from '../i18n/LocaleContext'
 import { fetchSupabaseProductDetail } from '../lib/product-detail'
+import { normalizeContentLocale } from '../lib/content-data'
 import { fetchProductDescriptionHtml } from '../lib/storefront-api'
 import { useProductFaqs } from '../hooks/useFaqEntries'
 import FaqAccordionList from '../components/FaqAccordionList'
@@ -118,7 +119,9 @@ export default function ProductDetail() {
     return { ...raw, variants: variantsWithImage, image: heroImage }
   }, [fromDb, fromCatalogue])
   const { items: productFaqs, loading: faqLoading } = useProductFaqs(slug)
-  const contentSource = translationHtml || detail?.htmlDescription || ''
+  const contentSource =
+    translationHtml ||
+    (normalizeContentLocale(locale) === 'en' ? detail?.htmlDescription || '' : '')
   const parsedTranslation = useMemo(
     () => parseProductTranslationHtml(contentSource),
     [contentSource],

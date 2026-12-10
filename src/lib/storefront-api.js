@@ -6,6 +6,7 @@ import {
   fetchProductDescriptionFromSupabase,
   fetchProductFaqsFromSupabase,
 } from './content-data.js'
+import { fetchProductDescriptionFromNexum } from './nexum-product-copy.js'
 
 export const FAQ_SCOPES = {
   page: 'faq.items',
@@ -25,6 +26,8 @@ export function fetchProductFaqs(productSlug, locale) {
   return fetchProductFaqsFromSupabase(productSlug, locale)
 }
 
-export function fetchProductDescriptionHtml(productSlug, locale) {
+export async function fetchProductDescriptionHtml(productSlug, locale) {
+  const nexum = await fetchProductDescriptionFromNexum(productSlug, locale)
+  if (nexum) return nexum
   return fetchProductDescriptionFromSupabase(productSlug, locale)
 }
