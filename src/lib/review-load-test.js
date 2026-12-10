@@ -4,7 +4,7 @@
  */
 export const REVIEW_LOAD_TEST_COUNT = import.meta.env.DEV
   ? Math.max(0, Math.floor(Number(import.meta.env.VITE_REVIEW_LOAD_TEST) || 0))
-  : 1000
+  : 0
 
 const RANDOM_EXTRA_MAX = 50
 

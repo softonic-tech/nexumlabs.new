@@ -11,9 +11,20 @@ import {
 } from '../components/ui'
 import { formatDate, formatRelative, supabase } from '../lib/supabase'
 
+const EMPTY_DRAFT = {
+  id: '',
+  product_id: '',
+  user_id: '',
+  user_name: '',
+  rating: '5',
+  body: '',
+}
+
 export default function Reviews() {
   const [reviews, setReviews] = useState([])
   const [products, setProducts] = useState({})
+  const [productOptions, setProductOptions] = useState([])
+  const [personas, setPersonas] = useState([])
   const [q, setQ] = useState('')
   const [rating, setRating] = useState('all')
   const [loading, setLoading] = useState(true)
@@ -21,6 +32,9 @@ export default function Reviews() {
   const [busyId, setBusyId] = useState('')
   const [pendingDelete, setPendingDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [editorOpen, setEditorOpen] = useState(false)
+  const [draft, setDraft] = useState(EMPTY_DRAFT)
+  const [saving, setSaving] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -31,7 +45,7 @@ export default function Reviews() {
           .from('reviews')
           .select('*')
           .order('created_at', { ascending: false }),
-        supabase.from('products').select('id, name'),
+        supabase.from('products').select('id, name').eq('active', true).order('name'),
       ])
     if (rErr || pErr) {
       setError(rErr?.message || pErr?.message)
@@ -44,7 +58,28 @@ export default function Reviews() {
       map[p.id] = p.name
     })
     setProducts(map)
+    setProductOptions((prods || []).map((p) => ({ value: p.id, label: `${p.name} (${p.id})` })))
     setReviews(rows || [])
+
+    const { data: profileRows } = await supabase
+      .from('profiles')
+      .select('id, full_name, email')
+      .or('email.ilike.seed.reviewer%,email.ilike.%@nexumlabs.invalid')
+      .order('full_name')
+
+    const fromReviews = new Map()
+    for (const row of rows || []) {
+      if (row.user_id && !fromReviews.has(row.user_id)) {
+        fromReviews.set(row.user_id, {
+          id: row.user_id,
+          full_name: row.user_name || 'Customer',
+        })
+      }
+    }
+    for (const p of profileRows || []) {
+      fromReviews.set(p.id, { id: p.id, full_name: p.full_name || p.email })
+    }
+    setPersonas([...fromReviews.values()])
     setLoading(false)
   }
 
@@ -72,6 +107,79 @@ export default function Reviews() {
       ? 0
       : reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length
 
+  const openCreate = () => {
+    setDraft({
+      ...EMPTY_DRAFT,
+      product_id: productOptions[0]?.value || '',
+      user_id: personas[0]?.id || '',
+      user_name: personas[0]?.full_name || '',
+    })
+    setEditorOpen(true)
+  }
+
+  const openEdit = (row) => {
+    setDraft({
+      id: row.id,
+      product_id: row.product_id,
+      user_id: row.user_id,
+      user_name: row.user_name || '',
+      rating: String(row.rating || 5),
+      body: row.body || '',
+    })
+    setEditorOpen(true)
+  }
+
+  const closeEditor = () => {
+    if (saving) return
+    setEditorOpen(false)
+    setDraft(EMPTY_DRAFT)
+  }
+
+  const saveDraft = async (e) => {
+    e.preventDefault()
+    if (saving) return
+    const productId = draft.product_id.trim()
+    const userId = draft.user_id.trim()
+    const userName = draft.user_name.trim()
+    const body = draft.body.trim()
+    const ratingNum = Math.min(5, Math.max(1, Number(draft.rating) || 5))
+    if (!productId || !userId || !userName || !body) {
+      setError('Product, reviewer, name, and review text are required.')
+      return
+    }
+    setSaving(true)
+    setError('')
+    let err
+    if (draft.id) {
+      ;({ error: err } = await supabase
+        .from('reviews')
+        .update({
+          user_name: userName,
+          rating: ratingNum,
+          body,
+        })
+        .eq('id', draft.id))
+    } else {
+      ;({ error: err } = await supabase.from('reviews').upsert(
+        {
+          product_id: productId,
+          user_id: userId,
+          user_name: userName,
+          rating: ratingNum,
+          body,
+        },
+        { onConflict: 'product_id,user_id' },
+      ))
+    }
+    setSaving(false)
+    if (err) {
+      setError(err.message)
+      return
+    }
+    closeEditor()
+    await load()
+  }
+
   const remove = async () => {
     if (!pendingDelete || deleting) return
     setDeleting(true)
@@ -98,10 +206,14 @@ export default function Reviews() {
           <p className="kicker">Feedback</p>
           <h1>Reviews</h1>
           <p className="page-sub">
-            Moderate customer reviews shown on the storefront.
+            Edit storefront reviews stored in Supabase. Run{' '}
+            <code>npm run seed:reviews</code> to seed demo reviews.
           </p>
         </div>
         <div className="head-actions">
+          <button type="button" className="btn" onClick={openCreate} disabled={!productOptions.length}>
+            Add review
+          </button>
           <button type="button" className="btn-ghost" onClick={load}>
             Refresh
           </button>
@@ -154,7 +266,7 @@ export default function Reviews() {
             title="No reviews match"
             body={
               reviews.length === 0
-                ? 'Reviews appear after customers leave feedback on purchased products.'
+                ? 'Seed reviews with npm run seed:reviews, or add one above.'
                 : 'Try another rating filter or clear search.'
             }
           />
@@ -174,6 +286,13 @@ export default function Reviews() {
                     </p>
                   </div>
                   <div className="review-admin-actions">
+                    <button
+                      type="button"
+                      className="btn-ghost btn-sm"
+                      onClick={() => openEdit(r)}
+                    >
+                      Edit
+                    </button>
                     <Link
                       className="btn-ghost btn-sm"
                       to={`/products/${r.product_id}`}
@@ -220,6 +339,86 @@ export default function Reviews() {
         }}
         onConfirm={remove}
       />
+
+      {editorOpen ? (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={closeEditor}
+        >
+          <form
+            className="modal-card modal-wide review-editor"
+            onSubmit={saveDraft}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="review-editor-title">{draft.id ? 'Edit review' : 'Add review'}</h2>
+            <div className="form-grid">
+              {!draft.id ? (
+                <>
+                  <SelectField
+                    label="Product"
+                    value={draft.product_id}
+                    onChange={(v) => setDraft((d) => ({ ...d, product_id: v }))}
+                    options={productOptions}
+                  />
+                  <SelectField
+                    label="Reviewer account"
+                    value={draft.user_id}
+                    onChange={(v) => {
+                      const persona = personas.find((p) => p.id === v)
+                      setDraft((d) => ({
+                        ...d,
+                        user_id: v,
+                        user_name: persona?.full_name || d.user_name,
+                      }))
+                    }}
+                    options={personas.map((p) => ({
+                      value: p.id,
+                      label: p.full_name,
+                    }))}
+                    placeholder="Choose reviewer"
+                  />
+                </>
+              ) : (
+                <p className="muted">
+                  Product: <strong>{products[draft.product_id] || draft.product_id}</strong>
+                </p>
+              )}
+              <label className="settings-field">
+                <span>Display name</span>
+                <input
+                  value={draft.user_name}
+                  onChange={(e) => setDraft((d) => ({ ...d, user_name: e.target.value }))}
+                  required
+                />
+              </label>
+              <SelectField
+                label="Rating"
+                value={draft.rating}
+                onChange={(v) => setDraft((d) => ({ ...d, rating: v }))}
+                options={['5', '4', '3', '2', '1'].map((n) => ({ value: n, label: `${n} stars` }))}
+              />
+              <label className="settings-field settings-field--full">
+                <span>Review text</span>
+                <textarea
+                  rows={5}
+                  value={draft.body}
+                  onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))}
+                  required
+                />
+              </label>
+            </div>
+            <div className="modal-actions">
+              <button type="button" className="btn-ghost" onClick={closeEditor} disabled={saving}>
+                Cancel
+              </button>
+              <button type="submit" className="btn" disabled={saving}>
+                {saving ? 'Saving…' : draft.id ? 'Save changes' : 'Add review'}
+              </button>
+            </div>
+          </form>
+        </div>
+      ) : null}
     </div>
   )
 }

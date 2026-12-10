@@ -46,6 +46,13 @@ const REVIEWERS = [
   { email: 'seed.reviewer6@nexumlabs.invalid', name: 'Ana G.' },
   { email: 'seed.reviewer7@nexumlabs.invalid', name: 'Thomas W.' },
   { email: 'seed.reviewer8@nexumlabs.invalid', name: 'Claire D.' },
+  { email: 'seed.reviewer9@nexumlabs.invalid', name: 'Jonas K.' },
+  { email: 'seed.reviewer10@nexumlabs.invalid', name: 'Inès M.' },
+  { email: 'seed.reviewer11@nexumlabs.invalid', name: 'Matteo F.' },
+  { email: 'seed.reviewer12@nexumlabs.invalid', name: 'Sara P.' },
+  { email: 'seed.reviewer13@nexumlabs.invalid', name: 'Daan V.' },
+  { email: 'seed.reviewer14@nexumlabs.invalid', name: 'Lea S.' },
+  { email: 'seed.reviewer15@nexumlabs.invalid', name: 'Hugo B.' },
 ]
 
 /** @param {string} key */
@@ -62,10 +69,10 @@ const SHORT_REVIEWS = [
   'Fast EU delivery.',
   'Well packed. No issues.',
   'Exactly as listed.',
-  'Quick dispatch.',
-  'Sealed tight.',
+  'Quick dispatch and tracking was accurate.',
+  'Sealed tight, lot code matched the COA.',
   'Would order again.',
-  'Smooth checkout.',
+  'Smooth checkout, arrived in four days.',
   'Tracking was spot on.',
   'Clean label.',
   'Arrived on time.',
@@ -74,11 +81,11 @@ const SHORT_REVIEWS = [
   'Happy with quality.',
   'No complaints.',
   'Solid supplier.',
-  'Vial looked great.',
+  'Vial looked great, cold pack still cool on arrival.',
   'Easy to reorder.',
   'Good comms.',
   'Professional service.',
-  'Matched the photos.',
+  'Took a bit longer than expected but everything was in order.',
 ]
 
 function reviewBody(_productName, variant) {
@@ -188,7 +195,7 @@ function pickReviewers(productId, count) {
 
 let upserted = 0
 for (const product of products) {
-  const reviewCount = 2 + (hashSeed(product.id) % 2)
+  const reviewCount = Math.min(12, 8 + (hashSeed(product.id) % 5))
   const slots = pickReviewers(product.id, reviewCount)
   for (let slot = 0; slot < slots.length; slot += 1) {
     const reviewer = slots[slot]

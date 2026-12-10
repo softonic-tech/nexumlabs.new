@@ -42,7 +42,8 @@ export default function ProductReviews({ productId, compound = '', className = '
 
   const [shown, setShown] = useState(REVIEWS_PAGE_SIZE)
 
-  const visibleRows = !loading && rows.length === 0 ? PREVIEW_REVIEWS : rows
+  const visibleRows =
+    !loading && rows.length === 0 && !configured ? PREVIEW_REVIEWS : rows
   const pageRows = visibleRows.slice(0, shown)
   const remaining = visibleRows.length - pageRows.length
 

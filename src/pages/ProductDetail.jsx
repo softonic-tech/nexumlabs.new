@@ -27,7 +27,6 @@ import ProductReviews from '../components/ProductReviews'
 import PdpCommerceHead from '../components/PdpCommerceHead'
 import PdpBundleSave from '../components/PdpBundleSave'
 import PdpCertificateCta from '../components/PdpCertificateCta'
-import { PREVIEW_REVIEW_SUMMARY } from '../lib/preview-reviews'
 import { trackViewItem } from '../lib/data-layer'
 
 export default function ProductDetail() {
@@ -36,7 +35,7 @@ export default function ProductDetail() {
   const { locale } = useLocale()
   const { addItem, justAdded } = useCart()
   const { products, loading: catalogueLoading, findProduct } = useCatalogue()
-  const { getSummary, summaries, loading: reviewsLoading } = useReviews()
+  const { getSummary } = useReviews()
 
   const [fromDb, setFromDb] = useState(null)
   const [dbLoading, setDbLoading] = useState(true)
@@ -128,7 +127,7 @@ export default function ProductDetail() {
 
   const variants = detail?.variants || []
   const [selectedId, setSelectedId] = useState('')
-  const [qty, setQty] = useState(3)
+  const [qty, setQty] = useState(1)
   const [bacUpsellId, setBacUpsellId] = useState('none')
   const [wipesChecked, setWipesChecked] = useState(false)
 
@@ -141,7 +140,7 @@ export default function ProductDetail() {
   const wipeProduct = useMemo(() => findWipeProduct(products), [products])
 
   useEffect(() => {
-    setQty(3)
+    setQty(1)
     setWipesChecked(false)
   }, [slug])
 
@@ -201,7 +200,7 @@ export default function ProductDetail() {
     if (wipesChecked && wipeProduct && findProduct(wipeProduct.id)) {
       addItem(wipeProduct.id, 1)
     }
-    setQty(3)
+    setQty(1)
     setBacUpsellId(defaultBacSelection(products, product.id))
     setWipesChecked(false)
   }
@@ -226,10 +225,7 @@ export default function ProductDetail() {
   )
   const showProductFaq = productFaqs.length > 0 || faqLoading
   const reviewProductId = product?.dbId || detail.slug
-  const storedSummary = reviewProductId ? summaries[reviewProductId] : null
-  const reviewSummary =
-    getSummary(reviewProductId) ||
-    (!reviewsLoading && !storedSummary ? PREVIEW_REVIEW_SUMMARY : null)
+  const reviewSummary = getSummary(reviewProductId)
   const showLiveReviews = Boolean(reviewProductId)
   const showSheet =
     hasSpecsPanel ||
