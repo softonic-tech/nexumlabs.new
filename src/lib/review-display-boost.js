@@ -35,7 +35,7 @@ function boostSpread() {
 }
 
 /** @param {string} productId @param {number} actualCount */
-export function displayReviewCount(productId, actualCount) {
+export function autoDisplayReviewCount(productId, actualCount) {
   const actual = Math.max(0, Math.floor(Number(actualCount) || 0))
   if (!actual || !productId || !isReviewDisplayBoostEnabled()) return actual
   const min = boostMin()
@@ -47,11 +47,28 @@ export function displayReviewCount(productId, actualCount) {
 
 /**
  * @param {string} productId
- * @param {{ count: number, avg: number } | null | undefined} summary
+ * @param {number} actualCount
+ * @param {Record<string, number | null | undefined>} [overrides]
  */
-export function applyReviewDisplayBoost(productId, summary) {
+export function displayReviewCount(productId, actualCount, overrides = {}) {
+  const actual = Math.max(0, Math.floor(Number(actualCount) || 0))
+  if (!actual || !productId) return actual
+  const override = overrides[productId]
+  if (override != null && Number.isFinite(Number(override))) {
+    const n = Math.floor(Number(override))
+    if (n > 0) return Math.max(actual, n)
+  }
+  return autoDisplayReviewCount(productId, actual)
+}
+
+/**
+ * @param {string} productId
+ * @param {{ count: number, avg: number } | null | undefined} summary
+ * @param {Record<string, number | null | undefined>} [overrides]
+ */
+export function applyReviewDisplayBoost(productId, summary, overrides = {}) {
   if (!summary?.count) return summary ?? null
-  const count = displayReviewCount(productId, summary.count)
+  const count = displayReviewCount(productId, summary.count, overrides)
   if (count === summary.count) return summary
   return { ...summary, count }
 }

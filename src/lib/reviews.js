@@ -42,6 +42,26 @@ export async function fetchReviewSummaries() {
   return out
 }
 
+/** @returns {Promise<Record<string, number>>} */
+export async function fetchReviewDisplayCountOverrides() {
+  if (!isSupabaseConfigured || !supabasePublic) return {}
+
+  const { data, error } = await supabasePublic
+    .from('products')
+    .select('id, display_review_count')
+    .not('display_review_count', 'is', null)
+
+  if (error || !data?.length) return {}
+
+  /** @type {Record<string, number>} */
+  const out = {}
+  for (const row of data) {
+    const n = Math.floor(Number(row.display_review_count))
+    if (row.id && Number.isFinite(n) && n > 0) out[row.id] = n
+  }
+  return out
+}
+
 /** @returns {Promise<Array<{ id: string, user_name: string, rating: number, body: string, created_at: string, user_id: string }>>} */
 export async function fetchProductReviews(productId) {
   if (REVIEW_LOAD_TEST_COUNT && productId) {

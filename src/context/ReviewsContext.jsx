@@ -6,7 +6,11 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { fetchReviewSummaries, publicReviewSummary } from '../lib/reviews'
+import {
+  fetchReviewDisplayCountOverrides,
+  fetchReviewSummaries,
+  publicReviewSummary,
+} from '../lib/reviews'
 import { applyReviewDisplayBoost } from '../lib/review-display-boost'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { REVIEW_LOAD_TEST_COUNT, loadTestSummary } from '../lib/review-load-test'
@@ -15,6 +19,7 @@ const ReviewsContext = createContext(null)
 
 export function ReviewsProvider({ children }) {
   const [summaries, setSummaries] = useState({})
+  const [displayCountOverrides, setDisplayCountOverrides] = useState({})
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [error, setError] = useState('')
 
@@ -27,8 +32,12 @@ export function ReviewsProvider({ children }) {
     setLoading(true)
     setError('')
     try {
-      const next = await fetchReviewSummaries()
+      const [next, overrides] = await Promise.all([
+        fetchReviewSummaries(),
+        fetchReviewDisplayCountOverrides(),
+      ])
       setSummaries(next)
+      setDisplayCountOverrides(overrides)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
       setSummaries({})
@@ -47,9 +56,9 @@ export function ReviewsProvider({ children }) {
       const hit = REVIEW_LOAD_TEST_COUNT
         ? publicReviewSummary(loadTestSummary(productId))
         : publicReviewSummary(summaries[productId])
-      return applyReviewDisplayBoost(productId, hit)
+      return applyReviewDisplayBoost(productId, hit, displayCountOverrides)
     },
-    [summaries],
+    [summaries, displayCountOverrides],
   )
 
   const value = useMemo(
@@ -60,8 +69,9 @@ export function ReviewsProvider({ children }) {
       configured: isSupabaseConfigured,
       reload,
       getSummary,
+      displayCountOverrides,
     }),
-    [summaries, loading, error, reload, getSummary],
+    [summaries, loading, error, reload, getSummary, displayCountOverrides],
   )
 
   return (

@@ -31,7 +31,8 @@ export default function ProductReviews({ productId, compound = '', className = '
   const { locale } = useLocale()
   const copy = t('shop.reviews')
   const { user, profile } = useAuth()
-  const { configured, getSummary, reload: reloadSummaries } = useReviews()
+  const { configured, getSummary, reload: reloadSummaries, displayCountOverrides } =
+    useReviews()
 
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
@@ -57,11 +58,15 @@ export default function ProductReviews({ productId, compound = '', className = '
     if (fromCtx?.count) return fromCtx
     if (!visibleRows.length) return null
     const sum = visibleRows.reduce((s, r) => s + (Number(r.rating) || 0), 0)
-    return applyReviewDisplayBoost(productId, {
-      count: visibleRows.length,
-      avg: Math.round((sum / visibleRows.length) * 10) / 10,
-    })
-  }, [getSummary, productId, rows.length, visibleRows])
+    return applyReviewDisplayBoost(
+      productId,
+      {
+        count: visibleRows.length,
+        avg: Math.round((sum / visibleRows.length) * 10) / 10,
+      },
+      displayCountOverrides,
+    )
+  }, [getSummary, productId, rows.length, visibleRows, displayCountOverrides])
 
   const displayAvg = summary?.avg ?? 0
   const displayCount = summary?.count ?? 0

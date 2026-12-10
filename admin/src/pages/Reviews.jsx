@@ -9,6 +9,10 @@ import {
   SelectField,
   Stars,
 } from '../components/ui'
+import {
+  previewAutoStorefrontCount,
+  previewShownCount,
+} from '../lib/storefront-review-count-preview'
 import { formatDate, formatRelative, supabase } from '../lib/supabase'
 
 const EMPTY_DRAFT = {
@@ -35,6 +39,9 @@ export default function Reviews() {
   const [editorOpen, setEditorOpen] = useState(false)
   const [draft, setDraft] = useState(EMPTY_DRAFT)
   const [saving, setSaving] = useState(false)
+  const [catalogProducts, setCatalogProducts] = useState([])
+  const [displayDrafts, setDisplayDrafts] = useState({})
+  const [displaySavingId, setDisplaySavingId] = useState('')
 
   const load = async () => {
     setLoading(true)
@@ -45,7 +52,11 @@ export default function Reviews() {
           .from('reviews')
           .select('*')
           .order('created_at', { ascending: false }),
-        supabase.from('products').select('id, name').eq('active', true).order('name'),
+        supabase
+          .from('products')
+          .select('id, name, display_review_count')
+          .eq('active', true)
+          .order('name'),
       ])
     if (rErr || pErr) {
       setError(rErr?.message || pErr?.message)
@@ -59,6 +70,15 @@ export default function Reviews() {
     })
     setProducts(map)
     setProductOptions((prods || []).map((p) => ({ value: p.id, label: `${p.name} (${p.id})` })))
+    setCatalogProducts(prods || [])
+    setDisplayDrafts(
+      Object.fromEntries(
+        (prods || []).map((p) => [
+          p.id,
+          p.display_review_count != null ? String(p.display_review_count) : '',
+        ]),
+      ),
+    )
     setReviews(rows || [])
 
     const { data: profileRows } = await supabase
@@ -106,6 +126,43 @@ export default function Reviews() {
     reviews.length === 0
       ? 0
       : reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length
+
+  const realReviewCounts = useMemo(() => {
+    const m = {}
+    for (const r of reviews) {
+      const id = r.product_id
+      if (id) m[id] = (m[id] || 0) + 1
+    }
+    return m
+  }, [reviews])
+
+  const saveDisplayCount = async (productId) => {
+    if (displaySavingId) return
+    const raw = String(displayDrafts[productId] ?? '').trim()
+    let value = null
+    if (raw !== '') {
+      const n = Math.floor(Number(raw))
+      if (!Number.isFinite(n) || n < 1) {
+        setError('Display count must be a positive number, or empty for automatic.')
+        return
+      }
+      value = n
+    }
+    setDisplaySavingId(productId)
+    setError('')
+    const { error: err } = await supabase
+      .from('products')
+      .update({ display_review_count: value })
+      .eq('id', productId)
+    setDisplaySavingId('')
+    if (err) {
+      setError(err.message)
+      return
+    }
+    setCatalogProducts((prev) =>
+      prev.map((p) => (p.id === productId ? { ...p, display_review_count: value } : p)),
+    )
+  }
 
   const openCreate = () => {
     setDraft({
@@ -206,8 +263,8 @@ export default function Reviews() {
           <p className="kicker">Feedback</p>
           <h1>Reviews</h1>
           <p className="page-sub">
-            Edit storefront reviews stored in Supabase. Run{' '}
-            <code>npm run seed:reviews</code> to seed demo reviews.
+            Edit review text and the storefront-only total shoppers see (not extra DB rows).
+            Run <code>npm run seed:reviews</code> to seed demo reviews.
           </p>
         </div>
         <div className="head-actions">
@@ -234,6 +291,81 @@ export default function Reviews() {
           <strong>{filtered.length}</strong>
         </article>
       </div>
+
+      <section className="panel review-display-panel">
+        <h2 className="panel-title">Storefront review totals</h2>
+        <p className="panel-help">
+          Shoppers see this number on product cards and PDP headers. Listed reviews below stay
+          real. Leave blank for automatic ~1000–1499 per product.
+        </p>
+        {catalogProducts.length === 0 ? (
+          <p className="muted">No active products.</p>
+        ) : (
+          <div className="table-wrap">
+            <table className="data-table review-display-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Real reviews</th>
+                  <th>Auto (if blank)</th>
+                  <th>Shown on site</th>
+                  <th aria-hidden="true" />
+                </tr>
+              </thead>
+              <tbody>
+                {catalogProducts.map((p) => {
+                  const real = realReviewCounts[p.id] || 0
+                  const auto = previewAutoStorefrontCount(p.id, real)
+                  const shown = previewShownCount(
+                    p.id,
+                    displayDrafts[p.id],
+                    p.display_review_count,
+                    real,
+                  )
+                  return (
+                    <tr key={p.id}>
+                      <td>
+                        <strong>{p.name}</strong>
+                        <span className="muted tiny"> {p.id}</span>
+                      </td>
+                      <td>{real || '—'}</td>
+                      <td>{auto ?? '—'}</td>
+                      <td>
+                        <input
+                          type="number"
+                          min={1}
+                          className="review-display-input"
+                          placeholder={auto != null ? String(auto) : 'Auto'}
+                          value={displayDrafts[p.id] ?? ''}
+                          disabled={!real || displaySavingId === p.id}
+                          onChange={(e) =>
+                            setDisplayDrafts((d) => ({ ...d, [p.id]: e.target.value }))
+                          }
+                        />
+                        {shown != null ? (
+                          <span className="muted tiny review-display-preview">
+                            Preview: {shown}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn-ghost btn-sm"
+                          disabled={!real || displaySavingId === p.id}
+                          onClick={() => saveDisplayCount(p.id)}
+                        >
+                          {displaySavingId === p.id ? 'Saving…' : 'Save'}
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
 
       <div className="toolbar reviews-toolbar">
         <SearchInput
