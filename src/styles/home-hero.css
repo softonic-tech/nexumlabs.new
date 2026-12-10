@@ -1121,6 +1121,10 @@ body.page-shop .catalog-head {
   margin-bottom: 24px;
 }
 
+body.page-shop-listing .catalog-head {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
 body.page-shop .catalog-head__title {
   margin: 0;
   flex: 1 1 200px;

@@ -73,10 +73,6 @@ export default function Shop() {
         bodyClass: 'page-shop page-shop-listing',
       }}
       catalogMode="simple"
-      listingHero
-      eyebrow={t('shop.researchCatalogue')}
-      title={t('shop.pageHeading')}
-      lead={t('shop.pageIntro')}
     />
   )
 }
