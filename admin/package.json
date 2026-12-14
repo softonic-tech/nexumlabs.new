@@ -3,9 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node ./scripts/run-vite-build.mjs",
     "preview": "vite preview",
     "upload-images": "node scripts/upload-product-images.mjs"
   },
