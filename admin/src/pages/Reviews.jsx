@@ -13,7 +13,7 @@ import {
   previewAutoStorefrontCount,
   previewShownCount,
 } from '../lib/storefront-review-count-preview'
-import { reviewBodyForLocale } from '../../../src/lib/review-locale.js'
+import { reviewBodyForLocale } from '../lib/review-locale'
 import { formatDate, formatRelative, supabase } from '../lib/supabase'
 
 const REVIEW_LOCALES = [

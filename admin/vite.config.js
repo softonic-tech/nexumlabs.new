@@ -9,6 +9,12 @@ const root = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   root,
   plugins: [react()],
+  resolve: {
+    // If anything still reaches monorepo-root JS, resolve deps from admin/node_modules.
+    alias: {
+      '@supabase/supabase-js': path.join(root, 'node_modules/@supabase/supabase-js'),
+    },
+  },
   server: {
     port: 5174,
     // Unauthenticated dev helpers only. adminFetch uses http://localhost:4000 so Supabase JWTs

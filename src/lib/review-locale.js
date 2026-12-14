@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from '../i18n/locales'
-import { normalizeContentLocale } from './content-data'
+import { normalizeContentLocale } from './content-locale'
 
 const LOCALES = ['en', 'es', 'fr', 'nl']
 
