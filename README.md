@@ -4,7 +4,7 @@ Premium research peptides frontend — same design and content as the previous s
 
 ## Setup
 
-```bash
+```bash 
 npm install
 npm run dev
 ```
