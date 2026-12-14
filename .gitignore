@@ -6,6 +6,4 @@ dist
 backend/.env
 .cache/
 config.bat
-.env
-.env.local
 .env.*.local

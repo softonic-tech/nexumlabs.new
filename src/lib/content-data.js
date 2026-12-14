@@ -2,17 +2,10 @@
  * FAQs + product copy — read-only from Supabase (faq_entry, product, product_translation).
  * No backend API required; uses the same publishable key as the catalogue.
  */
-import { DEFAULT_LOCALE } from '../i18n/locales'
 import { isSupabaseConfigured, supabasePublic } from './supabase'
+import { normalizeContentLocale } from './content-locale'
 
-const FAQ_LOCALES = new Set(['en', 'es', 'fr', 'nl'])
-
-export function normalizeContentLocale(locale) {
-  const raw = String(locale || DEFAULT_LOCALE)
-    .trim()
-    .toLowerCase()
-  return FAQ_LOCALES.has(raw) ? raw : DEFAULT_LOCALE
-}
+export { normalizeContentLocale }
 
 function mapFaqRows(rows) {
   return (rows || []).map((row) => ({
