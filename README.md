@@ -1,4 +1,4 @@
-# Tigerlabz (React + Vite)
+#  (React + Vite)
 
 Premium research peptides frontend — same design and content as the previous static site, now as a React SPA.
 
