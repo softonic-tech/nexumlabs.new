@@ -13,7 +13,15 @@ const STATUS_COLOR = {
   Cancelled: '#d9756a',
 }
 
-const CANCELLED = new Set(['Cancelled', 'CANCELLED'])
+/** Paid / fulfilled statuses that count toward revenue. */
+const PAID_REVENUE = new Set([
+  'Payment received',
+  'PAID',
+  'Processing',
+  'FULFILLING',
+  'Shipped',
+  'Delivered',
+])
 
 function slicePath(cx, cy, r, start, sweep) {
   const point = (deg) => {
@@ -85,7 +93,7 @@ function monthRange() {
 }
 
 function isRevenueOrder(order) {
-  return !CANCELLED.has(order.status)
+  return PAID_REVENUE.has(order.status)
 }
 
 export default function Overview() {
@@ -249,12 +257,12 @@ export default function Overview() {
             <div className="stat-card overview-stat">
               <span>Orders in range</span>
               <strong>{periodOrders}</strong>
-              <em>Excludes cancelled</em>
+              <em>Paid orders only</em>
             </div>
             <div className="stat-card overview-stat">
               <span>Revenue</span>
               <strong>{fmtMoney(periodValue)}</strong>
-              <em>Net sales in this period (cancelled excluded)</em>
+              <em>Paid orders only (awaiting payment excluded)</em>
             </div>
             <div className="stat-card overview-stat">
               <span>Average order</span>
