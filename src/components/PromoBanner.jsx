@@ -1,8 +1,12 @@
 import { useT } from '../i18n/LocaleContext'
+import { useRestartingCountdown } from '../hooks/useRestartingCountdown'
+
+const COUNTDOWN_DURATION_MS = 48 * 60 * 60 * 1000 // 48h — restarts automatically on expiry
 
 /** Site promo — light 2×1 band on shop home; compact strip on PDP. */
 export default function PromoBanner({ className = '', variant = 'compact' }) {
   const t = useT()
+  const countdown = useRestartingCountdown(COUNTDOWN_DURATION_MS)
 
   if (variant === 'home') {
     const copy = t('shop.promoBlackMonthHome')
@@ -32,7 +36,16 @@ export default function PromoBanner({ className = '', variant = 'compact' }) {
             <a className="promo-offer__button" href="#catalogue">
               {copy.cta}
             </a>
-            <p className="promo-offer__until">{copy.until}</p>
+            <p className="promo-offer__until">
+              <span className="promo-offer__countdown-label">{copy.countdownLabel}</span>
+              <span className="promo-offer__countdown" role="timer" aria-live="off">
+                <span className="promo-offer__countdown-segment">{countdown.hh}</span>
+                <span className="promo-offer__countdown-sep">:</span>
+                <span className="promo-offer__countdown-segment">{countdown.mm}</span>
+                <span className="promo-offer__countdown-sep">:</span>
+                <span className="promo-offer__countdown-segment">{countdown.ss}</span>
+              </span>
+            </p>
           </div>
         </div>
       </article>

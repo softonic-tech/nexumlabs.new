@@ -523,7 +523,8 @@
       "subtitle": "Across all products",
       "ratio": "2×1",
       "cta": "Shop the offer →",
-      "until": "Until 17 December · 11:59 PM"
+      "until": "Until 17 December · 11:59 PM",
+      "countdownLabel": "Offer ends in"
     },
     "pdpPromoBanner": "",
     "pdpExtraDiscount": "Extra discount",

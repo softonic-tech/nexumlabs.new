@@ -465,7 +465,8 @@
       "subtitle": "En todos los productos",
       "ratio": "2×1",
       "cta": "Ver la oferta →",
-      "until": "Hasta el 17 de diciembre · 23:59"
+      "until": "Hasta el 17 de diciembre · 23:59",
+      "countdownLabel": "La oferta termina en"
     },
     "pdpSizeLabel": "Tamaño del vial",
     "pdpPriceLabel": "Precio",

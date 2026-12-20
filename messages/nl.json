@@ -509,7 +509,8 @@
       "subtitle": "Op alle producten",
       "ratio": "2×1",
       "cta": "Bekijk de aanbieding →",
-      "until": "Tot 17 december · 23:59"
+      "until": "Tot 17 december · 23:59",
+      "countdownLabel": "Aanbieding eindigt over"
     }
   },
   "blog": {
