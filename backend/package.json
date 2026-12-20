@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "node --max-http-header-size=131072 --watch src/server.js",
     "start": "node --max-http-header-size=131072 src/server.js",
-    "vercel-build": "echo 'Express serverless — no build step'"
+    "vercel-build": "echo 'Express serverless \u2014 no build step'"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
