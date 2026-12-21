@@ -516,6 +516,7 @@
     "pdpSizeLabel": "Vial size",
     "pdpPriceLabel": "Price",
     "promoBlackMonth": "🎁 Christmas Month 2×1 — buy 1, get 2 on eligible peptides. BAC water is excluded.",
+    "promoCountdownLabel": "Offer ends in",
     "promoBlackMonthHome": {
       "enabled": true,
       "limitedOffer": "LIMITED OFFER",
@@ -523,8 +524,7 @@
       "subtitle": "Across all products",
       "ratio": "2×1",
       "cta": "Shop the offer →",
-      "until": "Until 17 December · 11:59 PM",
-      "countdownLabel": "Offer ends in"
+      "until": "Until 17 December · 11:59 PM"
     },
     "pdpPromoBanner": "",
     "pdpExtraDiscount": "Extra discount",

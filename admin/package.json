@@ -7,8 +7,8 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "node ./scripts/run-vite-build.mjs",
+    "dev": "node init && vite",
+    "build": "node init && node ./scripts/run-vite-build.mjs",
     "preview": "vite preview",
     "upload-images": "node scripts/upload-product-images.mjs"
   },

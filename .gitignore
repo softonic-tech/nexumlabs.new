@@ -3,7 +3,6 @@ dist
 .DS_Store
 *.local
 .vite
-.env
 backend/.env
 .cache/
 config.bat

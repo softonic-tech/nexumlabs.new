@@ -3,10 +3,24 @@ import { useRestartingCountdown } from '../hooks/useRestartingCountdown'
 
 const COUNTDOWN_DURATION_MS = 48 * 60 * 60 * 1000 // 48h — restarts automatically on expiry
 
-/** Site promo — light 2×1 band on shop home; compact strip on PDP. */
+function CountdownDigits({ countdown }) {
+  return (
+    <span className="promo-offer__countdown" role="timer" aria-live="off">
+      <span className="promo-offer__countdown-segment">{countdown.hh}</span>
+      <span className="promo-offer__countdown-sep">:</span>
+      <span className="promo-offer__countdown-segment">{countdown.mm}</span>
+      <span className="promo-offer__countdown-sep">:</span>
+      <span className="promo-offer__countdown-segment">{countdown.ss}</span>
+    </span>
+  )
+}
+
+/** Site promo — light 2×1 band on shop home; compact strip on PDP. Both carry
+ *  the same looping 48h countdown so every 2×1 placement stays in sync. */
 export default function PromoBanner({ className = '', variant = 'compact' }) {
   const t = useT()
   const countdown = useRestartingCountdown(COUNTDOWN_DURATION_MS)
+  const countdownLabel = t('shop.promoCountdownLabel')
 
   if (variant === 'home') {
     const copy = t('shop.promoBlackMonthHome')
@@ -37,14 +51,8 @@ export default function PromoBanner({ className = '', variant = 'compact' }) {
               {copy.cta}
             </a>
             <p className="promo-offer__until">
-              <span className="promo-offer__countdown-label">{copy.countdownLabel}</span>
-              <span className="promo-offer__countdown" role="timer" aria-live="off">
-                <span className="promo-offer__countdown-segment">{countdown.hh}</span>
-                <span className="promo-offer__countdown-sep">:</span>
-                <span className="promo-offer__countdown-segment">{countdown.mm}</span>
-                <span className="promo-offer__countdown-sep">:</span>
-                <span className="promo-offer__countdown-segment">{countdown.ss}</span>
-              </span>
+              <span className="promo-offer__countdown-label">{countdownLabel}</span>
+              <CountdownDigits countdown={countdown} />
             </p>
           </div>
         </div>
@@ -57,7 +65,11 @@ export default function PromoBanner({ className = '', variant = 'compact' }) {
 
   return (
     <div className={`promo-black-month${className ? ` ${className}` : ''}`} role="note">
-      {message}
+      <span className="promo-black-month__text">{message}</span>
+      <span className="promo-black-month__countdown">
+        <span className="promo-offer__countdown-label">{countdownLabel}</span>
+        <CountdownDigits countdown={countdown} />
+      </span>
     </div>
   )
 }

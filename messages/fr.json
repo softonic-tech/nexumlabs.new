@@ -480,6 +480,7 @@
     "pdpUnits2": "2 unités",
     "pdpUnits3": "3 unités",
     "promoBlackMonth": "🎁 Mois de Noël 2×1 — 1 acheté, 2 reçus. L’unité offerte est ajoutée automatiquement au panier.",
+    "promoCountdownLabel": "L’offre se termine dans",
     "reviews": {
       "heading": "Avis clients",
       "basedOn": "Basé sur {count} avis",
@@ -509,8 +510,7 @@
       "subtitle": "Sur tous les produits",
       "ratio": "2×1",
       "cta": "Voir l’offre →",
-      "until": "Jusqu’au 17 décembre · 23:59",
-      "countdownLabel": "L’offre se termine dans"
+      "until": "Jusqu’au 17 décembre · 23:59"
     }
   },
   "blog": {
