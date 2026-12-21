@@ -9,6 +9,31 @@
   line-height: 1.5;
   font-weight: 500;
   color: #1e1b4b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.promo-black-month__text {
+  flex: 1 1 auto;
+}
+
+.promo-black-month__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.promo-black-month__countdown .promo-offer__countdown-label {
+  color: #1e1b4b;
+  opacity: 0.75;
+}
+
+.promo-black-month__countdown .promo-offer__countdown-segment,
+.promo-black-month__countdown .promo-offer__countdown-sep {
+  color: #1e1b4b;
 }
 
 .promo-black-month-wrap {

@@ -480,6 +480,7 @@
     "pdpUnits2": "2 stuks",
     "pdpUnits3": "3 stuks",
     "promoBlackMonth": "🎁 Kerstmaand 2×1 — koop 1, krijg 2. Het gratis stuk gaat automatisch in je winkelwagen.",
+    "promoCountdownLabel": "Aanbieding eindigt over",
     "reviews": {
       "heading": "Klantbeoordelingen",
       "basedOn": "Gebaseerd op {count} beoordelingen",
@@ -509,8 +510,7 @@
       "subtitle": "Op alle producten",
       "ratio": "2×1",
       "cta": "Bekijk de aanbieding →",
-      "until": "Tot 17 december · 23:59",
-      "countdownLabel": "Aanbieding eindigt over"
+      "until": "Tot 17 december · 23:59"
     }
   },
   "blog": {
